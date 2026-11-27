@@ -28,11 +28,12 @@ hero:
       to: https://demo.dokos.cloud
       target: _blank
   note: Avec ou sans IA, à vous de choisir.
-  # Vidéo de fond (export-hero-jour, recompressée à 1,5 Mo), 22 s sans son : le logiciel en mode clair sur
-  # le bleu nuit de la carte (dokos-900, #001d33). Le bureau, une facture reprise d'un devis, « Combien mes
-  # clients me doivent-ils ? », « Est-ce que je peux payer demain ? », puis un tableur qui devient une application.
+  # Vidéo de fond (export-hero-suivi-jour, 1,8 Mo), 29 s sans son : le logiciel en mode clair sur le bleu
+  # nuit de la carte (dokos-900, #001d33). Les demandes sont faites à Flux : une facture reprise d'un devis,
+  # « Est-ce que je peux payer demain ? », puis « Crée une application de suivi commercial à partir de mes
+  # commandes clients » : la page se construit dans Frappe Studio, est publiée, puis on parcourt l'application.
   # Composée pour le hero : la fenêtre à droite, la demande en bas à gauche, le texte se pose au-dessus.
-  # Le WebM est servi en premier, le MP4 sert de repli. L'image fixe est la dernière vue de la vidéo.
+  # Le WebM est servi en premier, le MP4 sert de repli. L'image fixe est la première vue de la vidéo.
   video: /home/2026/hero/hero.webm
   video_mp4: /home/2026/hero/hero.mp4
   poster: /home/2026/hero/hero-poster.webp
