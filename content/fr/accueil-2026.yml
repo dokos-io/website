@@ -41,7 +41,7 @@ hero:
 marquee:
   label: Ce sur quoi vous pouvez compter
   items:
-    - Conforme à la facturation électronique
+    - Prêt pour la facturation électronique
     - Logiciel de caisse certifié LNE
     - Open source, licence GPLv3
     - Hébergé en France et en Allemagne
@@ -131,7 +131,7 @@ software:
     - { title: Devis, number: DEV-2026-0388, does: "reprend vos prix et les remises du client" }
     - { title: Commande, number: CMD-2026-0291, does: "réserve le stock et suit ce qui reste à livrer" }
     - { title: Livraison, number: BL-2026-0277, does: "met votre stock à jour" }
-    - { title: Facture, number: FA-2026-0412, does: "part par votre plateforme agréée" }
+    - { title: Facture, number: FA-2026-0412, does: "se génère au format Factur-X" }
     - { title: Écriture, number: ECR-2026-5530, does: "remplit votre comptabilité et votre TVA" }
     - { title: Paiement, number: PAY-2026-0198, does: "se rapproche seul de votre relevé bancaire" }
 

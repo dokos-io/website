@@ -4,7 +4,6 @@
 # Rendu : pages/osxp-2026.vue et components/osxp2026/ (le hero et la bande viennent de l'accueil).
 # Écrite comme si Orange avait donné son accord pour nommer SECOIA OI (le projet) et Conectt (le produit),
 # et pour décrire l'intégration ; à réadapter avant publication en cas de refus.
-# Les passages « À compléter » attendent les éléments techniques de CH ; ils s'affichent en corail.
 title: "Dokos à Open Source Experience 2026, avec Orange"
 description: "Les 9 et 10 décembre 2026 à Paris, sur le stand d'Orange : comment le même framework libre, Frappe, fait tourner Dokos dans une PME et ERPNext chez Orange, avec Conectt."
 
@@ -80,9 +79,9 @@ mastery:
       text: Frappe, ERPNext et Dokos sont publiés sous licence libre (GPLv3, AGPLv3 ou MIT). Vos équipes sécurité peuvent les auditer ligne par ligne.
     - title: Savoir où sont les données
       text: "Frappe et ses applications s'installent là où vous le décidez : dans votre propre infrastructure, ou chez nous, en France et en Allemagne, chez OVHcloud et Hetzner."
-    # Exemple tiré de l'article de blog sur l'édition 2025 (Mautic, changement d'intégrateur).
+    # Sans citer Orange (demande de Céline, 1er décembre 2026).
     - title: Pouvoir changer de prestataire
-      text: Le code est public et vous récupérez vos données à tout moment. Chez Orange, l'open source a déjà permis de changer d'intégrateur sur un autre logiciel, sans migration.
+      text: Le code est public et vous récupérez vos données à tout moment. L'open source permet de changer d'intégrateur en conservant le même logiciel, sans rupture pour vos équipes.
   link:
     label: Hébergement et données
     to: /fr/souverainete
@@ -90,7 +89,7 @@ mastery:
 # Le cœur de la page : ce que vous ajoutez hérite de ce que Frappe sait faire (le bénéfice, pas le mécanisme).
 framework:
   title: Sa construction fait sa force
-  description: "Tout ce que vous ajoutez à ERPNext ou à Dokos profite d'emblée de ce que Frappe sait faire : les droits, l'API, l'historique, les rapports. Une nouvelle application ne part jamais de zéro, et l'IA peut s'y brancher comme sur le reste."
+  description: "Tout ce que vous ajoutez à ERPNext ou à Dokos profite d'emblée de ce que Frappe sait faire : les droits, l'API, l'historique, les rapports. Une nouvelle application ne part jamais de zéro."
   # Exemple générique (pas les champs réels de Conectt).
   example:
     label: Ce que vous ajoutez
@@ -111,13 +110,12 @@ framework:
     - L'historique de chaque modification
     - Les rapports et les tableaux de bord
     - Les flux de validation et les notifications
-    - L'accès pour l'IA, par l'API
 
 # Quatre chapitres, les quatre thèmes de la trame de CH. Même déroulé pour chacun.
 chapters:
   label: SECOIA OI · Conectt
   title: Ce que ça donne chez Orange
-  description: Avec le projet SECOIA OI, Orange remplace son outil historique de gestion des raccordements réseau par Conectt, construit sur ERPNext avec son équipe. Avant de se lancer, Orange s'est posé quatre questions. Voici ce que Conectt y répond.
+  description: Avec le projet SECOIA OI, Orange remplace son outil historique de gestion des raccordements réseau par Conectt, construit sur ERPNext avec son équipe. Avant de se lancer, Orange s'est posé quatre questions. Voici comment Conectt y répond.
   # Vidéo de l'architecture de Conectt (2 min 39, muette, hébergée sur le site) : elle répond aux quatre
   # questions, elle vient donc avant les chapitres, qui détaillent chaque réponse.
   video:
@@ -135,16 +133,20 @@ chapters:
       framework: ERPNext fournissait déjà l'API, les flux de validation, l'attribution automatique et les notifications.
       done: Des modules métier sur mesure, écrits avec le framework Frappe, en co-construction avec l'équipe d'Orange. Le code est livré dans les dépôts d'Orange.
       result: Les équipes back-office pilotent les raccordements depuis un seul écran.
+    # Éléments donnés par Céline (1er décembre 2026).
     - title: S'intégrer dans un SI complexe
-      need: "À compléter : les contraintes du système d'information d'Orange."
+      need: Conectt doit échanger ses données avec de nombreux partenaires applicatifs.
       framework: Tout passe par une API REST documentée et par la même couche de droits. ERPNext se raccorde ainsi aux annuaires d'entreprise et aux autres applications du SI.
-      done: "À compléter avec CH : le déploiement sur Azure et le raccordement au SoCaaS."
-      result: "À compléter."
+      done: Nous utilisons l'API REST, et nous avons développé un module dédié aux échanges par SFTP, Dokos Data Hub.
+      result: Une quinzaine de partenaires applicatifs sont déjà connectés, sur Conectt et sur d'autres projets d'Orange, grâce à ce module partagé.
+      link:
+        label: Dokos Data Hub sur GitLab
+        to: https://gitlab.com/dokos/dokos-data-hub
     - title: Des droits étanches
-      need: "À compléter : les exigences de cloisonnement d'Orange."
+      need: De nombreux profils d'utilisateurs, chacun avec ses autorisations et ses permissions.
       framework: Frappe gère les droits par rôle, par document et par champ. L'interface et l'API passent par la même couche de permissions.
-      done: "À compléter avec CH : l'interopérabilité avec Gward."
-      result: "À compléter."
+      done: Nous avons utilisé le système de rôles standard de Frappe, sans développement spécifique.
+      result: Des droits étanches, et un paramétrage pérenne, puisqu'il suit le standard de Frappe.
     # Faits confirmés : Orange voulait PostgreSQL, a financé la compatibilité, et la contribution est intégrée à Frappe.
     - title: Un produit vivant, et partagé
       need: Orange voulait faire tourner Frappe sur PostgreSQL, sa base de données de référence.
@@ -159,9 +161,9 @@ assist:
   paragraphs:
     - Sur Conectt, l'IA a servi de propulseur à notre équipe de développement. Elle nous a permis d'aller beaucoup plus loin dans la réponse aux besoins des utilisateurs d'Orange.
     - Le framework s'y prête. Tout passe par la même couche de droits et d'API, si bien que ce que l'IA aide à construire hérite d'emblée des mêmes règles que le reste.
-    - Une fois l'application en service, l'IA peut aussi travailler au quotidien. Dans Dokos, un serveur MCP permet d'y brancher l'assistant de votre choix, avec les droits d'un utilisateur.
+    - Une fois l'application en service, l'IA peut aussi travailler au quotidien. Dans Frappe, un serveur MCP permet d'y brancher l'assistant de votre choix, avec les droits d'un utilisateur.
   link:
-    label: L'IA dans Dokos
+    label: Cette fonctionnalité est aussi disponible dans Dokos
     to: /fr/ecosysteme/intelligence-artificielle
 
 event:

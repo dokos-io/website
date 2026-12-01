@@ -22,7 +22,7 @@ navigation:
   icon: i-mdi-human-capacity-increase
   description: Congés, présences, notes de frais, évaluations et application mobile.
 
-title: Ressources Humaines
+title: Ressources humaines
 description: Gère vos employés, leurs congés, leurs présences et leurs notes de frais, avec une application mobile pour les demandes et les approbations.
 icon: i-mdi-human-capacity-increase
 application: Dokos HR

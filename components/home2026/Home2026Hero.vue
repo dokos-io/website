@@ -103,13 +103,13 @@ const links = computed(() => props.block.links.filter(link => link.to !== PRESEN
 
             <div
                 class="flex flex-col gap-5 px-6 sm:px-12"
-                :class="hasVideo ? 'pt-10 pb-8 sm:pt-14 xl:max-w-[42%] xl:pr-0 xl:pb-14' : 'pb-10 sm:pb-14'"
+                :class="hasVideo ? 'pt-10 pb-8 sm:pt-14 xl:max-w-[42%] xl:pr-0 xl:pb-14' : 'pt-24 pb-10 sm:pb-14'"
             >
                 <p class="h26-fade text-xl font-semibold sm:text-3xl">{{ block.kicker }}</p>
                 <h1
                     :aria-label="`${block.title}.`"
                     class="font-extrabold uppercase leading-[0.88] tracking-[-0.045em]"
-                    :class="hasVideo ? 'text-[clamp(3rem,9.5vw,8rem)] xl:text-[clamp(3.5rem,5.4vw,6rem)]' : 'max-w-6xl text-[clamp(3rem,9.5vw,8rem)]'"
+                    :class="hasVideo ? 'text-[clamp(3rem,9.5vw,8rem)] xl:text-[clamp(3.5rem,5.4vw,6rem)]' : 'max-w-6xl text-[clamp(2.75rem,6.5vw,5.75rem)]'"
                 >
                     <span aria-hidden="true">{{ typed }}<span v-if="typing" class="h26-cursor" /><span class="text-transparent">{{ rest }}</span><span :class="done ? 'text-accent' : 'text-transparent'">.</span></span>
                 </h1>

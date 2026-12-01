@@ -2,7 +2,8 @@
 # inscription-annuaire, configuration-clients-fournisseurs, reception-factures-electroniques,
 # emission-factures-electroniques, etransactions), https://doc.dokos.io/nouveautes (septembre 2026),
 # README de https://gitlab.com/dokos/etransactions (branche v5), billet facturation-electronique.md.
-# Statut fixé par le client : réception et connexion à une plateforme agréée en production, émission en production (confirmé le 2026-11-06).
+# Statut : réception et connexion à une plateforme agréée en production. L'émission n'est pas encore ouverte (Céline,
+# 1er décembre 2026, contre « émission en production » noté le 2026-11-06) : elle est présentée comme en préparation.
 # source (3 novembre 2026) : branche v5 du dépôt, version 2.17.1 du 2 novembre 2026 ; eTransactions Settings
 # (ocr_service : Amazon Textract par défaut ou Mistral OCR ; envois automatiques des statuts de cycle de vie ;
 # rapprochement automatique avec les reçus d'achat), traductions locale/fr.po ; doc.dokos.io/nouveautes du
@@ -52,12 +53,12 @@ for_whom:
     - title: Vous ressaisissez les factures fournisseur reçues en PDF
       description: Vous déposez le PDF dans la banette ou vous le transférez par courriel. L'OCR extrait le fournisseur, les montants et les lignes.
       icon: i-heroicons-document-magnifying-glass
-    - title: Vous devez émettre vos factures par une plateforme agréée
-      description: Vous renseignez le SIREN et le profil de vos clients. À la validation, la facture de vente part par votre plateforme agréée.
+    - title: Vous devrez émettre vos factures par une plateforme agréée
+      description: L'émission sera disponible avant l'échéance de septembre 2027. Vous pouvez déjà renseigner le SIREN et le profil de vos clients, qui serviront à l'envoi.
       icon: i-heroicons-paper-airplane
 
 fit:
-  description: eTransactions se configure dans <strong>Paramètres E-transactions</strong>, au niveau de la société. Les factures reçues, par la plateforme agréée ou par OCR, arrivent dans la même <strong>Banette de factures d'achat</strong>. Chacune devient une facture fournisseur en attente, que vous reliez à une commande fournisseur ou à un reçu d'achat, puis que vous transformez en <strong>Facture d'achat</strong>. Côté ventes, la fiche Client porte le SIREN, le profil e-invoice et la ligne d'annuaire qui serviront à l'émission.
+  description: eTransactions se configure dans <strong>Paramètres E-transactions</strong>, au niveau de la société. Les factures reçues, par la plateforme agréée ou par OCR, arrivent dans la même <strong>Banette de factures d'achat</strong>. Chacune devient une facture fournisseur en attente, que vous reliez à une commande fournisseur ou à un reçu d'achat, puis que vous transformez en <strong>Facture d'achat</strong>. Côté ventes, la fiche Client porte déjà le SIREN, le profil e-invoice et la ligne d'annuaire qui serviront à l'émission, disponible avant septembre 2027.
   reads:
     - Société, Client, Fournisseur et leurs adresses
     - Commande fournisseur et Reçu d'achat
@@ -67,14 +68,13 @@ fit:
     - Le document « Paramètres E-transactions » avec l'onglet « Plateforme Agréée »
     - La « Banette de factures d'achat » et les factures fournisseur en attente
     - Les champs SIREN, profil e-invoice et annuaire sur les fiches Client et Fournisseur
-    - Un panneau de statut sur la facture de vente et l'action « Annuler avec cycle de vie »
   depends:
     - Comptabilité
     - Achats
 
 features:
   - title: Connectez votre plateforme agréée
-    description: Dans Paramètres E-transactions, onglet Plateforme Agréée, vous ajoutez SuperPDP, Esalink (HUBTIMIZE) ou une plateforme personnalisée conforme au standard AFNOR XP Z12-013. Vous choisissez le périmètre, ventes, achats ou les deux, puis l'environnement bac à sable ou production. Le bouton « Tester la connexion » vérifie vos identifiants avant l'activation. Dokos contrôle chaque jour l'état de la connexion et signale une erreur par un voyant.
+    description: Dans Paramètres E-transactions, onglet Plateforme Agréée, vous ajoutez SuperPDP, Esalink (HUBTIMIZE) ou une plateforme personnalisée conforme au standard AFNOR XP Z12-013. Vous choisissez l'environnement, bac à sable ou production. Le bouton « Tester la connexion » vérifie vos identifiants avant l'activation. Dokos contrôle chaque jour l'état de la connexion et signale une erreur par un voyant.
     badge: En production
   - title: Inscrivez votre société à l'annuaire
     description: Le bouton « Remplir depuis SIRENE » complète le SIREN, le numéro de TVA et l'adresse du siège sur la fiche Société. Depuis la configuration de la plateforme, « Inscription à l'annuaire » enregistre votre identifiant dans l'annuaire français ou dans Peppol. Sur Esalink, l'entrée prend effet au moins dix jours après la demande.
@@ -88,9 +88,9 @@ features:
   - title: Lisez les PDF par OCR
     description: Les factures fournisseur reçues en PDF, déposées à la main ou transférées depuis une boîte de courriel dédiée, passent par Amazon Textract ou par Mistral OCR. Vous choisissez le service dans Paramètres E-transactions, onglet Achats ; Amazon Textract est le réglage par défaut. La facture fournisseur en attente reprend les données extraites, propose la commande fournisseur ouverte du fournisseur et bloque, si vous l'avez demandé, une facture d'achat dont le montant dépasse celui lu sur le document. Une option rapproche automatiquement la facture des reçus d'achat, dans la limite d'un écart en montant ou en pourcentage sur le total HT.
     badge: En production
-  - title: Émettez vos factures depuis la facture de vente
-    description: À la validation d'une facture de vente, Dokos classe le client, entreprise, administration, particulier ou partenaire étranger, puis génère le format attendu, Factur-X par défaut ou UBL pour un destinataire Peppol. L'envoi part automatiquement ou à la main, et un panneau affiche le statut renvoyé par la plateforme. Une facture déjà transmise s'annule par « Annuler avec cycle de vie ». Cette partie est en cours de finalisation.
-    badge: En production
+  - title: Bientôt, émettez vos factures depuis la facture de vente
+    description: À la validation d'une facture de vente, Dokos classera le client, entreprise, administration, particulier ou partenaire étranger, puis générera le format attendu, Factur-X par défaut ou UBL pour un destinataire Peppol. Un panneau affichera le statut renvoyé par la plateforme. En attendant, vous pouvez compléter les fiches de vos clients.
+    badge: En préparation
 
 install:
   steps:
@@ -109,12 +109,12 @@ install:
 faq:
   items:
     - label: Quelles plateformes agréées sont prises en charge ?
-      content: SuperPDP, Esalink (HUBTIMIZE) et toute plateforme personnalisée qui respecte le standard AFNOR XP Z12-013. Une société peut activer plusieurs plateformes, chacune avec son périmètre.
+      content: SuperPDP, Esalink (HUBTIMIZE) et toute plateforme personnalisée qui respecte le standard AFNOR XP Z12-013. Une société peut activer plusieurs plateformes.
     - label: Dokos est-il lui-même une plateforme agréée ?
       content: Non. Dokos se connecte à la plateforme de votre choix. Dokos est par ailleurs membre fondateur de l'association [PDP Libre](https://pdplibre.org/), qui regroupe des éditeurs de logiciels libres autour de la facturation électronique.
     # source : billet rentree-2026.md (« Les premières factures électroniques sont déjà arrivées cet été »)
     - label: Qu'est-ce qui est en production aujourd'hui ?
-      content: La connexion à une plateforme agréée, l'émission des factures de vente, la réception des factures aux formats Factur-X, CII et UBL, le renvoi des statuts au fournisseur et la lecture des PDF par OCR. Les premières factures électroniques sont arrivées chez des clients de Dokos SAS à l'été 2026.
+      content: La connexion à une plateforme agréée, la réception des factures aux formats Factur-X, CII et UBL, le renvoi des statuts au fournisseur et la lecture des PDF par OCR. Les premières factures électroniques sont arrivées chez des clients de Dokos SAS à l'été 2026. L'émission des factures de vente sera disponible avant l'échéance de septembre 2027.
     - label: Que deviennent mes réglages de l'application OCR ?
       content: Sur Dokos V5, eTransactions remplace l'application OCR. À l'installation, les réglages et les factures en attente de l'OCR sont repris dans eTransactions.
     - label: Comment un fournisseur reçu est-il reconnu ?

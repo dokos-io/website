@@ -1,118 +1,190 @@
-title: Nous bâtissons vos applications métier
-description: Nos ingénieurs construisent les applications qui manquent à votre gestion, sur Dokos et Frappe, et les livrent dans vos dépôts.
+# Page « Ingénierie », recentrée sur le métier du client (Céline, 1er décembre 2026) plutôt que sur « nous
+# construisons tout » : le diagnostic avant la prescription, la date d'engagement tenue, l'autonomie visée.
+# Faits validés par Céline : « dix ans avec toujours le même objectif, tenir notre date d'engagement » ; Orange
+# peut être cité (le lint l'autorise sur cette page) ; l'histoire des sages-femmes peut être racontée ; un espace
+# d'échange de matériel entre les membres d'un groupe ; le tarif s'adapte au client, un grand groupe n'a pas les
+# mêmes exigences qu'une PME ; Studio pour le simple, nos ingénieurs pour le complexe.
+title: Ingénierie
+description: Nous partons de votre métier et de vos processus, puis nous construisons sur Dokos et Frappe ce qui manque à votre gestion, à la date convenue, avec un code livré dans vos dépôts sous licence libre.
 navigation:
   title: Ingénierie
   icon: i-heroicons-wrench-screwdriver
   description: Des applications métier construites sur Dokos et Frappe
 
+order: [proof, operations, scope, modules, choices, sections, faq, cta]
+
 hero:
   headline:
     label: Ingénierie
-    icon: i-heroicons-wrench-screwdriver
-  title: Nous <span class="text-primary">bâtissons</span> vos applications métier.
-  description: "Vos processus ne rentrent pas tous dans un logiciel standard. Nous construisons les applications qui manquent, sur Dokos et Frappe, et nous les livrons dans vos dépôts, sous licence libre. Elles héritent de la base : les documents, les droits, l'API et l'accès des agents."
+  title: Construit pour votre métier
+  description: "Un tableur qui circule entre collègues, une double saisie, un outil que plus personne n'ose toucher. Nous commençons par comprendre comment vous travaillez, puis nous construisons ce qui manque sur Dokos et Frappe."
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
-    - label: Voir les tarifs
-      to: /fr/tarifs
-      size: xl
-      color: neutral
-      variant: outline
+    - label: Quelques exemples
+      to: "#exemples"
+  # La frise animée d'une mission (components/landing2026/Landing2026Timeline.vue), détaillée plus bas.
+  timeline:
+    label: Une mission, du premier échange à l'autonomie
+    steps:
+      - Le diagnostic
+      - Le chiffrage et la date
+      - La construction
+      - La validation par vos équipes
+      - Le transfert
+      - L'exploitation, si vous le souhaitez
 
-scope:
+proof:
+  items:
+    # Formulation validée par Céline : « 10 ans avec toujours le même objectif, tenir notre date d'engagement ».
+    - label: Notre engagement
+      value: 10 ans
+      note: Avec toujours le même objectif, tenir notre date d'engagement
+    - label: Avant de construire
+      value: Un diagnostic
+      note: Nous comprenons votre processus avant de proposer une solution
+    - label: Le code produit
+      value: Chez vous
+      note: Dans vos dépôts, sous licence libre, documenté et déployable sans nous
+
+operations:
   title: Nos interventions
-  description: Cinq natures de mission, chiffrées au projet après un cadrage court.
-  links:
-    - label: Voir l'écosystème
-      to: /fr/modules
-      color: neutral
-      variant: outline
-      icon: i-heroicons-arrow-right-20-solid
-      trailing: true
+  description: Cinq natures de mission, seules ou enchaînées.
   items:
     - title: Architecture de plateforme
       description: Dimensionnement, découpage en applications, stratégie de montée de version, articulation avec votre système d'information. Elle se fait avant la migration et les développements.
-      icon: i-heroicons-squares-2x2
     - title: Migration
-      description: Reprise depuis un logiciel propriétaire, des tableurs ou une installation Frappe ou ERPNext existante. Plan de bascule, jeu de recette, procédure de repli.
-      icon: i-heroicons-arrow-path
+      description: Reprise depuis un logiciel propriétaire, des tableurs ou une installation Frappe ou ERPNext existante. Plan de bascule, scénarios de test, procédure de repli.
     - title: Développement métier
-      description: Applications spécifiques, automatisations, connecteurs. Livrés sous licence libre dans vos dépôts, documentés, déployables sans nous.
-      icon: i-heroicons-code-bracket-square
+      description: Applications spécifiques, automatisations, connecteurs, quand Dokos ne couvre pas votre processus tel quel.
+    # Aligné sur la page IA : Flow, Dokos AI et le MCP, avec les droits de l'utilisateur.
     - title: Ingénierie IA
-      description: Des compétences Dokos AI écrites pour vos processus, des agents connectés par le serveur MCP, avec confirmation avant toute écriture et un historique de chaque action.
-      icon: i-heroicons-cpu-chip
+      description: Nous confions à l'IA un processus précis. Nous écrivons avec vous les consignes qui le décrivent, et nous réglons ce que Flow, Dokos AI ou votre assistant branché par MCP peuvent lire et faire.
+      to: /fr/ecosysteme/intelligence-artificielle
     - title: Formation
       description: Vos équipes apprennent à paramétrer, à adapter et à administrer le site, pour traiter elles-mêmes les demandes courantes.
-      icon: i-heroicons-academic-cap
+
+# Le déroulé d'une mission, dans la carte bleu nuit. La règle des délais vient du référentiel de marque :
+# la date est intouchable, le périmètre est négociable.
+scope:
+  tone: dark
+  title: Comment se déroule une mission
+  description: Le même chemin, de la première heure d'échange à l'autonomie de vos équipes.
+  items:
+    - title: Le diagnostic
+      description: Nous travaillons sur vos processus réels, avec les personnes qui les tiennent. Nous cherchons la cause réelle d'une difficulté, au-delà de ce qui est demandé.
+    - title: Le chiffrage et la date
+      description: Un périmètre écrit, un prix et une date d'engagement. Si une demande est lourde, nous le disons clairement avant de commencer.
+    - title: La construction
+      description: Nos ingénieurs construisent au contact de vos équipes. Si un engagement ne tient plus dans le temps prévu, nous réduisons le contenu et nous vous prévenons tôt. La date ne bouge pas.
+    - title: La validation par vos équipes
+      description: Vos équipes testent sur leurs propres cas avant la mise en service, avec des scénarios préparés ensemble.
+    - title: Le transfert
+      description: Code, documentation et procédure de déploiement sont dans vos dépôts. Vos équipes savent faire évoluer ce qui a été construit.
+    - title: L'exploitation, si vous le souhaitez
+      description: Ce que nous construisons, nous savons l'exploiter. Un contrat d'exploitation peut prendre le relais, sans obligation.
+      to: /fr/exploitation
+  links:
+    - label: Comment nous travaillons ensemble
+      to: /fr/travailler-ensemble
+
+# Exemples validés par Céline (1er décembre 2026). Orange : faits de la page OSXP 2026 (ERPNext, raccordements
+# réseau, code livré dans les dépôts d'Orange). Sages-femmes et échange de matériel : à compléter si besoin.
+modules:
+  id: exemples
+  title: Quelques exemples
+  description: Un grand groupe, une profession libérale, les membres d'un groupe. Des tailles et des métiers très différents, avec un point commun, un besoin que rien ne couvrait. Le vôtre sera différent encore.
+  items:
+    - title: Les raccordements réseau d'Orange
+      description: Des modules métier construits sur ERPNext et Frappe avec l'équipe d'Orange, pour gérer les demandes de raccordement à l'échelle nationale. Le code est livré dans les dépôts d'Orange.
+      icon: i-heroicons-signal
+      tag: Grand groupe · Télécoms
+      to: /fr/osxp-2026
+    - title: Un logiciel pour les sages-femmes
+      description: Aucun logiciel de gestion n'était pensé pour leur métier. Nous en avons construit un sur Dokos, avec des sages-femmes, à partir de leur quotidien.
+      icon: i-heroicons-heart
+      tag: Santé · Profession libérale
+    - title: Un espace d'échange de matériel
+      description: Les membres d'un groupe publient le matériel qu'ils n'utilisent plus et le proposent aux autres, sur le principe des petites annonces.
+      icon: i-heroicons-arrows-right-left
+      tag: Groupe · Usage interne
+
+choices:
+  title: Studio ou nos ingénieurs
+  description: Avec Studio et votre assistant IA, vous construisez vous-même une petite application. Nos ingénieurs prennent le relais quand l'enjeu grandit.
+  rows:
+    - { key: for, label: Pour }
+    - { key: who, label: Qui construit }
+    - { key: example, label: Par exemple }
+    - { key: after, label: Ensuite }
+  options:
+    - name: Studio
+      tag: Vous-même, avec l'IA
+      values:
+        for: Un suivi simple, propre à une équipe, sans enjeu critique.
+        who: Vous décrivez votre besoin à votre assistant, qui prépare l'application. Vous la retouchez à la souris.
+        example: Le suivi des prêts de matériel d'une équipe.
+        after: Vous la faites évoluer quand vous voulez, seul ou avec l'assistant.
+      link:
+        label: Studio et l'IA
+        to: /fr/ecosysteme/intelligence-artificielle
+    - name: Nos ingénieurs
+      tag: Avec nous
+      values:
+        for: Un processus critique, des volumes importants, une migration, plusieurs outils à relier.
+        who: Nos ingénieurs, avec vos équipes.
+        example: Les raccordements réseau d'un opérateur national.
+        after: Vos équipes la font évoluer, ou nous l'exploitons pour vous.
+  note: Une application commencée dans Studio peut ensuite être reprise par nos ingénieurs.
 
 sections:
-  - title: Ce qu'une application métier hérite de Dokos
-    description: <strong>Une application construite sur Dokos commence avec tout ce que la base fournit déjà.</strong><br><br>Vous décrivez vos documents et leurs règles ; les formulaires, les listes, les rapports, les droits et l'API existent aussitôt. Vos équipes y accèdent depuis le même bureau, et vos agents IA depuis le même serveur MCP.
-    image: /modules/dodock/fit.webp
-    align: right
+  # En attente de l'accord d'Orange pour nommer Conectt (Céline le valide avec CH). Ensuite, remplacer le titre,
+  # la description et la vidéo par :
+  #   title: Ce que le socle apporte à chaque application
+  #   description: <strong>Une application construite sur Dokos ou sur Frappe commence avec tout ce que la base
+  #     fournit déjà.</strong> Vous décrivez vos documents et leurs règles, et les formulaires, les listes, les
+  #     rapports, les droits et l'API existent aussitôt. La vidéo le montre sur les raccordements réseau d'Orange,
+  #     construits sur ERPNext.
+  #   video: /osxp/2026/conectt.mp4
+  #   poster: /osxp/2026/conectt-poster.jpg
+  #   video_title: L'architecture des raccordements réseau d'Orange, construits sur ERPNext
+  #   controls: true
+  - title: Ce que Dokos apporte à chaque application
+    description: <strong>Une application construite sur Dokos commence avec tout ce que la base fournit déjà.</strong> Vous décrivez vos documents et leurs règles, et les formulaires, les listes, les rapports, les droits et l'API existent aussitôt. Vos équipes y accèdent depuis le même bureau, et vos assistants IA depuis le même serveur MCP.
+    video: /ecosysteme/ia/studio-suivi.webm
+    video_mp4: /ecosysteme/ia/studio-suivi.mp4
+    poster: /ecosysteme/ia/studio-suivi-poster.webp
     features:
       - title: Documents et flux de validation
         description: Brouillon, validation, annulation, historique. Chaque document garde la trace de qui a fait quoi.
-        icon: i-heroicons-document-check
       - title: Droits par rôle
         description: Les permissions définies pour Dokos s'appliquent à votre application sans travail supplémentaire.
-        icon: i-heroicons-shield-check
       - title: API, webhooks et MCP
         description: Chaque document est lisible et modifiable par l'API, par un webhook, ou par un agent via Dokos CLI.
-        icon: i-heroicons-code-bracket
-
-operations:
-  title: Comment nous travaillons
-  description: Notre manière d'intervenir compte autant que le périmètre.
-  links:
-    - label: En savoir plus
-      to: /fr/travailler-ensemble
-  items:
-    - title: À deux dès le début
-      description: Chaque mission est suivie par deux ingénieurs. Si l'un est absent, l'autre connaît le projet et reprend le travail.
-      icon: i-heroicons-user-group
-    - title: Au contact de vos équipes
-      description: Nous travaillons sur vos processus réels, avec les personnes qui les tiennent. Le transfert de compétences se fait en chemin.
-      icon: i-heroicons-users
-    - title: Livré dans vos dépôts
-      description: Code sous licence libre, documentation, procédure de déploiement. Vous pouvez reprendre le travail ou le confier à un tiers à tout moment.
-      icon: i-heroicons-document-text
-    - title: Sur le socle que nous éditons
-      description: Quand une limite vient de Dokos ou de Dodock, nous la corrigeons dans le socle, et la correction profite à tous.
-      icon: i-heroicons-code-bracket-square
-    - title: L'exploitation peut suivre
-      description: Ce que nous construisons, nous savons l'exploiter. Un contrat d'exploitation peut prendre le relais à la fin du projet.
-      icon: i-material-symbols-cloud-done-outline
-    - title: Ce qui dépasse nos compétences
-      description: Sur ce que nous ne maîtrisons pas, nous le disons et nous vous orientons vers un partenaire.
-      icon: i-heroicons-hand-raised
+      - title: Le socle que nous éditons
+        description: Quand une limite vient de Dokos ou de Dodock, nous la corrigeons dans le socle, et la correction profite à tous. Ce qui sert au-delà de la France remonte dans Frappe.
 
 faq:
   title: Questions fréquentes
   items:
     - label: Comment sont chiffrées les missions ?
-      content: Au projet, après un cadrage court qui précise le périmètre et les livrables. Une mission d'architecture ou d'ingénierie IA mobilise des compétences plus rares qu'un développement de module, et le chiffrage le reflète. Pour un besoin ponctuel et bien identifié, les packs d'heures de la page Tarifs conviennent souvent mieux qu'un projet.
+      content: Au projet, après le diagnostic. Le prix tient compte de votre contexte, parce qu'un grand groupe n'a pas les mêmes exigences qu'une PME en sécurité, en documentation ou en gouvernance. Pour un besoin ponctuel et bien identifié, les packs d'heures de la page [Tarifs](/fr/tarifs) conviennent souvent mieux qu'un projet.
+    - label: Tenez-vous vos délais ?
+      content: C'est notre engagement depuis dix ans. La date convenue ne bouge pas. Si le travail ne tient plus dans le temps prévu, nous réduisons le contenu et nous vous prévenons dès la mi-parcours.
     - label: Travaillez-vous avec nos équipes internes ?
       content: C'est le mode que nous préférons. Nos ingénieurs se placent au contact de vos équipes, et l'objectif est votre autonomie. Nous intervenons aussi aux côtés de vos prestataires existants lorsque le périmètre de chacun est écrit.
     - label: Que devient le code produit ?
       content: "Il est publié sous licence libre et déposé dans vos dépôts comme dans les nôtres. Vous pouvez le reprendre, le modifier, le confier à un autre prestataire. Lorsqu'un développement a un intérêt général, nous proposons de le verser au produit : vous en gardez le bénéfice et la maintenance devient la nôtre."
     - label: Intervenez-vous sur une installation que vous n'avez pas déployée ?
       content: Oui, y compris sur ERPNext standard et sur les applications de l'écosystème Frappe. La mission commence par un audit de l'existant. Ses conclusions peuvent être qu'une remise à niveau doit précéder tout développement.
+    - label: Et si le besoin dépasse vos compétences ?
+      content: Nous le disons, et nous vous orientons vers un partenaire.
 
 cta:
-  title: Décrivez-nous le processus qui coince
-  description: Ce qui ne fonctionne pas aujourd'hui nous en dit plus qu'une liste de fonctionnalités. Un premier échange d'une heure suffit pour cadrer.
+  title: Décrivez-nous votre processus
+  description: Ce qui ne fonctionne pas aujourd'hui nous en dit plus qu'une liste de fonctionnalités. Un premier échange d'une heure, gratuit, suffit pour cadrer.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
-    - label: Nous garantissons vos applications
+    - label: L'exploitation de vos applications
       to: /fr/exploitation
-      size: xl
-      color: neutral
-      variant: outline

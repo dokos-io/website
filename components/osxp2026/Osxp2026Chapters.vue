@@ -6,9 +6,9 @@
 // first, right after the introduction. It is hosted on the site and silent,
 // so it starts muted and only loads once the visitor presses play. Passages
 // still to write start with "À compléter" and show in coral, so nothing
-// unfinished goes unnoticed.
+// unfinished goes unnoticed. A chapter can end on a link (the module it used).
 
-type Chapter = { title: string; need: string; framework: string; done: string; result: string }
+type Chapter = { title: string; need: string; framework: string; done: string; result: string; link?: { label: string; to: string } }
 
 defineProps<{
     block: {
@@ -31,7 +31,7 @@ const isTodo = (text: string) => text.startsWith('À compléter')
             <div class="flex flex-col gap-6">
                 <p class="h26-reveal font-typed text-dokos-500">{{ block.label }}</p>
                 <div class="flex flex-wrap items-end gap-x-16 gap-y-6">
-                    <h2 class="h26-reveal-x flex-[1_1_640px] text-[clamp(3rem,7vw,6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] text-dokos-500">
+                    <h2 class="h26-reveal-x flex-[1_1_640px] text-[clamp(2.5rem,5.5vw,4.75rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] text-dokos-500">
                         {{ block.title }}<span class="text-accent">.</span>
                     </h2>
                     <p class="h26-reveal flex-[1_1_360px] text-lg leading-relaxed text-stone-600">{{ block.description }}</p>
@@ -70,6 +70,7 @@ const isTodo = (text: string) => text.startsWith('À compléter')
                             </dd>
                         </div>
                     </dl>
+                    <a v-if="chapter.link" :href="chapter.link.to" target="_blank" class="w-fit py-2 font-bold text-dokos-500 hover:underline">{{ chapter.link.label }} →</a>
                 </article>
             </div>
         </div>

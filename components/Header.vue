@@ -74,10 +74,19 @@ const links = computed(() => {
       ],
     },
     {
-      // The services: what Dokos SAS does for its clients.
+      // The services: what Dokos SAS does for its clients, opened by how we
+      // work together (a French-only page, so the entry is French-only too).
       label: t('services'),
       icon: 'i-heroicons-wrench-screwdriver',
       children: [
+        ...(lang === 'fr'
+          ? [{
+              label: t('together'),
+              to: localePath('/travailler-ensemble'),
+              icon: 'i-heroicons-hand-raised',
+              description: t('together_description'),
+            }]
+          : []),
         {
           label: t('build'),
           to: localePath('/ingenierie'),
@@ -202,6 +211,8 @@ fr:
   certifications: Certifications & conformité
   certifications_description: LNE, facturation électronique, intégrité des versions
   services: Services
+  together: Comment nous travaillons ensemble
+  together_description: Le juste prix, votre métier, votre autonomie
   build: Nous bâtissons · Ingénierie
   build_description: Des applications métier construites sur Dokos et Frappe
   guarantee: Nous garantissons · Exploitation

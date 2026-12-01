@@ -26,6 +26,7 @@ theme: vente-relation-client
 author: Frappe Technologies et contributeurs
 
 publisher: frappe
+status: soon
 licence: GPLv3
 version: v5
 marketplace: ecommerce_integrations
@@ -34,7 +35,7 @@ related: [woocommerce, hiboutik, ventes, stocks, e-commerce]
 hero:
   title: Vos commandes Shopify <span class="text-primary">dans Dokos</span>, vos stocks Dokos dans Shopify.
   description: >-
-    eCommerce Integrations relie votre site Dokos à des places de marché et des boutiques externes.
+    eCommerce Integrations relie votre site Dokos à des marketplaces et des boutiques externes.
     Chaque commande Shopify devient une Commande client, et le stock de vos entrepôts est poussé vers la boutique.
 
 for_whom:

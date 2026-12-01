@@ -1,165 +1,112 @@
+# Page « Éditeur open source », pour le lecteur technique (DSI, acheteur, intégrateur, développeur) : qui
+# maintient le logiciel, comment il suit ERPNext, à quel rythme, avec quelle transparence. Le mot « fork » est
+# employé ici, page technique (validé par Céline). La liste des applications est sur /fr/modules, les droits
+# de la licence sur /fr/travailler-ensemble.
 title: Éditeur open source
-description: Dokos SAS maintient Dodock, Dokos et quatorze applications, publiés sous licence libre sur GitLab, avec l'historique complet des modifications.
+description: Dokos SAS édite Dokos depuis 2018, un fork d'ERPNext rattaché au tronc. Plus de 400 contributions de l'équipe Dokos sont intégrées dans Frappe et ses applications, et tout le code est public.
 navigation:
   title: Éditeur open source
   icon: i-heroicons-code-bracket-square
-  description: Dodock, Dokos et les applications que nous maintenons
+  description: Comment nous éditons et maintenons Dokos
 
 hero:
   headline:
     label: Code public sur gitlab.com/dokos
-    icon: i-simple-icons-gitlab
-  title: Nous éditons <span class="text-primary">Dokos</span>, Dodock<br>et les applications autour.
-  description: Dodock est notre version du cadre applicatif Frappe. Dokos est la gestion d'entreprise construite dessus, dérivée d'ERPNext. Autour, nous maintenons les applications dont les entreprises et les associations françaises ont besoin. Tout est publié sous licence libre, GPLv3, AGPLv3 ou MIT selon le dépôt, et vous pouvez lire chaque modification avant de nous confier quoi que ce soit.
+  title: Nous éditons Dokos depuis 2018
+  description: "Dokos est notre fork d'ERPNext, rattaché au tronc : nous suivons chaque version de Frappe et d'ERPNext, nous y reversons ce qui sert à tous, et nous ajoutons ce qui est propre à la France. Vous pouvez lire chaque modification avant de nous confier quoi que ce soit."
   links:
     - label: Voir le code
       to: https://gitlab.com/dokos
       target: _blank
-      size: xl
-      color: primary
-      icon: i-simple-icons-gitlab
-    - label: Voir l'écosystème
-      to: /fr/modules
-      size: xl
-      color: neutral
-      variant: outline
+    - label: Lire la documentation
+      to: https://doc.dokos.io
+      target: _blank
 
 proof:
   items:
+    # Réponse de CH (1er décembre 2026) : la V4 est maintenue jusqu'à fin 2026 ; en moyenne 6 mois à 1 an.
+    - label: Maintenance d'une version
+      value: 6 mois à 1 an
+      note: Après la publication de la version majeure suivante
     - label: Dernière version majeure
       value: Version 5
       note: Publiée le 16 mars 2026, sur Frappe et ERPNext v16
-    # source: licences déclarées sur gitlab.com/dokos (dokos, hrms, webshop : GPLv3 ; bank, bookings, construction, etransactions, ocr, tribu, certification_caisse : AGPLv3 ; dodock, payments, dokos-ai, dokos-cli : MIT)
-    - label: Licences
-      value: GPLv3 · AGPLv3 · MIT
-      note: Lisible, modifiable, reprenable par vous ou par un tiers
-    - label: Dépôts maintenus
-      value: "16"
-      note: Dodock, Dokos et quatorze applications
+    # source : pull requests fusionnées dans l'organisation GitHub frappe (relevé du 30 novembre 2026 : CH 118,
+    # Corentin 189), plus Loïc et Antoine selon Céline : plus de 400. Personne n'est nommé (choix de Céline).
+    - label: Contributions intégrées dans Frappe
+      value: Plus de 400
+      note: Pull requests de l'équipe Dokos acceptées dans Frappe et ses applications
 
+# Le schéma de la page OSXP 2026 (components/osxp2026/Osxp2026Stack.vue), version technique : les forks nommés.
+stack:
+  title: Un fork rattaché au tronc
+  description: Dodock suit Frappe, Dokos suit ERPNext, version après version. Ce qui sert à tous remonte dans le tronc, ce qui est propre à la France reste dans Dokos.
+  tiers:
+    apps: Applications
+    software: Logiciels de gestion
+    framework: Framework
+  apps:
+    - name: Nos applications et celles de Frappe
+      text: Bank, Tribu, eTransactions, Dokos AI, CRM, Helpdesk… Chacune dans son dépôt, sous licence libre.
+    - name: Vos applications
+      text: Construites sur la même base, avec les mêmes droits et la même API.
+  dokos:
+    name: Dokos
+    tag: Fork d'ERPNext
+    text: La facturation électronique, la caisse certifiée LNE et les règles françaises, ajoutées à ERPNext.
+  erpnext:
+    name: ERPNext
+    text: Le logiciel de gestion libre, publié par Frappe et utilisé dans le monde entier.
+  frappe:
+    name: Frappe et Dodock
+    text: "Le framework commun. Dodock, notre fork de Frappe, y ajoute la vue Planning, les listes de diffusion dynamiques et la conservation des données, télémétrie désactivée par défaut."
+  company:
+    name: Dokos SAS
+    text: Maintient Dodock, Dokos et ses applications, et contribue à Frappe et à ERPNext.
+
+# Rangé dans `scope` (rendu juste après le schéma), dans la carte bleu nuit ; la communauté est dans
+# `operations`, qui vient après. Réponses de CH du 1er décembre 2026.
 scope:
-  title: Ce que nous maintenons
-  description: Chaque dépôt a sa page produit. Les forks suivent les versions publiées par Frappe ; les applications sont écrites par nos soins.
+  tone: dark
+  title: Comment le produit avance
+  description: Un logiciel de gestion se juge sur sa trajectoire autant que sur son état.
   items:
-    - title: Dodock
-      description: Le cadre applicatif sous Dokos, notre version de Frappe. Documents, droits, flux de validation, rapports, API.
-      icon: i-heroicons-circle-stack
-      badge: Fork de Frappe
-      to: /fr/modules/dodock
-    - title: Dokos
-      description: La gestion d'entreprise construite sur Dodock, dérivée d'ERPNext et adaptée aux obligations françaises.
-      icon: i-heroicons-building-office
-      badge: Fork d'ERPNext
-      to: /fr/modules/dokos
-    - title: Dokos HR
-      description: La gestion des ressources humaines, notre version de Frappe HR.
-      icon: i-heroicons-users
-      badge: Fork de Frappe HR
-      to: /fr/modules/ressources-humaines
-    - title: Payments
-      description: Les paiements en ligne par passerelle, notre version de Frappe Payments.
-      icon: i-heroicons-credit-card
-      badge: Fork de Frappe Payments
-      to: /fr/modules/paiements
-    - title: Webshop
-      description: La boutique en ligne et le portail client, notre version de Frappe Webshop.
-      icon: i-heroicons-shopping-bag
-      badge: Fork de Frappe Webshop
-      to: /fr/modules/e-commerce
-    - title: Bank
-      description: Synchronisation des comptes bancaires et rapprochement, avec le module Banking et le prévisionnel de trésorerie en bêta.
-      icon: i-heroicons-building-library
-      badge: Application
-      to: /fr/modules/bank
-    - title: Bookings
-      description: Réservation de ressources et gestion de crédits, écrite pour les tiers-lieux.
-      icon: i-heroicons-calendar-days
-      badge: Application
-      to: /fr/modules/reservations-de-ressources
-    - title: eTransactions
-      description: Émission et réception des factures électroniques CII, Factur-X et UBL, par la plateforme agréée de votre choix.
-      icon: i-heroicons-document-check
-      badge: Application
-      to: /fr/modules/etransactions
-    - title: Construction
-      description: Un configurateur de devis pour les activités qui vendent des ouvrages.
-      icon: i-heroicons-calculator
-      badge: Application
-      to: /fr/modules/construction
-    - title: Hiboutik
-      description: Le connecteur avec le point de vente Hiboutik.
-      icon: i-heroicons-shopping-cart
-      badge: Application
-      to: /fr/modules/hiboutik
-    - title: Dokos WooCommerce
-      description: Le connecteur entre une boutique WooCommerce et Dokos.
-      icon: i-simple-icons-woocommerce
-      badge: Application
-      to: /fr/modules/woocommerce
-    - title: Tribu
-      description: Membres, adhésions, dons et inscriptions en ligne pour les associations.
-      icon: i-heroicons-identification
-      badge: Application
-      to: /fr/modules/tribu
-    - title: Dokos AI
-      description: Un assistant branché sur les données du site, avec confirmation avant toute écriture.
-      icon: i-heroicons-sparkles
-      badge: Application
-      to: /fr/modules/dokos-ai
-    - title: Dokos CLI
-      description: Un outil en ligne de commande et un serveur MCP pour piloter un site depuis un terminal ou un agent.
-      icon: i-heroicons-command-line
-      badge: Outil
-      to: /fr/modules/dokos-cli
-    - title: Certification caisse
-      description: Le système d'encaissement des particuliers certifié par le LNE, avec les empreintes de chaque fichier publiées.
-      icon: i-octicon-law
-      badge: Application
+    - title: Nous suivons chaque version
+      description: Chaque version publiée par Frappe est lue, testée et portée dans Dodock et Dokos, en général en quelques semaines selon la version. Les correctifs sont repris un par un. Dokos 5 repose sur la version 16 de Frappe et d'ERPNext.
+    # source : relevé GitHub du 30 novembre 2026 (frappe, insights, helpdesk, frappe-ui, wiki).
+    - title: Ce qui sert à tous remonte
+      description: Un correctif ou une amélioration utile au-delà de la France est proposé directement dans Frappe ou ERPNext, comme la compatibilité de Frappe avec PostgreSQL. Plus de 400 contributions de l'équipe Dokos y sont intégrées.
+    # source : termsandconditions.md, §4.2 ; hostingconditions.md, annexe 1, §5
+    - title: Un déploiement en deux temps
+      description: Une nouvelle version arrive d'abord sur les sites sans application personnalisée, puis sur les autres, après vérification de compatibilité.
+    - title: Une version maintenue
+      description: Une version de Dokos reste maintenue de six mois à un an après la publication de la version majeure suivante, le temps de planifier la migration.
+    # Signalement : réponse de CH (1er décembre 2026).
+    - title: La sécurité
+      description: Une faille se signale par email à security@dokos.cloud. Sur les sites que nous hébergeons, un correctif de sécurité est appliqué sous cinq jours ouvrés après sa publication.
+      to: mailto:security@dokos.cloud
+    - title: Tout est public
+      description: Le code, les tickets et l'historique des modifications sont sur gitlab.com/dokos, sous GPLv3, AGPLv3 ou MIT selon le dépôt.
+  links:
+    - label: Ce qui distingue Dokos d'ERPNext
+      to: https://doc.dokos.io/next/dokos/comparaison-erpnext
+    - label: Le journal des versions
+      to: https://doc.dokos.io/nouveautes
+    - label: Les empreintes du périmètre certifié
       to: /fr/certifications
 
 operations:
-  title: Comment le produit avance
-  description: Un logiciel de gestion se juge sur sa trajectoire autant que sur son état. Voici comment la nôtre est tenue.
+  title: Une communauté
+  description: Le logiciel avance aussi avec ceux qui l'utilisent et le construisent avec nous.
   items:
-    - title: Nous suivons Frappe et ERPNext
-      description: Chaque version publiée par Frappe est lue, testée et portée. Dokos 5 repose sur la version 16 de Frappe et d'ERPNext.
-      icon: i-heroicons-arrow-trending-up
-    - title: Les écarts sont documentés
-      description: Là où les besoins français s'écartent de l'amont, nous divergeons et nous gardons la trace de chaque écart pour le maintenir dans la durée.
-      icon: i-heroicons-arrows-pointing-out
-    - title: Un déploiement en deux temps
-      description: Une nouvelle version arrive d'abord sur les sites sans application personnalisée, puis sur les autres, après vérification de compatibilité.
-      icon: i-heroicons-arrow-path
-    - title: Dépôts et tickets publics
-      description: Le code, les tickets et l'historique des modifications sont lisibles par tous sur gitlab.com/dokos.
-      icon: i-simple-icons-gitlab
-    - title: Des empreintes publiées
-      description: Pour le périmètre certifié, l'empreinte de chaque fichier est publiée avec la procédure pour la recalculer sur votre installation.
-      icon: i-heroicons-finger-print
-    - title: Un journal des versions
-      # source: https://doc.dokos.io/nouveautes (édition du 28 septembre 2026) ; blog/2026/webinaireV5.md
-      description: Chaque changement est décrit sur doc.dokos.io/nouveautes. La dernière édition, du 28 septembre 2026, présente le module Banking et le prévisionnel de trésorerie en bêta. Les versions majeures font l'objet d'un webinaire, comme la version 5 en mars 2026.
-      icon: i-heroicons-newspaper
-    - title: Une communauté
-      description: Le forum community.dokos.io, les tiers-lieux et fablabs rencontrés au Faire Festival, les contributeurs externes. Nous sommes aussi membre fondateur de l'association PDP Libre.
-      icon: i-heroicons-user-group
-
-reversibility:
-  title: Ce que la licence vous donne
-  description: Publier sous licence libre engage l'éditeur autant que l'utilisateur.
-  items:
-    - title: Lire le code
-      description: Vos équipes ou un tiers peuvent auditer le logiciel, sans accord de confidentialité.
-      icon: i-heroicons-magnifying-glass
-    - title: Modifier et contribuer
-      description: Corriger, étendre, proposer. Les contributions externes sont intégrées quand elles passent la revue.
-      icon: i-heroicons-code-bracket
-    - title: Reprendre l'installation ailleurs
-      description: Votre site reste exploitable par un autre prestataire, ou par vous, avec le même code.
-      icon: i-heroicons-arrows-right-left
-    - title: Forker
-      description: Le droit que donne la licence. Nous l'avons exercé nous-mêmes à partir de Frappe et d'ERPNext.
-      icon: i-heroicons-arrows-pointing-out
+    - title: Le forum
+      description: Utilisateurs, intégrateurs et équipe échangent sur community.dokos.io, ouvert à tous.
+      to: https://community.dokos.io
+    - title: PDP Libre
+      description: Nous sommes membre fondateur de PDP Libre, le collectif des éditeurs open source engagés sur la facturation électronique.
+      to: https://pdplibre.org
+    - title: Les rencontres
+      description: Des salons comme Open Source Experience, des rencontres comme le Faire Festival. Nous y retrouvons utilisateurs et contributeurs.
 
 cta:
   title: Commencez par le dépôt
@@ -168,10 +115,5 @@ cta:
     - label: Ouvrir le GitLab
       to: https://gitlab.com/dokos
       target: _blank
-      size: xl
-      color: primary
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: neutral
-      variant: outline

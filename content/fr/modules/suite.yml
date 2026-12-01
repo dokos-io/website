@@ -37,6 +37,7 @@ theme: site-web-outils-numeriques
 author: Frappe Technologies et contributeurs
 
 publisher: frappe
+status: soon
 licence: AGPLv3
 version: v5
 related: [wiki, raven, support, builder]

@@ -200,10 +200,10 @@ core:
       note: Référentiel de certification des systèmes de caisse du LNE. Avec le module Certification Caisse et une licence délivrée par Dokos SAS.
       link: { label: Les certifications, to: /fr/certifications }
     - label: Facturation électronique
-      value: Émission et réception
+      value: Réception
       status: Disponible
       state: ok
-      note: Factures CII, Factur-X et UBL, par la plateforme agréée de votre choix.
+      note: Factures CII, Factur-X et UBL, par la plateforme agréée de votre choix. L'émission sera disponible avant l'échéance de septembre 2027.
       link: { label: eTransactions, to: /fr/modules/etransactions }
 
 # Layer 4: the open source base, and the tools Dokos connects to.

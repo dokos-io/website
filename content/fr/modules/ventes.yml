@@ -2,7 +2,7 @@
 # point-de-vente, facturx, rapports), doc.dokos.io/v5/dokos/comptabilite/acomptes,
 # doc.dokos.io/v5/dokos/comparaison-erpnext, doc.dokos.io/nouveautes (28 septembre 2026),
 # content/fr/blog/2026/facturation-electronique.md (mise à jour du 3 novembre 2026 : réception et raccordement
-# à une plateforme agréée en service, émission en production, confirmé le 2026-11-06).
+# à une plateforme agréée en service). Émission pas encore ouverte, disponible avant l'échéance de septembre 2027 (Céline, 1er décembre 2026).
 #
 # Captures à prendre (demo.dokos.cloud) :
 # - hero.webp : l'espace de travail Ventes (/app/selling), cartes et raccourcis
@@ -156,8 +156,9 @@ faq:
 
     - label: Mes factures de vente partent-elles par une plateforme agréée ?
       content: >-
-        Oui. Avec eTransactions, Dokos émet vos factures de vente et reçoit celles de vos fournisseurs, aux formats CII, Factur-X
-        et UBL, par la plateforme agréée de votre choix. Voir le module [eTransactions](/fr/modules/etransactions).
+        Pas encore. Avec eTransactions, Dokos reçoit déjà les factures de vos fournisseurs, aux formats CII, Factur-X et UBL,
+        par la plateforme agréée de votre choix. L'émission de vos factures de vente sera disponible avant l'échéance de septembre 2027.
+        Voir le module [eTransactions](/fr/modules/etransactions).
 
 bottom_cta:
   title: Posez-nous vos questions sur les ventes dans Dokos.

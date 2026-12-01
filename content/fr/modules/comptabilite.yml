@@ -101,7 +101,8 @@ features:
       statut (Réceptionnée, En attente de validation, Intégrée, Refusée, Abandonnée). Dokos crée la facture
       fournisseur en brouillon et notifie l'équipe comptable, qui vérifie le montant et l'échéance avant de
       valider. Un indicateur affiche par quelle plateforme la facture est arrivée. Côté émission, Dokos génère
-      le fichier Factur-X à la validation d'une facture de vente et l'envoie par la plateforme agréée.
+      le fichier Factur-X à la validation d'une facture de vente. L'envoi par la plateforme agréée sera disponible
+      avant l'échéance de septembre 2027.
     badge: Facturation électronique
   - title: Le module Banque rapproche vos relevés
     description: >-
@@ -156,7 +157,7 @@ faq:
         Depuis septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques, et les
         grandes entreprises et les ETI doivent les émettre. Les PME et les microentreprises émettent à partir de
         septembre 2027. Dokos reçoit déjà les factures électroniques par une plateforme agréée et génère le
-        Factur-X à la validation. L'envoi par la plateforme agréée est en cours de développement.
+        Factur-X à la validation. L'envoi par la plateforme agréée sera disponible avant l'échéance de septembre 2027.
     - label: Qu'est-ce qui change par rapport à la comptabilité d'ERPNext ?
       content: >-
         Dokos numérote les factures à la validation en séquence continue, interdit la suppression des

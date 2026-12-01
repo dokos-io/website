@@ -16,7 +16,7 @@ defineProps<{
     <section class="bg-paper px-2 pb-10 sm:px-6 sm:pb-14 lg:px-14">
         <div class="rounded-2xl bg-dokos-900 text-white">
             <div class="mx-auto flex max-w-[1360px] flex-wrap items-start gap-x-16 gap-y-8 px-4 py-24 sm:px-8 sm:py-28">
-                <h2 class="h26-reveal-x flex-[1_1_480px] text-[clamp(3rem,7vw,6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
+                <h2 class="h26-reveal-x flex-[1_1_480px] text-[clamp(2.5rem,5.5vw,4.75rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
                     {{ block.title }}<span class="text-accent">.</span>
                 </h2>
                 <div class="flex flex-[1_1_440px] flex-col gap-5 lg:pt-4">

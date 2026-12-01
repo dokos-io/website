@@ -35,7 +35,7 @@ scope:
       description: Pour les entreprises qui facturent des particuliers, le module Certification Caisse est certifié par le LNE. Vous l'installez et vous demandez une licence à Dokos SAS. La licence porte les clés de signature de chaque société et l'accès au journal de signature externe de Dokos SAS. Les empreintes du périmètre certifié sont publiées sur la page Certifications.
       icon: i-octicon-law
     - title: Facturation électronique
-      description: Émission et réception des factures CII, Factur-X et UBL, par la plateforme agréée de votre choix.
+      description: "Réception des factures CII, Factur-X et UBL, par la plateforme agréée de votre choix. L'émission sera disponible avant l'échéance de septembre 2027."
       icon: i-heroicons-document-check
     - title: Rapprochement bancaire
       description: Vos relevés arrivent chaque jour par Bank, ou vous les importez en OFX, CSV, XLSX ou PDF. Le module Banking, en bêta, propose les correspondances. Le prévisionnel de trésorerie, en bêta, lit vos factures, vos commandes et vos abonnements.

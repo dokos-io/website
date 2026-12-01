@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { t } = useI18n({
+const { t, locale } = useI18n({
     useScope: 'local',
 })
 
@@ -39,6 +39,8 @@ const links = computed(() => {
         {
             label: t('services'),
             children: [
+                // French-only page, so a French-only link.
+                ...(locale.value === 'fr' ? [{ label: t('together'), to: localePath('/travailler-ensemble') }] : []),
                 { label: t('engineering'), to: localePath('/ingenierie') },
                 { label: t('operations'), to: localePath('/exploitation') },
                 { label: t('managed_frappe'), to: localePath('/exploitation/frappe-erpnext') },
@@ -154,6 +156,7 @@ const links = computed(() => {
     open_source: Éditeur open source
     certifications: Certifications & conformité
     services: Services
+    together: Comment nous travaillons ensemble
     engineering: Ingénierie
     operations: Exploitation
     managed_frappe: Experts Frappe & ERPNext

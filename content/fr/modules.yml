@@ -1,44 +1,120 @@
 title: L'écosystème Dokos
-description: "Une seule base de données, et les applications qui s'y branchent : les modules d'ERPNext, les applications de Frappe et celles que Dokos SAS édite."
+description: "Une seule base de données, et les applications qui s'y branchent : les modules de Dokos, les applications de Frappe et celles que Dokos SAS édite. Toutes sont gratuites."
 navigation: false
 
+# Rangée du point de vue du visiteur : la promesse, son métier, ce qui est inclus, puis qui fait quoi.
 hero:
   headline:
-    label: Version 5, sur Frappe et ERPNext v16
-    icon: i-simple-icons-gitlab
-  title: L'écosystème <span class="text-primary">Dokos</span>
-  description: Dokos est une base de données de gestion et une suite d'applications qui la partagent. Vous installez celles dont vous avez besoin depuis la marketplace de Dokos Cloud, et elles lisent les mêmes clients, articles, factures et projets. Vos équipes y travaillent, et vos agents IA aussi.
+    label: L'écosystème Dokos
+  title: Une seule base
+  description: Toutes les applications de votre métier partagent vos clients, vos articles, vos factures et vos projets, saisis une seule fois. Vos équipes comme vos agents IA y travaillent avec les mêmes droits.
+  # Le schéma à droite du hero (components/landing2026/Landing2026Hub.vue) : la base au centre, des
+  # applications réelles autour ; Dokos AI en corail, pour les agents IA de la description.
+  hub:
+    title: Vos données
+    records: [Clients, Articles, Factures, Projets]
+    apps:
+      - name: Ventes
+        to: /fr/modules/ventes
+      - name: Comptabilité
+        to: /fr/modules/comptabilite
+      - name: Stocks
+        to: /fr/modules/stocks
+      - name: CRM
+        to: /fr/modules/crm
+      - name: Dokos AI
+        to: /fr/modules/dokos-ai
+        highlight: true
+      - name: Helpdesk
+        to: /fr/modules/support
+      - name: Tribu
+        to: /fr/modules/tribu
+      - name: Bank
+        to: /fr/modules/bank
   links:
     - label: Essayer Dokos
       to: https://cloud.dokos.io
       target: _blank
-      size: xl
-      color: primary
-      icon: i-heroicons-rocket-launch
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: neutral
-      variant: outline
 
-scope:
-  title: Trois familles d'applications, un seul site
-  description: Toutes sont publiées sous licence libre et s'installent sur la même base.
-  items:
-    - title: La base, Dodock et Dokos
-      description: Dodock est le cadre applicatif, Dokos la gestion d'entreprise construite dessus. Ensemble, ils fournissent les documents, les droits, les flux de validation, les rapports et l'API que toutes les applications utilisent.
-      icon: i-heroicons-circle-stack
-      badge: Édités par Dokos SAS
-    - title: Les applications Frappe
-      # source: champ publisher: frappe des pages content/fr/modules/*.yml (Drive et Print Designer retirés, applications abandonnées)
-      description: CRM, Helpdesk, Insights, Builder, Wiki, Raven, Learning, Newsletter, Blog, Telephony, eCommerce Integrations. Publiées par Frappe, elles tournent sur Dokos telles quelles et nous les exploitons au même titre que les nôtres.
-      icon: i-simple-icons-frappe
-      badge: Publiées par Frappe
-    - title: Les applications éditées par Dokos SAS
-      # source: champ publisher: dokos des pages content/fr/modules/*.yml ; dépôts gitlab.com/dokos
-      description: Bank, Bookings, eTransactions, Construction, Hiboutik, WooCommerce, Tribu, Dokos AI, Dokos CLI, ainsi que nos versions de Webshop et de Payments. Écrites pour les besoins des entreprises et associations françaises, publiées sur notre GitLab.
-      icon: i-heroicons-puzzle-piece
-      badge: Éditées par Dokos SAS
+# Les domaines viennent de utils/themes.ts et de content/fr/ecosysteme/*.yml (description de chaque page).
+domains:
+  title: Par domaine métier
+  description: Chaque domaine regroupe les applications qui partagent les mêmes documents.
+  # Textes propres à cette page, quand la description de la page du domaine est trop longue ici.
+  texts:
+    intelligence-artificielle: Un assistant qui répond à partir de vos documents, et les agents IA de votre choix, avec les droits que vous leur donnez.
+
+# Aucune application ne s'ajoute au prix de l'abonnement (confirmé par Céline, 30 novembre 2026). Seule la
+# certification caisse, à part, a une licence : lien vers l'article de blog en attendant une page dédiée.
+# Les groupes sont calculés dans pages/modules/index.vue : les modules métier de l'application Dokos sont
+# installés d'office (Dokos, Dodock et Intégrations sont laissés au schéma et aux menus), `status: soon` dans
+# la fiche d'une application la range dans « Bientôt disponible ».
+apps:
+  title: Toutes les applications
+  description: Aucune application ne s'ajoute au prix de votre abonnement. Les modules de Dokos sont installés d'office, les autres s'ajoutent depuis la marketplace de Dokos Cloud ou sur votre propre serveur.
+  link:
+    label: Voir les tarifs
+    to: /fr/tarifs
+  groups:
+    included: Installé avec Dokos
+    marketplace: À ajouter depuis la marketplace
+    soon: Bientôt disponible
+  note:
+    text: "Seule exception : pour encaisser avec une caisse certifiée, le module Certification Caisse fonctionne avec une licence de Dokos SAS, à 200 € HT par société, payée une seule fois."
+    label: La certification caisse
+    to: /fr/certifications
+  # La fonction en français, à côté des noms de produit qui ne la disent pas (clé : nom du fichier de l'application).
+  functions:
+    bank: synchronisation bancaire
+    builder: éditeur de pages web
+    construction: devis et situations de chantier
+    crm: suivi des prospects
+    dokos-ai: suggestions et rapports IA
+    dokos-cli: ligne de commande et MCP
+    e-commerce: boutique en ligne
+    ecommerce-integrations: Shopify et marketplaces
+    etransactions: factures électroniques reçues
+    hiboutik: caisse enregistreuse
+    insights: tableaux de bord
+    learning: formation en ligne
+    newsletter: lettres d'information
+    raven: messagerie d'équipe
+    suite: bureautique en ligne
+    support: support client
+    telephony: téléphonie
+    tribu: adhérents et cotisations
+    wiki: documentation
+    woocommerce: connecteur de boutique
+
+# Le schéma de la page OSXP 2026 (components/osxp2026/Osxp2026Stack.vue), sans Orange. Dodock n'est pas
+# nommé pour ne pas ajouter un nom : sa fiche reste dans la liste. La promesse d'exploitation des applications
+# Frappe est confirmée par Céline (30 novembre 2026).
+stack:
+  title: Qui fait quoi
+  description: Trois étages, du framework aux applications. Tout est publié sous licence libre.
+  tiers:
+    apps: Applications
+    software: Logiciels de gestion
+    framework: Framework
+  apps:
+    - name: Nos applications et celles de Frappe
+      text: Bank, Tribu, Dokos AI, CRM, Helpdesk… Celles de Frappe tournent sur ERPNext comme sur Dokos, et nous les exploitons au même titre que les nôtres.
+    - name: Vos applications
+      text: Ce qui manque encore à votre métier, construit sur la même base.
+  dokos:
+    name: Dokos
+    text: La version française d'ERPNext, que nous éditons, avec la facturation électronique et la caisse certifiée LNE.
+  erpnext:
+    name: ERPNext
+    text: Le logiciel de gestion libre, utilisé dans le monde entier.
+  frappe:
+    name: Frappe
+    text: "Le framework commun, une base dont chaque application hérite : les droits, l'API, l'historique, les rapports."
+  company:
+    name: Dokos SAS
+    text: Édite Dokos et ses applications, les exploite, et construit les vôtres.
 
 cta:
   title: Il vous manque une application
@@ -46,10 +122,5 @@ cta:
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
     - label: Nous bâtissons vos applications
       to: /fr/ingenierie
-      size: xl
-      color: neutral
-      variant: outline

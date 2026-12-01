@@ -23,7 +23,7 @@ defineProps<{
     <section id="stand" class="scroll-mt-20 bg-paper px-2 pb-2 sm:px-6 sm:pb-6 lg:px-14 lg:pb-14">
         <div class="rounded-2xl bg-dokos-500 text-white">
             <div class="mx-auto flex max-w-[1360px] flex-col gap-16 px-4 pt-24 pb-16 sm:px-8 sm:pt-28 sm:pb-20">
-                <h2 class="h26-reveal-x text-[clamp(3rem,7vw,6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
+                <h2 class="h26-reveal-x text-[clamp(2.5rem,5.5vw,4.75rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
                     {{ block.title }}<span class="text-accent">.</span>
                 </h2>
 

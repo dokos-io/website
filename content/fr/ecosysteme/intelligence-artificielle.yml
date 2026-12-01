@@ -1,111 +1,189 @@
-title: Pour vos équipes et vos agents IA
-description: "Le cerveau de l'entreprise, pour vos équipes et vos agents IA. Dokos AI répond à partir de vos documents et agit dans les limites de son rôle IA. Son serveur MCP, comme celui de Dokos CLI, connecte Claude, ChatGPT, Gemini, Le Chat ou l'assistant de votre choix, avec les mêmes droits qu'un utilisateur."
+title: L'IA, avec les mêmes règles que vos équipes
+description: "Flow, Dokos AI ou l'assistant de votre choix branché par MCP : trois façons de travailler avec l'IA dans Dokos, avec vos propres clés d'API et le fournisseur que vous choisissez. L'IA agit avec les droits de l'utilisateur."
 navigation:
   title: IA & agents
   icon: i-heroicons-cpu-chip
 
+# La page répond à « quel choix j'ai, lequel je fais, et pourquoi » : le comparatif, le chemin des données, le
+# détail de chaque option, des exemples, les règles communes, la technique, puis l'aide au choix.
+# Faits (Céline, 1er décembre 2026) : Flow est le chat, sur sa propre page, actif sur le site de l'utilisateur ;
+# Dokos AI reste, pour les suggestions dans les formulaires, les rapports IA par email et les restrictions
+# au-dessus du MCP ; le MCP sert à un assistant externe. Flow et Dokos AI fonctionnent avec les clés d'API du
+# client, qui choisit son fournisseur et maîtrise ses coûts ; il suffit de saisir sa clé (procédure dans la
+# documentation, comme pour le MCP). Flow est disponible pour tous. Studio fonctionne avec Flow, Dokos AI et le
+# MCP. Un assistant branché par MCP demande votre accord avant d'écrire si vous le lui demandez. Le MCP
+# fonctionne sans Dokos AI. Coût indicatif d'un usage courant : une vingtaine d'euros par mois au plus.
+# Ordre : la valeur (exemples, adaptation au métier), puis le choix, puis la confiance (données, règles).
+order: [sections, choices, dataflow, scope, modules, cta]
+
 hero:
   headline:
     label: L'écosystème Dokos
-    icon: i-heroicons-cpu-chip
     to: /fr/modules
-  title: Le cerveau de l'entreprise,<br>pour vos équipes et vos <span class="text-primary">agents IA</span>.
-  description: Un agent qui travaille dans Dokos lit les mêmes documents que vos équipes, avec les mêmes droits, et chaque action qu'il fait apparaît dans l'historique du document. Dokos AI est l'assistant intégré au site. Dokos AI et Dokos CLI connectent l'assistant de votre choix par leur serveur MCP.
+  title: L'IA, avec les mêmes règles que vos équipes
+  description: Trois façons de travailler avec l'IA dans Dokos, que vous pouvez combiner. Dans tous les cas, l'IA agit avec les droits de l'utilisateur, et chaque action reste dans l'historique du document.
   links:
-    - label: Dokos AI
-      to: /fr/modules/dokos-ai
-      size: xl
-      color: primary
-      icon: i-heroicons-sparkles
-    - label: Dokos CLI et MCP
-      to: /fr/modules/dokos-cli
-      size: xl
-      color: neutral
-      variant: outline
-      icon: i-heroicons-command-line
+    - label: Comparer les trois
+      to: "#choisir"
+    - label: Nous écrire
+      to: /fr/contact
+  # L'assistant crée un tableau de bord Insights, sous-titré en français (vidéo de l'accueil).
+  video: /home/2026/ai/flux-insights.webm
+  video_mp4: /home/2026/ai/flux-insights.mp4
+  # Image d'attente propre à cette page : le tableau de bord, plutôt que l'écran de chat vide.
+  poster: /ecosysteme/ia/insights-poster.webp
 
-assistants:
-  title: Avec l'assistant que vous utilisez déjà
-  description: Dokos AI ouvre un serveur MCP protégé par OAuth. Vous le branchez dans votre assistant, qui agit ensuite avec votre compte et vos droits.
-  note: Les connecteurs MCP dépendent de l'offre de chaque assistant.
-  items:
-    - { name: Claude, logo: /ai/claude.svg }
-    - { name: ChatGPT, logo: /ai/chatgpt.svg }
-    - { name: Gemini, logo: /ai/gemini.svg }
-    - { name: Le Chat de Mistral, logo: /ai/mistral.svg }
-    - { name: Grok, logo: /ai/grok.svg }
-    - { name: Microsoft Copilot, logo: /ai/copilot.svg }
-    - { name: Perplexity, logo: /ai/perplexity.svg }
+choices:
+  id: choisir
+  title: Quelle IA, pour quel usage
+  description: Les mêmes questions pour chacune. Vous pouvez en utiliser une, deux ou les trois.
+  rows:
+    - { key: what, label: Ce que c'est }
+    - { key: for, label: Pour vous si }
+    - { key: cost, label: Ce que ça coûte }
+    - { key: data, label: Où vont vos questions }
+    - { key: start, label: Pour démarrer }
+  options:
+    - name: Flow
+      tag: Le chat
+      values:
+        what: Un chat, sur sa propre page, qui retrouve vos chiffres, prépare vos documents et agit dans votre site Dokos.
+        for: Vous voulez interroger vos données et préparer vos devis en discutant, sans autre outil.
+        cost: Votre propre clé d'API, payée au fournisseur à l'usage. Pour un usage courant, comptez une vingtaine d'euros par mois au plus.
+        data: Chez le fournisseur d'IA que vous choisissez, Mistral en Europe par exemple.
+        start: Créer une clé d'API chez le fournisseur de votre choix, puis la saisir dans Dokos. Quelques minutes, la documentation vous guide.
+    - name: Dokos AI
+      tag: L'IA dans vos écrans
+      values:
+        what: Des suggestions pendant la saisie, des rapports synthétisés par email, et des limites pour les assistants externes.
+        for: Vous voulez que l'IA vous aide là où vous travaillez déjà, sans ouvrir de chat.
+        cost: La même clé d'API que Flow.
+        data: Chez le fournisseur d'IA que vous choisissez.
+        start: La même clé d'API que Flow.
+      link:
+        label: Découvrir Dokos AI
+        to: /fr/modules/dokos-ai
+    - name: Votre assistant
+      tag: Par MCP
+      values:
+        what: Claude, ChatGPT, Le Chat ou l'assistant de votre choix, branché sur votre site.
+        for: Votre équipe travaille déjà avec un assistant IA et veut y retrouver Dokos.
+        cost: L'abonnement que vous avez déjà chez votre assistant.
+        data: Chez l'éditeur de votre assistant.
+        start: Ajouter le connecteur MCP dans votre assistant, si son offre le permet. Un peu plus technique, la documentation explique chaque étape.
+      logos:
+        - { name: Claude, logo: /ai/claude.svg }
+        - { name: ChatGPT, logo: /ai/chatgpt.svg }
+        - { name: Gemini, logo: /ai/gemini.svg }
+        - { name: Le Chat, logo: /ai/mistral.svg }
+        - { name: Grok, logo: /ai/grok.svg }
+        - { name: Copilot, logo: /ai/copilot.svg }
+        - { name: Perplexity, logo: /ai/perplexity.svg }
+      link:
+        label: Dokos CLI et le serveur MCP
+        to: /fr/modules/dokos-cli
+  note: Les trois se combinent. Dokos AI fixe par exemple les limites de l'assistant que vous branchez par MCP. Les connecteurs MCP dépendent de l'offre de chaque assistant.
 
+dataflow:
+  title: Où passent vos données
+  # Animé (components/landing2026/Landing2026Dataflow.vue) : la question part vers l'IA, la réponse revient.
+  legend:
+    question: La question part vers l'IA
+    answer: La réponse revient dans Dokos
+  description: Vos documents restent dans votre site Dokos. Seules les questions et les éléments utiles à la réponse partent vers l'IA, et c'est vous qui choisissez où.
+  lanes:
+    - label: Avec Flow et Dokos AI
+      steps:
+        - { name: Votre site Dokos, text: Flow et Dokos AI y travaillent avec vos droits. }
+        - { name: Votre clé d'API, text: "Elle est à vous, et vous en suivez l'usage." }
+        - { name: Le fournisseur que vous choisissez, text: "Mistral, OpenAI, Anthropic…", choice: true }
+    - label: Avec votre assistant, par MCP
+      steps:
+        - { name: Votre site Dokos, text: Le serveur MCP n'ouvre que ce que votre compte permet. }
+        - { name: Les limites de Dokos AI, text: "Si vous l'activez, vous fixez ce que l'assistant peut lire ou faire." }
+        - { name: L'assistant que vous utilisez, text: "Claude, ChatGPT, Le Chat…", choice: true }
+
+# Les exemples, à côté de la vidéo « quotidien » tournée dans Flow (question, devis préparé puis approuvé),
+# valables avec Flow comme avec un assistant branché par MCP. Exemples TVA et configuration à confirmer par CH.
+# Puis l'IA qui adapte Dokos au métier (Studio), qui fonctionne avec Flow, Dokos AI et le MCP.
+sections:
+  - title: Ce que vous lui demandez
+    description: Avec Flow ou avec votre assistant branché par MCP, quelques demandes traitées à partir de vos données.
+    video: /home/2026/ai/quotidien.webm
+    video_mp4: /home/2026/ai/quotidien.mp4
+    # Image d'attente propre à cette page : le devis préparé.
+    poster: /ecosysteme/ia/quotidien-poster.webp
+    features:
+      - title: « Liste les factures en retard ce mois-ci »
+        description: Il interroge vos factures et vous répond avec la liste et les montants.
+      - title: « Prépare le devis de ce client, comme sa dernière commande »
+        description: Il prépare le document. Vous le relisez, puis vous le validez.
+      - title: « Rédige les descriptions de ces articles »
+        description: Il propose les textes, que vous acceptez ou corrigez.
+      - title: « Explique-moi comment faire un avoir »
+        description: Il vous donne la marche à suivre, étape par étape.
+      - title: « Configure ma TVA »
+        description: Il vous pose les questions utiles sur votre activité et prépare le paramétrage. Vous le validez avant qu'il soit appliqué.
+      - title: « Accompagne-moi dans la configuration de mon site »
+        description: Il vous guide étape par étape, de votre société à vos premiers documents.
+  - title: Quand votre métier le demande
+    align: left
+    description: "Un tableur qui circule entre collègues, un suivi tenu à la main : décrivez à votre assistant ce dont vous avez besoin, et il prépare une application sur mesure dans Studio. Elle s'appuie sur vos données Dokos, et chacun n'y voit que ce que ses droits permettent. Vous pouvez ensuite la retoucher à la souris, ou demander à l'assistant de la faire évoluer. Avec Flow comme avec votre assistant branché par MCP."
+    # Vidéo : la fin de la vidéo « hero-suivi » (Documents/dokos-demo-contenu/video-hero/export-hero-suivi-jour,
+    # haute-qualite/hero-1440.mp4, à partir de 13,3 s), recadrée sur la demande et la fenêtre de Studio.
+    video: /ecosysteme/ia/studio-suivi.webm
+    video_mp4: /ecosysteme/ia/studio-suivi.mp4
+    poster: /ecosysteme/ia/studio-suivi-poster.webp
+
+# Sur fond crème : le schéma des données, juste avant, est déjà dans la carte bleu nuit.
 scope:
-  title: Les règles, les mêmes pour tous
-  description: Ce qu'un agent peut faire dans Dokos est défini par ce que la base applique déjà à chaque utilisateur.
+  title: Les règles, quel que soit votre choix
+  description: Ce qu'une IA peut faire dans Dokos est fixé par ce que la base applique déjà à chaque utilisateur.
   items:
     - title: Les droits d'un utilisateur
-      description: Un agent se connecte avec un compte et des rôles. Il ne lit et n'écrit que ce que ce compte peut lire et écrire.
-      icon: i-heroicons-shield-check
-    - title: Lire ou écrire, vous choisissez
-      description: Un rôle IA (lecteur, rédacteur ou gestionnaire) fixe ce que l'assistant peut faire pour chaque personne. Des règles de contrôle encadrent les assistants branchés par MCP.
-      icon: i-heroicons-hand-raised
+      description: Une IA se connecte avec un compte et des rôles. Elle ne lit et n'écrit que ce que ce compte peut lire et écrire.
+    - title: Des limites en plus
+      description: Si vous activez Dokos AI, il ajoute ses restrictions au-dessus du serveur MCP. Vous fixez ce qu'un assistant externe peut lire ou faire, en plus des droits du compte.
+    # source : bloc « Au quotidien » de l'accueil (l'assistant demande votre accord avant d'écrire).
+    - title: Votre accord avant d'écrire
+      description: Flow prépare les écritures, et vous les validez avant qu'elles soient appliquées. Un assistant branché par MCP fait de même si vous le lui demandez.
     - title: Chaque action dans l'historique
-      description: Une écriture faite par un agent apparaît dans la chronologie du document, comme celle d'une personne, avec son auteur et son heure.
-      icon: i-heroicons-clock
-    - title: Un serveur MCP
-      description: Dokos CLI expose les lectures, les écritures, les rapports et les schémas de votre site à tout agent compatible MCP.
-      icon: i-heroicons-command-line
-    - title: Des compétences écrites pour vos processus
-      description: Une compétence Dokos AI est un fichier Markdown avec un en-tête YAML, dédié à un processus précis. Nous les écrivons avec vous en mission d'ingénierie IA.
-      icon: i-heroicons-document-text
-    - title: L'API REST sous tout cela
-      description: Chaque document, chaque rapport et chaque droit sont accessibles par l'API, pour vos propres outils et vos propres agents.
-      icon: i-heroicons-code-bracket
-
-operations:
-  title: Ce qui tourne déjà sans agent
-  description: Des automatisations livrées dans le produit, que les agents prolongent.
-  items:
-    - title: Factures fournisseur lues par OCR
-      description: L'OCR extrait les données d'une facture PDF avec Amazon Textract et prépare la facture d'achat. Sur Dokos V5, cette lecture est reprise par eTransactions.
-      icon: i-heroicons-document-magnifying-glass
-    - title: Factures électroniques reçues
-      description: eTransactions lit les factures CII, Factur-X et UBL et se raccorde à une plateforme agréée pour la réception.
-      icon: i-heroicons-document-check
-    - title: Rapprochement bancaire
-      description: Le module Banking, en bêta, propose les correspondances entre relevés et écritures, avec un prévisionnel de trésorerie.
-      icon: i-heroicons-building-library
-    - title: Pages web générées
-      description: Frappe Builder génère une page à partir d'une description, via le service OpenRouter, facturé à l'usage.
-      icon: i-heroicons-globe-alt
+      description: Une écriture faite par une IA apparaît dans la chronologie du document, comme celle d'une personne, avec son auteur et son heure.
 
 modules:
-  title: Les applications de ce domaine
-  description: L'assistant intégré, et l'outil qui connecte les agents externes.
+  title: Pour les équipes techniques
+  description: Les briques sur lesquelles reposent l'assistant et les agents.
   items:
-    - title: Dokos AI
-      description: Un assistant branché sur les documents de votre site, avec des compétences métier et des droits fixés par son rôle IA.
-      icon: i-heroicons-sparkles
-      to: /fr/modules/dokos-ai
-      logo:
-        light: /frappe/dokos_logo.svg
-        dark: /frappe/dokos_logo.svg
-    - title: Dokos CLI
-      description: Interroge et pilote un site depuis un terminal, ou équipe un agent IA des mêmes capacités par son serveur MCP.
+    - title: Dokos CLI et MCP
+      description: Interroge et pilote un site depuis un terminal, et expose à tout agent compatible MCP les lectures, les écritures, les rapports et les schémas du site.
       icon: i-heroicons-command-line
       to: /fr/modules/dokos-cli
       logo:
         light: /frappe/dokos_logo.svg
         dark: /frappe/dokos_logo.svg
+    - title: Des compétences
+      description: Une compétence Dokos AI est un fichier Markdown dédié à un processus précis. Nous les écrivons avec vous en mission d'ingénierie IA.
+      icon: i-heroicons-document-text
+      to: /fr/ingenierie
+    - title: L'API REST
+      description: Chaque document, chaque rapport et chaque droit est accessible par l'API, pour vos propres outils et vos propres agents.
+      icon: i-heroicons-code-bracket
 
 cta:
-  title: Confiez un processus à un agent
-  description: Décrivez-le nous. Nous vous dirons ce que Dokos AI et le serveur MCP couvrent déjà, et ce qu'il reste à écrire.
+  title: Besoin d'aide pour choisir
+  description: Décrivez-nous votre usage. Nous vous dirons quelle combinaison vous convient, et ce qu'il reste à écrire pour confier un processus à l'IA.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
     - label: Ingénierie IA
       to: /fr/ingenierie
-      size: xl
-      color: neutral
-      variant: outline
+
+# Mis de côté en attendant CH : Amazon Textract (service américain) et OpenRouter facturé à l'usage contredisent
+# l'hébergement en Europe et « aucune application ne s'ajoute au prix de votre abonnement ».
+# operations:
+#   title: Ce qui tourne déjà sans agent
+#   items:
+#     - Factures fournisseur lues par OCR (Amazon Textract, repris par eTransactions en V5)
+#     - Factures électroniques reçues (eTransactions)
+#     - Rapprochement bancaire (Banking, en bêta)
+#     - Pages web générées (Frappe Builder, via OpenRouter, facturé à l'usage)

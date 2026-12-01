@@ -66,6 +66,15 @@ const landingSchema = z.object({
   chapters: obj().optional(),
   assist: obj().optional(),
   event: obj().optional(),
+  // Ecosystem page (content/fr/modules.yml): business areas; `apps` and `stack` are declared above.
+  domains: obj().optional(),
+  // Content-driven 2026 pages: the order of the blocks (components/landing2026/Landing2026Page.vue).
+  order: arr().optional(),
+  // IA page: side by side choices and where the data goes.
+  choices: obj().optional(),
+  dataflow: obj().optional(),
+  // Certifications page: fingerprints of the certified version.
+  integrity: obj().optional(),
   // Pricing page: how to choose, before the tables.
   guide: obj().optional(),
   // « Comment nous travaillons ensemble » (content/fr/travailler-ensemble.yml, components/together2026/).
@@ -114,6 +123,8 @@ const moduleSchema = z.object({
   // Product page blocks (see pages/modules/[slug].vue): what the app is,
   // who it is for, how it fits in a Dokos site, how to get it.
   publisher: z.string().optional(),
+  // `soon`: listed on the ecosystem page as coming soon, not yet offered.
+  status: z.string().optional(),
   licence: z.string().optional(),
   marketplace: z.string().optional(),
   docs: z.string().optional(),

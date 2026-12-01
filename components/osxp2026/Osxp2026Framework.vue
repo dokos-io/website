@@ -20,7 +20,7 @@ defineProps<{
         <div class="osx-blueprint overflow-hidden rounded-2xl bg-dokos-500 text-white">
             <div class="mx-auto flex max-w-[1360px] flex-col gap-16 px-4 py-24 sm:px-8 sm:py-32">
                 <div class="flex flex-wrap items-end gap-x-16 gap-y-6">
-                    <h2 class="h26-reveal-x flex-[1_1_640px] text-[clamp(3rem,7vw,6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
+                    <h2 class="h26-reveal-x flex-[1_1_640px] text-[clamp(2.5rem,5.5vw,4.75rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
                         {{ block.title }}<span class="text-accent">.</span>
                     </h2>
                     <p class="h26-reveal flex-[1_1_360px] text-lg leading-relaxed text-dokos-100">{{ block.description }}</p>
