@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { AI_THEME_SLUG, THEMES } from '~/utils/themes'
+import { canonicalPath } from '#shared/canonical-path.mjs'
 
 // 2026 design: cream header and footer, light only.
 definePageMeta({ design2026: true, colorMode: 'light' })
@@ -116,7 +117,7 @@ const functionOf = (m: any): string | undefined => page.value?.apps?.functions?.
         <p class="font-typed text-lg">{{ group.label }} <span class="text-accent">· {{ group.items.length }}</span></p>
         <ul class="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           <li v-for="module in group.items" :key="module.path" class="border-t border-dokos-500/20">
-            <NuxtLink :to="module.path" :title="module.description" class="group flex items-center gap-3 py-3.5">
+            <NuxtLink :to="canonicalPath(module.path)" :title="module.description" class="group flex items-center gap-3 py-3.5">
               <img v-if="module.logo" :src="module.logo.light" alt="" class="size-7 shrink-0 rounded-sm" loading="lazy">
               <UIcon v-else :name="module.icon || 'i-heroicons-cube'" class="size-7 shrink-0" />
               <span class="flex min-w-0 flex-col">

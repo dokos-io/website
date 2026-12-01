@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The content-driven pages (éditeur, ingénierie, souveraineté, exploitation,
- * écosystème, solutions) in the 2026 design. Same YAML as LandingPage: every
+ * écosystème, solutions) in the 2026 design. Same YAML as the former LandingPage: every
  * block is optional and rendered only when the content file declares it.
  * Cream paper, huge uppercase titles with a coral dot, ruled numbered lists,
  * Dokos blue and deep blue cards inset from the edges; icons are left out.
@@ -52,10 +52,7 @@ const NuxtLink = resolveComponent('NuxtLink')
         >
             <!-- Optional video beside the text (IA page: Flow at work). -->
             <template v-if="page.hero.video" #visual>
-                <video class="w-full rounded-xl shadow-[0_18px_40px_rgba(0,0,0,0.35)]" :poster="page.hero.poster" autoplay loop muted playsinline>
-                    <source :src="page.hero.video" :type="page.hero.video.endsWith('.webm') ? 'video/webm' : 'video/mp4'">
-                    <source v-if="page.hero.video_mp4" :src="page.hero.video_mp4" type="video/mp4">
-                </video>
+                <InViewVideo class="w-full rounded-xl shadow-[0_18px_40px_rgba(0,0,0,0.35)]" :src="page.hero.video" :fallback="page.hero.video_mp4" :poster="page.hero.poster" />
             </template>
             <!-- Or the steps of a mission (ingénierie page). -->
             <template v-else-if="page.hero.timeline" #visual>
@@ -113,9 +110,7 @@ const NuxtLink = resolveComponent('NuxtLink')
                         </div>
                         <div v-if="page.colored_section.image || page.colored_section.video" class="h26-reveal min-w-0 flex-[1_1_420px]">
                             <AppImage v-if="page.colored_section.image" :src="page.colored_section.image" class="w-full rounded-xl" loading="lazy" />
-                            <video v-else class="w-full rounded-xl" autoplay loop muted playsinline>
-                                <source :src="page.colored_section.video" type="video/mp4">
-                            </video>
+                            <InViewVideo v-else class="w-full rounded-xl" :src="page.colored_section.video" />
                         </div>
                     </div>
                 </div>
@@ -300,10 +295,7 @@ const NuxtLink = resolveComponent('NuxtLink')
                     <video v-else-if="section.controls" class="w-full rounded-xl shadow-[0_18px_40px_rgba(43,42,39,0.16)]" :poster="section.poster" :title="section.video_title" controls preload="metadata" playsinline>
                         <source :src="section.video" :type="section.video.endsWith('.webm') ? 'video/webm' : 'video/mp4'">
                     </video>
-                    <video v-else class="w-full rounded-xl shadow-[0_18px_40px_rgba(43,42,39,0.16)]" :poster="section.poster" autoplay loop muted playsinline>
-                        <source :src="section.video" :type="section.video.endsWith('.webm') ? 'video/webm' : 'video/mp4'">
-                        <source v-if="section.video_mp4" :src="section.video_mp4" type="video/mp4">
-                    </video>
+                    <InViewVideo v-else class="w-full rounded-xl shadow-[0_18px_40px_rgba(43,42,39,0.16)]" :src="section.video" :fallback="section.video_mp4" :poster="section.poster" />
                 </div>
             </section>
             </template>
