@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ParsedContent } from '@nuxt/content/dist/runtime/types'
-
-const { data: navigation } = await useAsyncData('navigation', () => fetchContentNavigation(), { default: () => [] })
-const { data: files } = useLazyFetch<ParsedContent[]>('/api/search.json', { default: () => [], server: false })
+const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('pages'), { default: () => [] })
+// The search index (~350 KB) is fetched the first time search is opened
+// (Cmd/Ctrl+K), not on every page load.
+const { files } = useDeferredSearchIndex()
 
 provide('navigation', navigation)
 </script>

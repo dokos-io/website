@@ -1,0 +1,39 @@
+title: Contact
+description: Tell us how your company works. We reply within two working days.
+navigation.icon: i-ic-outline-contact-page
+
+hero:
+  title: Contact us
+  align: center
+
+
+form:
+  title: 'Contact us'
+  description: "Tell us how your company works, what you manage today and what gets stuck. We reply within two working days."
+  name:
+    label: 'Name'
+    placeholder: 'Martine Dupond'
+  email:
+    label: 'Email'
+    placeholder: 'martine@dokos.io'
+  company:
+    label: 'Company'
+    placeholder: 'Your company or non-profit'
+  body:
+    label: 'How can we help you?'
+    placeholder: 'Tell us about your project or your need'
+  info: ''
+  button:
+    icon: i-ph-paper-plane-right
+    label: 'Send my message'
+
+contact_info:
+  - title: By e-mail
+    description: Write to us at hello@dokos.io
+    value: hello@dokos.io
+    to: "mailto:hello@dokos.io"
+    icon: i-material-symbols-attach-email-outline
+  - title: In Nancy
+    description: 59 rue du Vieil Aître, 54000 Nancy, France
+    value: 59 rue du Vieil Aître, 54000 Nancy, France
+    icon: i-material-symbols-add-location-alt-outline

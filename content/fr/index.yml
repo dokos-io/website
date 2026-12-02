@@ -1,229 +1,243 @@
-title: Dokos - Une Plateforme 100 % libre et éthique pour accompagner la réussite de votre entreprise
-description: LA plateforme 100% libre, éthique et puissante qui réunit tous vos besoins en un seul endroit.
+title: "Dokos, le cerveau de votre entreprise, en logiciel libre"
+description: "Ventes, achats, stocks, comptabilité, production, projets et RH dans une seule base. Dokos fait le travail répétitif, s'adapte à vos processus avec vos propres applications, et vous donne un assistant IA qui demande votre accord."
 navigation: false
+
+announcement:
+  label: Le système d'encaissement des particuliers de Dokos est certifié par le LNE.
+  cta: Voir les certifications
+  to: /fr/certifications
+
 hero:
-  title: LA plateforme 100% <span class="text-primary">libre, éthique et puissante</span> qui réunit tous vos besoins en un seul endroit.
-  description: L'alternative innovante pour les entreprises visionnaires.
-  image: hero_dokos.webp
   headline:
-    label: Une adaptation française d'ERPNext
-    to: https://erpnext.com
-    left_icon: i-flag-bl-4x3
-    right_icon: i-heroicons-arrow-top-right-on-square-20-solid
-    target: _blank
+    label: Version 5, sur Frappe et ERPNext v16
+    icon: i-simple-icons-gitlab
+  title: Dokos, le <span class="text-primary">cerveau</span><br>de votre entreprise.
+  # Three lines, one per layer of the stack on the right (components/home/HomeStack.vue).
+  points:
+    - layer: core
+      title: Saisi une fois, utilisé partout
+      description: Ventes, achats, stocks, comptabilité, production, projets et RH partagent une seule base. Dokos fait le travail répétitif.
+    - layer: apps
+      title: Des applications à votre mesure
+      description: Installez celles du catalogue, créez les vôtres sans code avec Studio, ou faites-les construire.
+    - layer: access
+      title: Un assistant à vos côtés
+      description: Dokos AI prépare le travail, dans les limites du rôle que vous lui donnez. Votre assistant habituel s'y connecte aussi, par MCP.
+  # The ecosystem drawn as a stack. Agents are never named by product: MCP only.
+  stack:
+    teams:
+      title: Vos équipes
+      note: dans le navigateur et sur mobile
+      to: /fr/modules/dokos
+    agents:
+      title: Vos agents IA
+      note: Accès MCP, avec l'agent de votre choix
+      to: /fr/ecosysteme/intelligence-artificielle
+    cli:
+      title: Dokos CLI
+      note: MCP local
+      to: /fr/modules/dokos-cli
+    label: Le cerveau de l'entreprise
+    apps_label: Applications
+    apps_note: chacune s'installe seule ou avec les autres
+    custom:
+      title: Vos applications
+      note: "applications métier · Studio"
+      to: /fr/ingenierie
+    apps:
+      - { title: Frappe CRM, domain: sales, to: /fr/modules/crm, publisher: frappe, note: "Prospection et suivi des affaires, du premier contact au devis Dokos." }
+      - { title: Helpdesk, domain: collab, to: /fr/modules/support, publisher: frappe, note: "Tickets de support, délais de réponse et base de connaissances." }
+      - { title: Insights, domain: finance, to: /fr/modules/insights, publisher: frappe, note: "Requêtes, graphiques et tableaux de bord sur vos données." }
+      - { title: Raven, domain: collab, to: /fr/modules/raven, publisher: frappe, note: "Messagerie d'équipe, avec vos documents Dokos dans la conversation." }
+      - { title: Builder, domain: web, to: /fr/modules/builder, publisher: frappe, note: "Création de pages web sans code, sur votre site Dokos." }
+      - { title: Suite, domain: collab, to: /fr/modules/suite, publisher: frappe }
+      - { title: Wiki, domain: collab, to: /fr/modules/wiki, publisher: frappe, note: "Documentation et procédures, avec relecture avant publication." }
+      - { title: Learning, domain: people, to: /fr/modules/learning, publisher: frappe, note: "Cours en ligne, sessions, quiz et certificats." }
+      - { title: Webshop, domain: web, to: /fr/modules/e-commerce, publisher: dokos, note: "Boutique en ligne et portail client, sur le catalogue de Dokos." }
+      - { title: Bank, domain: finance, to: /fr/modules/bank, publisher: dokos, note: "Synchronisation des comptes bancaires avec Dokos." }
+      - { title: eTransactions, domain: finance, to: /fr/modules/etransactions, publisher: dokos, note: "Facturation électronique et lecture des factures fournisseur." }
+      - { title: Paiements, domain: finance, to: /fr/modules/paiements, publisher: dokos, note: "Carte, prélèvement SEPA, PayPal et terminal SumUp." }
+      - { title: Telephony, domain: sales, to: /fr/modules/telephony, publisher: frappe, note: "Appels Exotel et Twilio depuis Helpdesk et le CRM." }
+      - { title: Newsletter, domain: web, to: /fr/modules/newsletter, publisher: frappe, note: "Envoi groupé d'e-mails à vos groupes de contacts." }
+      - { title: Tribu, domain: people, to: /fr/modules/tribu, publisher: dokos, note: "Adhérents, cotisations et dons, avec paiement en ligne." }
+      - { title: Dokos AI, domain: ai, to: /fr/modules/dokos-ai, publisher: dokos, note: "Un assistant qui lit vos données et prépare des écritures que vous validez." }
+    core:
+      title: Dokos
+      note: Ventes · Achats · Stocks · Comptabilité · Production · Projets · RH
+      tags: [IA intégrée, Encaissement certifié LNE, Facturation électronique]
+      to: /fr/modules/dokos
+    base:
+      title: Dodock · Frappe Framework · ERPNext
+      note: une base open source développée avec une communauté mondiale
+      # source: licences sur gitlab.com/dokos/dodock (MIT) et github.com/frappe/erpnext (GPLv3)
+      tag: MIT · GPLv3
+      to: /fr/modules/dodock
   links:
-    - label: Essayez Dokos
-      to: https://demo.dokos.cloud
-      size: xl
-      color: amber
-      icon: i-heroicons-play-circle-16-solid
-      trailing: false
+    - label: Essayer Dokos
+      to: https://cloud.dokos.io
       target: _blank
-    - label: Documentation
-      icon: i-ic-outline-library-books
       size: xl
-      color: gray
-      to: https://doc.dokos.io
-      target: _blank
-metrics:
-  items:
-    - title: + de 100 entreprises nous font confiance
-      description: Un logiciel puissant et complet qui remplace ou centralise  toutes vos applications quelque soit votre domaine d’activité
+      color: primary
       icon: i-heroicons-rocket-launch
-    - title: Un support sur mesure
-      description: Notre équipe est à votre écoute pour vous offrir un accompagnement personnalisé de qualité pour chacun de vos besoins
-      icon: i-heroicons-outline-ticket
-    - title: + de 300 membres
-      description: Une communauté d'entraide bienveillantes où l'on partage ses questions, ses expériences, ses idées.
-      icon: i-heroicons-outline-user-group
-sections:
-  - title: 'Un <span style=''color: #14b8a6''>logiciel d''entreprise</span> puissant'
-    description: <strong>Dokos est conçu pour répondre aux besoins des entreprises, de la PME à la multinationale.</strong><br><br> Découvrez une solution robuste et évolutive qui s’adapte parfaitement aux exigences croissantes de votre entreprise. Avec Dokos, vous accédez à un environnement qui centralise tous vos outils, vous permettant de gagner en efficacité, de simplifier vos processus et de mieux collaborer. Notre mission est de vous offrir une solution complète qui évolue avec votre entreprise.</br>
-    image: /home/workflow.png
-    image_bg_color: bg-teal-500
-    id: enterprise
-    align: right
-    features:
-      - name: Mode multisociété
-        description: Gérez plusieurs entreprises ou associations dans une seule interface. Ce service est inclus, sans frais supplémentaires, pour une gestion simplifiée.
-        icon: i-material-symbols-add-home-work-outline
-      - name: Workflows de validation
-        description: Automatisez vos processus de validation, connectez-vous en toute sécurité grâce au SSO, et utilisez un outil pensé pour les entreprises.
-        icon: i-octicon-workflow-16
-      - name: Editeur low-code
-        description: Personnalisez et créez de nouveaux processus facilement grâce à l’éditeur intégré, pour un logiciel qui s’adapte réellement à vos besoins.
-        icon: i-heroicons-code-bracket-square
-    links:
-      - label: Toutes les fonctionnaltés d'entreprise
-        to: https://doc.dokos.io/dodock
-        color: "teal"
-        icon: i-heroicons-arrow-right-20-solid
-        trailing: true
-        size: md
-        class: ml-8
-        target: _blank
-  - title: 'Une <span style=''color: #79C29B''>plateforme</span> qui grandit avec vous'
-    id: platform
-    description: <strong>Investissez dans un ERP qui accompagne toutes les phases de croissance de votre entreprise.</strong><br><br> Avec Dokos, vous choisissez une plateforme flexible et évolutive, conçue pour accompagner votre entreprise à chaque étape de sa croissance. Du sur-mesure à grande échelle, sans compromettre la stabilité, ni la sécurité.</br></br>
-    image: image/compte-de-resultat.png
-    image_bg_color: bg-teal-500
-    align: left
-    features:
-      - name: Robuste et scalable
-        description: Une base solide, capable de supporter les entreprises les plus exigeantes.
-        icon: i-iconoir-scale-frame-enlarge
-      - name: Entièrement personnalisable
-        description: Adaptez Dokos à vos besoins spécifiques grâce à une flexibilité inégalée.
-        icon: i-material-symbols-dashboard-customize-outline
-      - name: Des experts pour vous accompagner
-        description: Profitez de l’accompagnement de notre écosystème de partenaires et de l’expertise de notre équipe dédiée.
-        icon: i-material-symbols-contact-support-outline-rounded
-    links:
-      - label: Services
-        to: /fr/services
-        color: yellow
-        icon: i-heroicons-arrow-right-20-solid
-        trailing: true
-        size: md
-        class: ml-8
-      - label: Partenaires
-        to: /fr/partners
-        color: gray
-        icon: i-heroicons-arrow-right-20-solid
-        trailing: true
-        size: md
-        class: ml-8
-  - title: Gardez le <span class="text-primary">contrôle</span>
-    description: <strong>Soyez certain de ne pas être enfermé avec un éditeur ou un prestataire de service.</strong><br><br>Chez Dokos, vous avez toujours le contrôle de votre infrastructure et de vos données. Vous êtes libres de vos choix d’hébergement et de gestion, pour une indépendance totale.</br></br>
-    image: '/image/nuage-dashboard-dark.png'
-    image_bg_color: bg-teal-500 
-    id: control
-    align: right
-    features:
-      - name: Propriété des données
-        description: Vous êtes les seuls propriétaires de vos données. Nous vous fournissons tous les outils pour sauvegarder et exporter vos informations à tout moment.
-        icon: i-material-symbols-data-loss-prevention-outline
-      - name: Sécurité & Souveraineté
-        description: Développé en France et en Inde, Dokos est un logiciel sous licence libre, que vous pouvez héberger où vous le souhaitez, tout en bénéficiant de normes de sécurité de pointe.
-        icon: i-material-symbols-security-rounded
-      - name: SaaS ou auto-hébergement
-        description: Hébergez Dokos où bon vous semble et changez d’avis sans souci. Vos données peuvent être transférées facilement d’une infrastructure à l’autre.
-        icon: i-material-symbols-cloud-sync-outline-rounded
-    links:
-      - label: Dokos Cloud
-        to: https://dokos.cloud
-        color: green
-        icon: i-heroicons-arrow-right-20-solid
-        trailing: true
-        size: md
-        class: ml-8
-      - label: Documentation
-        to: https://doc.dokos.io/dodock
-        color: gray
-        icon: i-heroicons-arrow-right-20-solid
-        trailing: true
-        size: md
-        class: ml-8
-  - title: Un accompagnement  <span class="text-emerald-600">personnalisé</span>
-    description: <strong>Profitez d'un support sur mesure et entièrement adapté à vos besoins.</strong><br><br>Parce que chaque entreprise est unique, notre accompagnement s’adapte à vos spécificités et priorités. Nous mettons un point d’honneur à créer des solutions sur mesure, avec un coût juste et maîtrisé.</br></br>
-    image: image/dokos-communaute.webp
-    id: control
-    image_bg_color: bg-teal-500
-    align: left
-    features:
-      - name: Un partenariat de confiance
-        description: Nous nous adaptons à vous pour un accompagnement qui vous ressemble, garantissant efficacité et coûts maîtrisés.
-        icon: i-material-symbols-data-loss-prevention-outline
-      - name: Autonomie assurée
-        description: 'Vous choisissez votre niveau d’autonomie : formation, configuration, ou accompagnement complet, c’est vous qui décidez.'
-        icon: i-material-symbols-security-rounded
-      - name: Une communauté engagée
-        description: Rejoignez une communauté active et bienveillante, toujours prête à partager son expertise et à vous accompagner.
-        icon: i-material-symbols-cloud-sync-outline-rounded
-    links:
-      - label: Dokos Cloud
-        to: https://dokos.cloud
-        color: teal
-        icon: i-heroicons-arrow-right-20-solid
-        trailing: true
-        size: md
-        class: ml-8
-      - label: Documentation
-        to: https://doc.dokos.io/dodock
-        color: gray
-        icon: i-heroicons-arrow-right-20-solid
-        trailing: true
-        size: md
-        class: ml-8
-  - title: Une <span class="text-primary">version française</span> d'ERPNext
-    description: <strong>Dokos, une adaptation locale pensée pour les entreprises françaises et européennes.</strong><br><br>Dokos est un <i>fork</i> d'ERPNext, spécialement conçu pour répondre aux besoins des entreprises européennes. Il combine les fonctionnalités avancées d’ERPNext avec toutes les conditions de conformité à mettre en place pour les utilisateurs français.
-    image: /home/dokos-dashboard.png
-    image_bg_color: bg-teal-500
-    id: enterprise
-    align: right
-    features:
-      - name: Une adaptation locale
-        description: Des fonctionnalités adaptées aux spécificités locales, avec une interface pensée pour répondre aux retours de nos utilisateurs.
-        icon: i-circle-flags-european-union
-      - name: Une compatibilité réglementaire
-        description: Tous les modules impactant la réglementation sont conçus pour apporter les conditions nécessaires pour être en conformité avec les lois françaises.
-        icon: i-octicon-law
-      - name: Une liberté éditoriale
-        description: Dokos évolue en synergie avec ERPNext, intégrant toutes les avancées de la plateforme Frappe pour les adapter, si nécessaire, aux besoins spécifiques des utilisateurs européens, tout en proposant des fonctionnalités exclusives.
-        icon: i-material-symbols-editor-choice-outline-rounded
-  - title: La <span class="text-primary">force</span> de l'open-source
-    description: <strong>Dokos est et restera un logiciel libre et open-source.</strong><br><br>Avec Dokos, vous avez la liberté totale de choisir votre fournisseur, sans dépendance envers un éditeur spécifique. Utilisez un ERP libre et évolutif, sans frais de licence, avec des options de service si vous avez besoin d’accompagnement.
-    image: image/dokos-gitlab.webp
-    image_bg_color: bg-teal-500
-    id: opensource
-    align: left
-    features:
-      - name: Libre choix du fournisseur
-        description: 'Aucun verrouillage : vous êtes libres de choisir ou changer d’intégrateur à tout moment.'
-        icon: i-heroicons-lock-closed
-      - name: Aucun frais de licence
-        description: Dokos est libre d’utilisation, sans coûts cachés. Nous offrons des services pour vous aider à en tirer le meilleur parti.
-        icon: i-heroicons-credit-card
-      - name: Dérivé de Frappe/ERPNext
-        description: Dokos s’appuie sur l’écosystème robuste de Frappe et ERPNext, des outils open-source plébiscités par des milliers d’utilisateurs dans le monde.
-        icon: i-simple-icons-frappe
-applications:
-  title: Compatible avec l'écosystème <span class="text-primary">Frappe</span>
-  description: Dokos est développé pour rester compatible avec les applications créées par Frappe Technologies et la communauté Frappe/ERPNext.
-  links:
-    - label: Voir toutes les applications Frappe
-      icon: i-simple-icons-frappe
+      trailing: false
+      class: dk-btn
+    - label: Découvrir l'écosystème
+      to: /fr/modules
       size: xl
-      color: black
-      to: https://frappe.io
-      target: _blank
+      color: neutral
+      variant: outline
+      icon: i-heroicons-squares-2x2
+      class: dk-btn-outline
+
+# The AI assistant at the user's side. The invoice and its history are example data.
+access:
+  label: Dokos AI
+  title: Un assistant à vos côtés, sous vos règles.
+  rules:
+    - title: Les droits d'un utilisateur
+      description: Un agent se connecte avec un compte et des rôles. Il ne voit que ce que ce compte voit.
+    - title: Lire ou écrire, vous choisissez
+      description: Un rôle IA (lecteur, rédacteur ou gestionnaire) fixe ce que l'assistant peut faire pour chaque personne. Des règles de contrôle encadrent les assistants branchés par MCP.
+    - title: Chaque action dans l'historique
+      description: Une écriture d'agent apparaît dans la chronologie du document, avec son auteur et son heure.
+  link:
+    label: IA & agents
+    to: /fr/ecosysteme/intelligence-artificielle
+  assistants:
+    title: Avec l'assistant que vous utilisez déjà
+    description: Dokos AI ouvre un serveur MCP protégé par OAuth. Vous le branchez dans votre assistant, qui agit ensuite avec votre compte et vos droits.
+    note: Les connecteurs MCP dépendent de l'offre de chaque assistant.
+    items:
+      - { name: Claude, logo: /ai/claude.svg }
+      - { name: ChatGPT, logo: /ai/chatgpt.svg }
+      - { name: Gemini, logo: /ai/gemini.svg }
+      - { name: Le Chat de Mistral, logo: /ai/mistral.svg }
+      - { name: Grok, logo: /ai/grok.svg }
+      - { name: Microsoft Copilot, logo: /ai/copilot.svg }
+      - { name: Perplexity, logo: /ai/perplexity.svg }
+  example:
+    title: Facture FA-2026-0412
+    status: Validée
+    fields:
+      - { label: Client, value: Exemple SARL }
+      - { label: Format, value: Factur-X }
+      - { label: Total TTC, value: "4 860,00 €" }
+    history:
+      - { kind: person, who: Comptabilité, what: a créé la facture, time: "09:12" }
+      - { kind: ai, who: Dokos AI, what: a ajouté 3 lignes du devis, time: "09:14" }
+      - { kind: mcp, who: Agent via MCP, what: a contrôlé le Factur-X, time: "09:20" }
+      - { kind: person, who: Comptabilité, what: a validé la facture, time: "09:21" }
+    ask: J'ajoute ces trois lignes à la facture ?
+    confirm: Confirmer
+    cancel: Annuler
+
+# How Dokos adapts to a company: three levels. Studio is available; its documentation
+# only exists under doc.dokos.io/next for now, so the link points there.
+extend:
+  label: Sur mesure
+  title: Dokos s'adapte à votre entreprise.
+  description: Ce qui vous est propre s'ajoute à la même base. Vos applications héritent des documents, des droits, de l'historique, de l'API et de l'accès des agents IA.
+  levels:
+    - title: Personnaliser sans code
+      status: Disponible
+      state: ok
+      description: Depuis le navigateur, vous ajoutez des champs, vous adaptez les formulaires et vous définissez vos flux de validation, vos formats d'impression et vos rapports.
+      items: [Champs, Formulaires, Validations, Impressions, Rapports]
+      link: { label: La personnalisation, to: "https://doc.dokos.io/v5/dodock/personnalisation", target: _blank }
+    - title: Studio
+      status: Disponible
+      state: ok
+      description: Un constructeur visuel d'applications web intégré à Dokos. Vous assemblez des pages, des composants et des sources de données, puis vous publiez l'application sur votre site.
+      items: [Pages, Composants, Données Dokos]
+      link: { label: La documentation de Studio, to: "https://doc.dokos.io/next/dodock/personnalisation/studio", target: _blank }
+    - title: Applications métier
+      status: Disponible
+      state: ok
+      description: Nos ingénieurs, ou les vôtres, construisent les applications qui portent vos processus, sur Dodock, le cadre applicatif de Dokos. Elles sont livrées dans vos dépôts, sous licence libre, et peuvent être exploitées sous contrat.
+      items: [Processus métier, Connecteurs, Automatisations]
+      link: { label: Nos missions d'ingénierie, to: /fr/ingenierie }
+
+# Layer 2: the apps. The cards come from hero.stack.apps (one list for both).
+apps:
+  label: Applications
+  title: Installez celles qu'il vous faut.
+  description: Chaque application lit les mêmes clients, articles et factures que les autres. Elles s'installent depuis la marketplace de Dokos Cloud.
+  all: Toutes
+  domains:
+    sales: Vente
+    finance: Finance
+    people: Équipe
+    collab: Collaboration
+    web: Web
+    ai: IA
+  publishers:
+    frappe: Frappe
+    dokos: Dokos
+  link:
+    label: Voir tout l'écosystème
+    to: /fr/modules
+
+# Layer 3: Dokos itself. The document numbers are example data.
+core:
+  label: Le cerveau de l'entreprise
+  title: Saisi une fois, utilisé partout.
+  description: "Un devis accepté devient une commande, une livraison, une facture, une écriture et un paiement. Chaque document reprend le précédent, et Dokos fait le travail répétitif à chaque étape. Les droits sont définis une fois, par rôle, et s'appliquent partout : écrans, rapports, API et agents."
+  does_label: Dokos s'en charge
+  # Each « does » line is standard Dokos v5 behaviour (modules Ventes, Stocks, Comptabilité, eTransactions, Banque).
+  chain:
+    - { title: Devis, number: DEV-0388, does: "applique les prix de votre liste et les remises du client" }
+    - { title: Commande, number: CMD-0291, does: "réserve le stock et suit ce qui reste à livrer et à facturer" }
+    - { title: Livraison, number: BL-0277, does: "sort le stock et met à jour sa valeur" }
+    - { title: Facture, number: FA-0412, does: "passe l'écriture et part par votre plateforme agréée" }
+    - { title: Écriture, number: ECR-5530, does: "alimente le grand livre, la TVA et le bilan" }
+    - { title: Paiement, number: PAY-0198, does: "propose le rapprochement avec votre relevé bancaire" }
+  # Product facts, verifiable on /fr/certifications.
+  facts:
+    - label: Encaissement des particuliers
+      value: Certifié LNE
+      status: Disponible
+      state: ok
+      note: Référentiel de certification des systèmes de caisse du LNE. Avec le module Certification Caisse et une licence délivrée par Dokos SAS.
+      link: { label: Les certifications, to: /fr/certifications }
+    - label: Facturation électronique
+      value: Réception
+      status: Disponible
+      state: ok
+      note: Factures CII, Factur-X et UBL, par la plateforme agréée de votre choix. L'émission sera disponible avant l'échéance de septembre 2027.
+      link: { label: eTransactions, to: /fr/modules/etransactions }
+
+# Layer 4: the open source base, and the tools Dokos connects to.
+base:
+  label: La base open source
+  title: Construit sur Frappe et ERPNext, avec leur communauté.
+  description: Dodock et Dokos suivent chaque version de Frappe et d'ERPNext, et y ajoutent ce qu'il faut en France. Dokos 5, publiée le 16 mars 2026, repose sur la version 16 de Frappe et d'ERPNext. Tout le code est publié sur notre GitLab, sous GPLv3, AGPLv3 ou MIT selon le dépôt.
+  link:
+    label: Lire le code
+    to: https://gitlab.com/dokos
+  layers:
+    - { title: Dokos, note: "gestion, localisation française, LNE", to: /fr/modules/dokos }
+    - { title: ERPNext, note: les modules de gestion }
+    - { title: Dodock, note: "le framework, version Dokos de Frappe", to: /fr/modules/dodock }
+    - { title: Licences libres, note: "GPLv3, AGPLv3 ou MIT, code publié" }
+
+# The company behind the project, with the positioning sentence verbatim.
+team:
+  label: L'équipe derrière Dokos · Nancy
+  title: Éditeur open source, experts Frappe et ERPNext, nous bâtissons et garantissons vos applications métier.
+  description: Dokos SAS est l'équipe qui écrit, adapte et exploite Dokos.
   items:
-    - title: Frappe Insights
-      description: Un outil de BI
-      icon: insights.svg
-      to: https://frappe.io/products/insights
-    - title: Frappe CRM
-      description: Un outil de CRM
-      icon: crm.svg
-      to: https://frappe.io/products/crm
-    - title: Frappe Helpdesk
-      description: Un outil de support
-      icon: helpdesk.png
-      to: https://frappedesk.com
-    - title: Frappe Builder
-      description: Un outil de création de sites web
-      icon: builder.svg
-      to: https://frappe.io/products/builder
-    - title: Frappe Wiki
-      description: Un wiki d'entreprise
-      icon: wiki.png
-      to: https://github.com/frappe/wiki
-    - title: Frappe Print Designer
-      description: Un outil de création de formats d'impression
-      icon: print-designer.svg
-      to: https://github.com/frappe/print_designer
+    - title: Éditeur open source
+      description: Dodock, Dokos et quatorze applications, publiés sous licence libre sur gitlab.com/dokos.
+      to: /fr/editeur
+    - title: Experts Frappe et ERPNext
+      description: Nous portons chaque version et exploitons aussi des installations standard.
+      to: /fr/exploitation/frappe-erpnext
+    - title: Vos applications métier
+      description: Construites sur cette base, puis exploitées sous contrat, avec des délais écrits.
+      to: /fr/ingenierie
+
 integrations:
-  title: Nous simplifions votre quotidien avec les intégrations
+  title: Connecté à vos autres outils
   icons:
     - i-logos-woocommerce-icon
     - i-logos-stripe
@@ -237,89 +251,20 @@ integrations:
     - i-cib-nextcloud
   images:
     - /home/gocardless.png
-modules:
-  title: La boîte à outils complète pour <span class="text-primary">tous vos besoins</span>
-  description: Transformez votre gestion avec Dokos. Plus de 15 modules essentiels pour optimiser votre entreprise ou associations, quel que soit le secteur.
-  links:
-    - label: Voir tous les modules
-      to: "/modules"
-      color: amber
-      icon: i-heroicons-arrow-right-20-solid
-      trailing: true
-      size: md
-      variant: solid
-  items:
-    - title: CRM
-      description: Gestion de la prospection et de l'avant-vente.
-      icon: i-carbon-chart-relationship
-      to: /fr/modules/crm
-    - title: Ventes
-      description: Gestion des flux commerciaux et de la facturation.
-      icon: i-ep-sell
-      to: /fr/modules/ventes
-    - title: Achats
-      description: Gestion des flux d'achats et d'approvisionnements.
-      icon: i-icon-park-outline-buy
-      to: /fr/modules/achats
-    - title: Comptabilité
-      description: Saisie de la comptabilité et finances.
-      icon: i-uil-balance-scale
-      to: /fr/modules/comptabilite
-    - title: Projets
-      description: Organisation, planification et suivi de projets.
-      icon: i-eos-icons-project-outlined
-      to: /fr/modules/projets
-    - title: Stocks
-      description: Suivi de vos mouvements, valorisations de stocks et de votre chaîne d'approvisionnement.
-      icon: i-vaadin-stock
-      to: /fr/modules/stocks
-    - title: Production
-      description: Planification et suivi de la production manufacturière.
-      icon: i-fluent-manufacturer-24-regular
-      to: /fr/modules/production
-    - title: Qualité
-      description: Création de processus et suivi de la qualité.
-      icon: i-carbon-rule-data-quality
-      to: /fr/modules/qualite
-    - title: Support
-      description: Gestion de support client moderne.
-      icon: i-ri-customer-service-2-line
-      to: /fr/modules/support
-    - title: Réservations de ressources
-      description: Création de contrats, génération d'abonnements, crédits de réservation et événements
-      icon: i-material-symbols-location-on-outline-rounded
-      to: /fr/modules/reservations-de-ressources
-    - title: Ressources Humaines
-      description: Gestion des congés, notes de frais, recrutement, quarts et présence, performance
-      icon: i-mdi-human-capacity-increase
-      to: /fr/modules/ressources-humaines
-    - title: Portail web & e-commerce
-      description: Vente de produits/services, réservations de ressources en ligne et portail client/fournisseur.
-      icon: i-gg-website
-      to: /fr/modules/e-commerce
-    - title: OCR
-      description: Extraction des données de factures fournisseur avec Amazon Textract.
-      icon: i-mdi-ocr
-      to: /fr/modules/ocr
-    - title: Paiements
-      description: Collecte de paiements en ligne via carte bancaire, prélèvement SEPA, Paypal et plus encore...
-      icon: i-ic-twotone-payments
-      to: /fr/modules/paiements
-    - title: Intégrations
-      description: Sauvegarde externalisées, services Google, sites e-commerce, connecteurs no-code.
-      icon: i-mdi-connection
-      to: /fr/modules/integrations
+
 cta:
-  title: Et si vous démarriez avec Dokos ?
-  description: Choisir Dokos, c'est faire le choix d'un logiciel français, puissant, libre et adapté à chacun de vos besoins.
+  title: Dites-nous comment travaille votre entreprise.
+  description: Trente minutes pour savoir quels modules et quelles applications vous concernent, et par où commencer.
   links:
-    - label: Essayez Dokos maintenant
+    - label: Nous écrire
       size: xl
-      color: amber
-      to: https://cloud.dokos.io/nuage/
-      target: _blank
-    - label: Documentation
+      color: neutral
+      variant: solid
+      to: /fr/contact
+      class: dk-btn-on-dark
+    - label: Voir les tarifs
       size: xl
-      color: gray
-      to: https://doc.dokos.io
-      target: _blank
+      color: neutral
+      variant: outline
+      to: /fr/tarifs
+      class: dk-btn-ghost-on-dark

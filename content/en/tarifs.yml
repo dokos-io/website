@@ -1,0 +1,155 @@
+title: Pricing
+description: Managed operations with written response times, support hour packs, and self-service hosting without support. Prices excluding VAT, from our terms and conditions.
+navigation:
+  title: Pricing
+  icon: i-heroicons-credit-card
+
+# source: content/fr/hostingconditions.md, schedule 1 (pricing in effect since 1 September 2024)
+hero:
+  headline:
+    label: Public pricing, excluding VAT
+    icon: i-heroicons-document-text
+  title: Pricing
+  description: The prices below are those of our hosting terms and conditions, in effect since 1 September 2024. Each plan sets a monthly CPU time, a database size and a storage space. The number of user accounts does not enter into the price.
+
+lanes:
+  title: ""
+  items:
+    - id: exploitation
+      name: Managed operations
+      tagline: We run your installation, with written response times.
+      highlight: true
+      caution: >-
+        From €499, the service level guarantees apply: contractual response and
+        restoration times, Monday to Friday, 8am to 8pm. Below that, support answers
+        usage questions with no committed response time.
+      columns:
+        - Plan
+        - CPU / month
+        - Database
+        - Storage
+        - Commitment
+      rows:
+        - ["€99 excl. VAT / month", "2 h", "2 GB", "10 GB", "Simple support"]
+        - ["€199 excl. VAT / month", "3 h", "2 GB", "15 GB", "Simple support"]
+        - ["€499 excl. VAT / month", "4 h", "3 GB", "25 GB", "Level 1 guarantees"]
+        - ["€999 excl. VAT / month", "6 h", "4 GB", "50 GB", "Level 2 guarantees"]
+      footnote: >-
+        Dedicated hosting from €1,199 excl. VAT per month (2 vCPU, 8 GB RAM, 100 GB
+        storage), up to €9,999 excl. VAT for 16 vCPU, 128 GB and 1 TB. Dedicated plans
+        all include standard technical support and level 2 guarantees. Exclusive
+        resources, unlimited benches and sites.
+      cta:
+        label: See the guarantees in detail
+        to: /en/exploitation
+        color: primary
+        icon: i-heroicons-arrow-right-20-solid
+        trailing: true
+
+    - id: accompagnement
+      name: Support packs
+      tagline: Hours of expertise, used at your own pace within a year.
+      caution: >-
+        Needs analysis, configuration, data migration, training, custom
+        development. Hours are used at your own pace within one year, one hour
+        at a time if you like, and a pack can be topped up at any time.
+      columns:
+        - Pack
+        - Businesses
+        - Non-profits
+        - Who it is for
+      rows:
+        - ["5 hours", "€600 excl. VAT", "€480 excl. VAT", "Targeted interventions, users already autonomous"]
+        - ["20 hours", "€2,200 excl. VAT", "€1,760 excl. VAT", "Structured onboarding on a first module"]
+        - ["50 hours", "€5,000 excl. VAT", "€4,000 excl. VAT", "Several modules, growing business"]
+        - ["100 hours", "€9,000 excl. VAT", "€7,200 excl. VAT", "Full deployment and customisations"]
+      cta:
+        label: Write to us
+        to: /en/contact
+        color: neutral
+        variant: outline
+        icon: i-heroicons-arrow-right-20-solid
+        trailing: true
+
+    - id: decouverte
+      name: Self-service, no support
+      tagline: You get started on your own, on a shared instance.
+      caution: >-
+        These two plans include no support and no restoration time. They suit a
+        trial, a mock-up or non-critical use. A management system your business
+        depends on needs one of the plans above.
+      columns:
+        - Plan
+        - CPU / month
+        - Database
+        - Storage
+        - Support
+      rows:
+        - ["€19 excl. VAT / month", "0.5 h", "0.5 GB", "1 GB", "None"]
+        - ["€49 excl. VAT / month", "1 h", "1 GB", "5 GB", "None"]
+      cta:
+        label: Create a site
+        to: https://cloud.dokos.io
+        target: _blank
+        color: neutral
+        variant: outline
+        icon: i-material-symbols-host-outline-rounded
+
+scope:
+  title: Engineering is quoted per project
+  description: Architecture, migration, custom development and AI engineering are not sold as hour packs. These engagements are quoted after a short scoping phase.
+  items:
+    - title: Platform architecture
+      description: Sizing, splitting into applications, upgrade strategy and integration with your existing information system.
+      icon: i-heroicons-squares-2x2
+    - title: Migration
+      description: Data takeover from existing software or from a Frappe or ERPNext installation, with a cutover and rollback plan.
+      icon: i-heroicons-arrow-path
+    - title: Custom development
+      description: Specific applications, automations, connectors. Delivered under a free licence, in your repositories.
+      icon: i-heroicons-wrench-screwdriver
+    - title: AI engineering
+      description: AI assistants and agents connected through MCP, fitted to your processes, with AI roles that set what each of them can do.
+      icon: i-heroicons-cpu-chip
+  links:
+    - label: See the engineering engagements
+      to: /en/ingenierie
+      color: primary
+      icon: i-heroicons-arrow-right-20-solid
+      trailing: true
+
+faq:
+  title: Billing questions
+  items:
+    - label: Why bill by CPU and not by user?
+      content: Because the real cost of an instance depends on what it computes. Per-user billing penalises organisations that open the tool to many people, which is the use we want to encourage. If your consumption stays above your plan, we agree together on moving to the matching tier.
+    - label: Do marketplace apps cost extra?
+      # source: cloud.dokos.io marketplace, 30 published apps out of 33 listings, all with subscription type "Free" (checked 4 November 2026); hostingconditions.md §6.1
+      content: >-
+        No. The apps published on the Dokos Cloud marketplace have no separate subscription: you install them on your
+        site from your dashboard. The price of your plan does not depend on the apps you install but on the resources
+        they use. An app that computes or stores a lot can move you to the next plan up. The Certification Caisse module
+        is the exception: it needs a licence from Dokos SAS, which carries each company's signing keys and access to the
+        external signature journal.
+    - label: Can prices increase during the contract?
+      content: A revision is possible after a significant change in economic or regulatory conditions. It requires sixty days' written notice, and you can then terminate without penalty by telling us within thirty days. If you do not reply, the new prices apply on the stated date.
+    - label: What is the notice period for termination?
+      content: Thirty days before the end of the current monthly period, by registered letter or by e-mail. Termination takes effect at the end of the month following receipt of the notice. No partial refund is made for a period already invoiced.
+    - label: Can I get support while self-hosting?
+      content: Yes. Support packs are open to all users, including those who host Dokos themselves. Managed operations require that we control the infrastructure or have equivalent access. That is what makes the response times achievable.
+    - label: Are the prices shown up to date?
+      content: They follow the pricing in effect on 1 September 2024, as set out in our hosting terms and conditions, which remain the reference contractual document. If this page and the terms and conditions differ, the terms and conditions prevail.
+
+cta:
+  title: Describe your installation
+  description: Your availability constraints tell us which level of commitment is justified, including when it is lower than you expected.
+  links:
+    - label: Write to us
+      to: /en/contact
+      size: xl
+      color: primary
+    - label: Hosting terms and conditions (in French)
+      to: /fr/hostingconditions
+      size: xl
+      color: neutral
+      variant: outline

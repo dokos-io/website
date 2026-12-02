@@ -1,0 +1,269 @@
+title: "Dokos, the brain of your company, as open source software"
+description: "Sales, purchasing, stock, accounting, manufacturing, projects and HR in one database. Dokos does the repetitive work, adapts to your processes with your own applications, and gives you an AI assistant that asks for your approval."
+navigation: false
+
+announcement:
+  label: The Dokos system for taking payments from individuals is certified by LNE.
+  cta: See the certifications
+  to: /en/certifications
+
+hero:
+  headline:
+    label: Version 5, on Frappe and ERPNext v16
+    icon: i-simple-icons-gitlab
+  title: Dokos, the <span class="text-primary">brain</span><br>of your company.
+  # Three lines, one per layer of the stack on the right (components/home/HomeStack.vue).
+  points:
+    - layer: core
+      title: Entered once, used everywhere
+      description: Sales, purchasing, stock, accounting, manufacturing, projects and HR share one database. Dokos does the repetitive work.
+    - layer: apps
+      title: Applications that fit your company
+      description: Install the ones in the catalogue, create your own without code in Studio, or have them built.
+    - layer: access
+      title: An assistant at your side
+      description: Dokos AI prepares the work and waits for your approval. Your usual assistant can connect too, over MCP.
+  # The ecosystem drawn as a stack. Agents are never named by product: MCP only.
+  stack:
+    teams:
+      title: Your teams
+      note: in the browser and on mobile
+      to: /en/modules/dokos
+    agents:
+      title: Your AI agents
+      note: MCP access, with the agent of your choice
+      to: /en/ecosysteme/intelligence-artificielle
+    cli:
+      title: Dokos CLI
+      note: local MCP
+      to: /en/modules/dokos-cli
+    label: The company brain
+    apps_label: Applications
+    apps_note: each one installs on its own or with the others
+    custom:
+      title: Your applications
+      note: "business applications · Studio"
+      to: /en/ingenierie
+    apps:
+      - { title: Frappe CRM, domain: sales, to: /en/modules/crm, publisher: frappe, note: "Prospecting and deal tracking, from first contact to the Dokos quotation." }
+      - { title: Helpdesk, domain: collab, to: /en/modules/support, publisher: frappe, note: "Support tickets, response times and a knowledge base." }
+      - { title: Insights, domain: finance, to: /en/modules/insights, publisher: frappe, note: "Queries, charts and dashboards on your data." }
+      - { title: Raven, domain: collab, to: /en/modules/raven, publisher: frappe, note: "Team messaging, with your Dokos documents in the conversation." }
+      - { title: Builder, domain: web, to: /en/modules/builder, publisher: frappe, note: "No-code web pages, on your Dokos site." }
+      - { title: Suite, domain: collab, to: /en/modules/suite, publisher: frappe }
+      - { title: Wiki, domain: collab, to: /en/modules/wiki, publisher: frappe, note: "Documentation and procedures, reviewed before publication." }
+      - { title: Learning, domain: people, to: /en/modules/learning, publisher: frappe, note: "Online courses, sessions, quizzes and certificates." }
+      - { title: Webshop, domain: web, to: /en/modules/e-commerce, publisher: dokos, note: "Online shop and customer portal, on the Dokos catalogue." }
+      - { title: Bank, domain: finance, to: /en/modules/bank, publisher: dokos, note: "Bank account synchronisation with Dokos." }
+      - { title: eTransactions, domain: finance, to: /en/modules/etransactions, publisher: dokos, note: "E-invoicing and supplier invoice reading." }
+      - { title: Payments, domain: finance, to: /en/modules/paiements, publisher: dokos, note: "Card, SEPA direct debit, PayPal and SumUp terminal." }
+      - { title: Telephony, domain: sales, to: /en/modules/telephony, publisher: frappe, note: "Exotel and Twilio calls from Helpdesk and the CRM." }
+      - { title: Newsletter, domain: web, to: /en/modules/newsletter, publisher: frappe, note: "Bulk e-mails to your contact groups." }
+      - { title: Tribu, domain: people, to: /en/modules/tribu, publisher: dokos, note: "Members, fees and donations, with online payment." }
+      - { title: Dokos AI, domain: ai, to: /en/modules/dokos-ai, publisher: dokos, note: "An assistant that reads your data and prepares entries that you approve." }
+    core:
+      title: Dokos
+      note: Sales · Purchasing · Stock · Accounting · Manufacturing · Projects · HR
+      tags: [Built-in AI, LNE-certified payments, E-invoicing]
+      to: /en/modules/dokos
+    base:
+      title: Dodock · Frappe Framework · ERPNext
+      note: an open source base developed with a worldwide community
+      # source: licences on gitlab.com/dokos/dodock (MIT) and github.com/frappe/erpnext (GPLv3)
+      tag: MIT · GPLv3
+      to: /en/modules/dodock
+  links:
+    - label: Try Dokos
+      to: https://cloud.dokos.io
+      target: _blank
+      size: xl
+      color: primary
+      icon: i-heroicons-rocket-launch
+      trailing: false
+      class: dk-btn
+    - label: Explore the ecosystem
+      to: /en/modules
+      size: xl
+      color: neutral
+      variant: outline
+      icon: i-heroicons-squares-2x2
+      class: dk-btn-outline
+
+# The AI assistant at the user's side. The invoice and its history are example data.
+access:
+  label: Dokos AI
+  title: An assistant at your side, under your rules.
+  rules:
+    - title: A user's permissions
+      description: An agent signs in with an account and roles. It sees only what that account sees.
+    - title: A confirmation before writing
+      description: Dokos AI shows each creation or change and waits for your approval.
+    - title: Every action in the history
+      description: An agent's change appears in the document timeline, with its author and time.
+  link:
+    label: AI & agents
+    to: /en/ecosysteme/intelligence-artificielle
+  assistants:
+    title: With the assistant you already use
+    description: Dokos AI opens an MCP server protected by OAuth. You connect it to your assistant, which then acts with your account and your permissions.
+    note: MCP connectors depend on each assistant's plan.
+    items:
+      - { name: Claude, logo: /ai/claude.svg }
+      - { name: ChatGPT, logo: /ai/chatgpt.svg }
+      - { name: Gemini, logo: /ai/gemini.svg }
+      - { name: Mistral Le Chat, logo: /ai/mistral.svg }
+      - { name: Grok, logo: /ai/grok.svg }
+      - { name: Microsoft Copilot, logo: /ai/copilot.svg }
+      - { name: Perplexity, logo: /ai/perplexity.svg }
+  example:
+    title: Invoice INV-2026-0412
+    status: Submitted
+    fields:
+      - { label: Customer, value: Example Ltd }
+      - { label: Format, value: Factur-X }
+      - { label: Grand total, value: "€4,860.00" }
+    history:
+      - { kind: person, who: Accounting, what: created the invoice, time: "09:12" }
+      - { kind: ai, who: Dokos AI, what: added 3 lines from the quotation, time: "09:14" }
+      - { kind: mcp, who: Agent over MCP, what: checked the Factur-X, time: "09:20" }
+      - { kind: person, who: Accounting, what: submitted the invoice, time: "09:21" }
+    ask: Shall I add these three lines to the invoice?
+    confirm: Confirm
+    cancel: Cancel
+
+# How Dokos adapts to a company: three levels. Studio is available; its documentation
+# only exists under doc.dokos.io/next for now. Documentation links point to the French docs.
+extend:
+  label: Made to measure
+  title: Dokos adapts to your company.
+  description: What is specific to you is added to the same database. Your applications inherit the documents, the permissions, the history, the API and AI agent access.
+  levels:
+    - title: Customise without code
+      status: Available
+      state: ok
+      description: From the browser, you add fields, adapt forms and define your approval workflows, print formats and reports.
+      items: [Fields, Forms, Approvals, Print formats, Reports]
+      link: { label: Customisation (in French), to: "https://doc.dokos.io/v5/dodock/personnalisation", target: _blank }
+    - title: Studio
+      status: Available
+      state: ok
+      description: A visual web application builder built into Dokos. You put together pages, components and data sources, then publish the application on your site.
+      items: [Pages, Components, Dokos data]
+      link: { label: Studio documentation (in French), to: "https://doc.dokos.io/next/dodock/personnalisation/studio", target: _blank }
+    - title: Business applications
+      status: Available
+      state: ok
+      description: Our engineers, or yours, build the applications that carry your processes, on Dodock, the Dokos application framework. They are delivered to your repositories under an open source licence, and can be operated under contract.
+      items: [Business processes, Connectors, Automations]
+      link: { label: Our engineering work, to: /en/ingenierie }
+
+# Layer 2: the apps. The cards come from hero.stack.apps (one list for both).
+apps:
+  label: Applications
+  title: Install the ones you need.
+  description: Each application reads the same customers, items and invoices as the others. You install them from the Dokos Cloud marketplace.
+  all: All
+  domains:
+    sales: Sales
+    finance: Finance
+    people: People
+    collab: Collaboration
+    web: Web
+    ai: AI
+  publishers:
+    frappe: Frappe
+    dokos: Dokos
+  link:
+    label: See the whole ecosystem
+    to: /en/modules
+
+# Layer 3: Dokos itself. The document numbers are example data.
+core:
+  label: The company brain
+  title: Entered once, used everywhere.
+  description: "An accepted quotation becomes a sales order, a delivery, an invoice, a journal entry and a payment. Each document picks up the one before it, and Dokos does the repetitive work at each step. Permissions are set once, per role, and apply everywhere: screens, reports, API and agents."
+  does_label: Dokos takes care of it
+  chain:
+    - { title: Quotation, number: QTN-0388, does: "applies your price list and the customer's discounts" }
+    - { title: Sales order, number: SO-0291, does: "reserves stock and tracks what remains to deliver and invoice" }
+    - { title: Delivery, number: DN-0277, does: "takes the goods out of stock and updates its value" }
+    - { title: Invoice, number: INV-0412, does: "posts the journal entry and goes out through your approved platform" }
+    - { title: Journal entry, number: JE-5530, does: "feeds the general ledger, VAT and the balance sheet" }
+    - { title: Payment, number: PAY-0198, does: "proposes the match with your bank statement" }
+  # Product facts, verifiable on /en/certifications and content/fr/blog/2026/facturation-electronique.md.
+  facts:
+    - label: Payments from individuals
+      value: LNE certified
+      status: Available
+      state: ok
+      note: LNE certification standard for point-of-sale systems (« systèmes de caisse »). With the Certification Caisse module and a licence issued by Dokos SAS.
+      link: { label: The certifications, to: /en/certifications }
+    - label: E-invoicing
+      value: Sending and receiving
+      status: Available
+      state: ok
+      note: CII, Factur-X and UBL invoices, through the approved platform (PA) of your choice.
+      link: { label: eTransactions, to: /en/modules/etransactions }
+
+# Layer 4: the open source base, and the tools Dokos connects to.
+base:
+  label: The open source base
+  title: Built on Frappe and ERPNext, with their community.
+  description: Dodock and Dokos follow every Frappe and ERPNext release, and add what France requires. Dokos 5, released on 16 March 2026, runs on version 16 of Frappe and ERPNext. All the code is published on our GitLab, under GPLv3, AGPLv3 or MIT depending on the repository.
+  link:
+    label: Read the code
+    to: https://gitlab.com/dokos
+  layers:
+    - { title: Dokos, note: "management, French localisation, LNE", to: /en/modules/dokos }
+    - { title: ERPNext, note: the management modules }
+    - { title: Dodock, note: "the framework, Dokos's version of Frappe", to: /en/modules/dodock }
+    - { title: Free licences, note: "GPLv3, AGPLv3 or MIT, published code" }
+
+# The company behind the project, with the positioning sentence.
+team:
+  label: The team behind Dokos · Nancy, France
+  title: Open source publisher and Frappe and ERPNext experts, we build and stand behind your business applications.
+  description: Dokos SAS is the team that writes, adapts and operates Dokos.
+  items:
+    - title: Open source publisher
+      description: Dodock, Dokos and a dozen applications, published on GitLab under free licences.
+      to: /en/editeur
+    - title: Frappe and ERPNext experts
+      description: We port every release and also operate standard installations.
+      to: /en/exploitation/frappe-erpnext
+    - title: Your business applications
+      description: Built on this base, then operated under contract, with written response times.
+      to: /en/ingenierie
+
+integrations:
+  title: Connected to your other tools
+  icons:
+    - i-logos-woocommerce-icon
+    - i-logos-stripe
+    - i-logos-paypal
+    - i-logos-zapier
+    - i-logos-google-calendar
+    - i-logos-google-drive
+    - i-logos-google-maps
+    - i-logos-dropbox
+    - i-simple-icons-amazons3
+    - i-cib-nextcloud
+  images:
+    - /home/gocardless.png
+
+cta:
+  title: Tell us how your company works.
+  description: Thirty minutes to find out which modules and applications are relevant to you, and where to start.
+  links:
+    - label: Write to us
+      size: xl
+      color: neutral
+      variant: solid
+      to: /en/contact
+      class: dk-btn-on-dark
+    - label: See pricing
+      size: xl
+      color: neutral
+      variant: outline
+      to: /en/tarifs
+      class: dk-btn-ghost-on-dark

@@ -1,0 +1,119 @@
+# Page « Éditeur open source », pour le lecteur technique (DSI, acheteur, intégrateur, développeur) : qui
+# maintient le logiciel, comment il suit ERPNext, à quel rythme, avec quelle transparence. Le mot « fork » est
+# employé ici, page technique (validé par Céline). La liste des applications est sur /fr/modules, les droits
+# de la licence sur /fr/travailler-ensemble.
+title: Éditeur open source
+description: Dokos SAS édite Dokos depuis 2018, un fork d'ERPNext rattaché au tronc. Plus de 400 contributions de l'équipe Dokos sont intégrées dans Frappe et ses applications, et tout le code est public.
+navigation:
+  title: Éditeur open source
+  icon: i-heroicons-code-bracket-square
+  description: Comment nous éditons et maintenons Dokos
+
+hero:
+  headline:
+    label: Code public sur gitlab.com/dokos
+  title: Nous éditons Dokos depuis 2018
+  description: "Dokos est notre fork d'ERPNext, rattaché au tronc : nous suivons chaque version de Frappe et d'ERPNext, nous y reversons ce qui sert à tous, et nous ajoutons ce qui est propre à la France. Vous pouvez lire chaque modification avant de nous confier quoi que ce soit."
+  links:
+    - label: Voir le code
+      to: https://gitlab.com/dokos
+      target: _blank
+    - label: Lire la documentation
+      to: https://doc.dokos.io
+      target: _blank
+
+proof:
+  items:
+    # Réponse de CH (1er décembre 2026) : la V4 est maintenue jusqu'à fin 2026 ; en moyenne 6 mois à 1 an.
+    - label: Maintenance d'une version
+      value: 6 mois à 1 an
+      note: Après la publication de la version majeure suivante
+    - label: Dernière version majeure
+      value: Version 5
+      note: Publiée le 16 mars 2026, sur Frappe et ERPNext v16
+    # source : pull requests fusionnées dans l'organisation GitHub frappe (relevé du 30 novembre 2026 : CH 118,
+    # Corentin 189), plus Loïc et Antoine selon Céline : plus de 400. Personne n'est nommé (choix de Céline).
+    - label: Contributions intégrées dans Frappe
+      value: Plus de 400
+      note: Pull requests de l'équipe Dokos acceptées dans Frappe et ses applications
+
+# Le schéma de la page OSXP 2026 (components/osxp2026/Osxp2026Stack.vue), version technique : les forks nommés.
+stack:
+  title: Un fork rattaché au tronc
+  description: Dodock suit Frappe, Dokos suit ERPNext, version après version. Ce qui sert à tous remonte dans le tronc, ce qui est propre à la France reste dans Dokos.
+  tiers:
+    apps: Applications
+    software: Logiciels de gestion
+    framework: Framework
+  apps:
+    - name: Nos applications et celles de Frappe
+      text: Bank, Tribu, eTransactions, Dokos AI, CRM, Helpdesk… Chacune dans son dépôt, sous licence libre.
+    - name: Vos applications
+      text: Construites sur la même base, avec les mêmes droits et la même API.
+  dokos:
+    name: Dokos
+    tag: Fork d'ERPNext
+    text: La facturation électronique, la caisse certifiée LNE et les règles françaises, ajoutées à ERPNext.
+  erpnext:
+    name: ERPNext
+    text: Le logiciel de gestion libre, publié par Frappe et utilisé dans le monde entier.
+  frappe:
+    name: Frappe et Dodock
+    text: "Le framework commun. Dodock, notre fork de Frappe, y ajoute la vue Planning, les listes de diffusion dynamiques et la conservation des données, télémétrie désactivée par défaut."
+  company:
+    name: Dokos SAS
+    text: Maintient Dodock, Dokos et ses applications, et contribue à Frappe et à ERPNext.
+
+# Rangé dans `scope` (rendu juste après le schéma), dans la carte bleu nuit ; la communauté est dans
+# `operations`, qui vient après. Réponses de CH du 1er décembre 2026.
+scope:
+  tone: dark
+  title: Comment le produit avance
+  description: Un logiciel de gestion se juge sur sa trajectoire autant que sur son état.
+  items:
+    - title: Nous suivons chaque version
+      description: Chaque version publiée par Frappe est lue, testée et portée dans Dodock et Dokos, en général en quelques semaines selon la version. Les correctifs sont repris un par un. Dokos 5 repose sur la version 16 de Frappe et d'ERPNext.
+    # source : relevé GitHub du 30 novembre 2026 (frappe, insights, helpdesk, frappe-ui, wiki).
+    - title: Ce qui sert à tous remonte
+      description: Un correctif ou une amélioration utile au-delà de la France est proposé directement dans Frappe ou ERPNext, comme la compatibilité de Frappe avec PostgreSQL. Plus de 400 contributions de l'équipe Dokos y sont intégrées.
+    # source : termsandconditions.md, §4.2 ; hostingconditions.md, annexe 1, §5
+    - title: Un déploiement en deux temps
+      description: Une nouvelle version arrive d'abord sur les sites sans application personnalisée, puis sur les autres, après vérification de compatibilité.
+    - title: Une version maintenue
+      description: Une version de Dokos reste maintenue de six mois à un an après la publication de la version majeure suivante, le temps de planifier la migration.
+    # Signalement : réponse de CH (1er décembre 2026).
+    - title: La sécurité
+      description: Une faille se signale par email à security@dokos.cloud. Sur les sites que nous hébergeons, un correctif de sécurité est appliqué sous cinq jours ouvrés après sa publication.
+      to: mailto:security@dokos.cloud
+    - title: Tout est public
+      description: Le code, les tickets et l'historique des modifications sont sur gitlab.com/dokos, sous GPLv3, AGPLv3 ou MIT selon le dépôt.
+  links:
+    - label: Ce qui distingue Dokos d'ERPNext
+      to: https://doc.dokos.io/next/dokos/comparaison-erpnext
+    - label: Le journal des versions
+      to: https://doc.dokos.io/nouveautes
+    - label: Les empreintes du périmètre certifié
+      to: /fr/certifications
+
+operations:
+  title: Une communauté
+  description: Le logiciel avance aussi avec ceux qui l'utilisent et le construisent avec nous.
+  items:
+    - title: Le forum
+      description: Utilisateurs, intégrateurs et équipe échangent sur community.dokos.io, ouvert à tous.
+      to: https://community.dokos.io
+    - title: PDP Libre
+      description: Nous sommes membre fondateur de PDP Libre, le collectif des éditeurs open source engagés sur la facturation électronique.
+      to: https://pdplibre.org
+    - title: Les rencontres
+      description: Des salons comme Open Source Experience, des rencontres comme le Faire Festival. Nous y retrouvons utilisateurs et contributeurs.
+
+cta:
+  title: Commencez par le dépôt
+  description: Le code, les tickets et l'historique des modifications sont publics. Si une question reste, écrivez-nous.
+  links:
+    - label: Ouvrir le GitLab
+      to: https://gitlab.com/dokos
+      target: _blank
+    - label: Nous écrire
+      to: /fr/contact
