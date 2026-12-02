@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   content: {
     // Node 24 ships `node:sqlite`; using it avoids the native better-sqlite3
-    // build on Vercel and locally.
+    // build in CI and locally.
     experimental: { sqliteConnector: 'native' },
   },
   site: {
@@ -41,7 +41,7 @@ export default defineNuxtConfig({
 
     // Paths retired by the 2026 positioning revamp. Declared here rather than
     // in `public/_redirects` because that file is a Netlify/Cloudflare
-    // convention and is ignored by Vercel, where this site is deployed.
+    // convention that the Nitro server does not read.
     // Both the prefixed and unprefixed forms exist under `prefix_and_default`.
     '/services': { redirect: { to: '/fr/ingenierie', statusCode: 301 } },
     '/fr/services': { redirect: { to: '/fr/ingenierie', statusCode: 301 } },

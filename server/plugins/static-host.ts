@@ -1,4 +1,4 @@
-// What Vercel did for the Node server: Cache-Control headers, safe redirects, and one URL per
+// What Vercel used to do for the Node server: Cache-Control headers, safe redirects, and one URL per
 // page. All run before Nitro looks up the static files. Adapted from the documentation
 // repository (gitlab.com/dokos/documentation, server/plugins/static-host.ts).
 //
@@ -8,7 +8,7 @@
 //
 // Cache-Control: pages get `public, max-age=0, must-revalidate`, as on Vercel, so the browser
 // and the Edge Services cache check the page again on every visit and a deploy shows at once.
-// Images and media get one day, as `vercel.json` did. Nitro's static handler, which runs next,
+// Images and media get one day. Nitro's static handler, which runs next,
 // replaces the header on the hashed `/_nuxt/**` files with its own `immutable` one.
 //
 // Trailing slash: Nitro serves `<route>/index.html` for both `/path` and `/path/`. Two URLs for
