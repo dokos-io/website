@@ -232,10 +232,9 @@ DNS caches, and issues the Let's Encrypt certificate only once the check sees th
 
 # The apex cannot be a CNAME, and Edge Services only takes CNAMEs, so dokos.io points (A record)
 # to the flexible IP of a Load Balancer whose only job is the redirect. Each frontend has one ACL
-# that matches every client and redirects. A frontend needs a backend and a backend needs a server
-# IP, so the backend points to 192.0.2.1 (TEST-NET-1, reserved for documentation): the ACL answers
-# first, and no request ever reaches it.
-REDIRECT_TARGET="https://$DOMAIN{{path}}"
+# that matches every client and redirects. A frontend needs a backend, so the backend has no server
+# (Scaleway refuses server IPs it does not own): the ACL answers first, and no request reaches it.
+REDIRECT_TARGET="https://$DOMAIN/{{path}}"
 ensure_redirect_acl() {   # frontend-id
   local acl
   acl=$(scwj lb acl list frontend-id="$1" zone="$ZONE" | jq -r '.[0].id // empty')
@@ -259,7 +258,7 @@ step_lb() {
   if [[ -z "${LB_BACKEND_ID:-}" ]]; then
     save LB_BACKEND_ID "$(scwj lb backend create lb-id="$LB_ID" zone="$ZONE" name=unused \
       forward-protocol=http forward-port=80 forward-port-algorithm=roundrobin sticky-sessions=none \
-      server-ip.0=192.0.2.1 health-check.port=80 health-check.check-max-retries=1 | jq -r '.id')"
+      health-check.port=80 health-check.check-max-retries=1 | jq -r '.id')"
   fi
   if [[ -z "${LB_HTTP_FRONTEND_ID:-}" ]]; then
     save LB_HTTP_FRONTEND_ID "$(scwj lb frontend create lb-id="$LB_ID" zone="$ZONE" name=http \
