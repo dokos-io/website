@@ -19,7 +19,7 @@ N° TVA Intracommunautaire : FR94824710776
 
 - Représentant légal : Charles-Henri Decultot, Président
 - Directeur de la publication du site web : Charles-Henri Decultot
-- Le prestataire assurant l'hébergement du site est : **Vercel Inc.**, 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis
+- Le prestataire assurant l'hébergement du site est : **Scaleway SAS**, 8 rue de la Ville l'Évêque, 75008 Paris, France
 
 Le contenu de ce site est régi par la législation en vigueur en France. L'utilisateur accepte la compétence exclusive des tribunaux français pour tout différend concernant le contenu ou l'utilisation du site, que ce soit en première instance ou en appel.
 

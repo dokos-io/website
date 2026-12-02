@@ -1,19 +1,17 @@
 #!/usr/bin/env node
 /**
- * Fail the build if the deployment output grows past what Vercel's storage
- * quotas can absorb.
+ * Fail the build if the output grows past a set size.
  *
- * Vercel bills two separate metrics, both as (size x retained deployments):
- *   - Deployment Storage: static assets and build output
- *   - Functions Storage:  the Vercel Function bundle, per region it deploys to
+ * The output goes into the Docker image that the Scaleway Serverless Container
+ * runs, so its size drives the image push and the container's cold start.
  *
- * In September 2026 a ~290 MB static output plus a 106 MB function bundle,
- * across 36 retained deployments, exhausted the Hobby allotment and blocked
- * deploys. Catching growth here is far cheaper than diagnosing it afterwards.
+ * In September 2026 a ~290 MB static output plus a 106 MB server bundle
+ * exhausted the old host's storage quota and blocked deploys. Catching growth
+ * here is far cheaper than diagnosing it afterwards.
  *
  * If STATIC fires, look for large files committed under public/, or an /_ipx
  * tree (an image component emitting IPX variants again — see AppImage.vue).
- * If FUNCTION fires, look at the Nuxt Icon server bundle: `ui.icons` pulls in
+ * If SERVER fires, look at the Nuxt Icon server bundle: `ui.icons` pulls in
  * whole Iconify collections, which alone accounted for 62 MB.
  *
  * Invoked from the `build` script rather than a `postbuild` hook, because Yarn
@@ -22,16 +20,15 @@
 import { statSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 
-// Vercel's nitro preset writes .vercel/output; a plain `nuxt build` writes .output
 const TARGETS = [
     {
-        label: 'STATIC (Deployment Storage)',
-        dirs: ['.vercel/output/static', '.output/public'],
+        label: 'STATIC',
+        dirs: ['.output/public'],
         limitMb: Number(process.env.STATIC_SIZE_LIMIT_MB || 120),
     },
     {
-        label: 'FUNCTION (Functions Storage)',
-        dirs: ['.vercel/output/functions', '.output/server'],
+        label: 'SERVER',
+        dirs: ['.output/server'],
         limitMb: Number(process.env.FUNCTION_SIZE_LIMIT_MB || 130),
     },
 ]
