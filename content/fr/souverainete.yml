@@ -2,7 +2,7 @@
 # les données, qui en est responsable, ce qui sort et quand, la protection RGPD. La reprise des données est résumée
 # (le détail est sur /fr/exploitation et /fr/travailler-ensemble). Faits (Céline, 3 décembre 2026) : Flow et Dokos AI
 # passent par OpenRouter ou directement par le fournisseur choisi ; l'OCR reste décrit comme aujourd'hui (Amazon
-# Textract par défaut ou Mistral OCR, à confirmer avec CH). Sources : securityandprivacy.md, hostingconditions.md,
+# Textract par défaut ou Mistral OCR, avec les clés du client : confirmé par CH le 4 décembre 2026). Sources : securityandprivacy.md, hostingconditions.md,
 # termsandconditions.md, content/fr/ecosysteme/intelligence-artificielle.yml, content/fr/modules/etransactions.yml.
 title: Hébergement et données
 description: "Vos données hébergées en France et en Allemagne, chez OVHcloud et Hetzner, par une société française nommée dans votre contrat. Ce qui sort de l'hébergement, quand et vers qui, et comment reprendre vos données."
@@ -96,14 +96,14 @@ operations:
 faq:
   title: Questions fréquentes
   items:
-    # Flow et Dokos AI : OpenRouter ou fournisseur direct (Céline, 3 décembre 2026). OCR inchangé, à confirmer avec CH.
+    # Flow et Dokos AI : OpenRouter ou fournisseur direct (Céline, 3 décembre 2026). Lecture des PDF par eTransactions, clés du client (CH, 4 décembre 2026).
     - label: Quelles données sortent de l'hébergement, et quand ?
       content: |-
         Seulement quand vous activez un service qui s'appuie sur un tiers :
 
         - **Flow et Dokos AI** : vos questions et les éléments utiles à la réponse partent chez le fournisseur d'IA que vous choisissez, directement ou via OpenRouter, avec votre propre clé.
         - **Un assistant branché par MCP** : chez l'éditeur de cet assistant.
-        - **La lecture des factures** : chaque facture déposée part chez Amazon Textract ou Mistral OCR, avec vos propres clés.
+        - **La lecture des factures PDF par eTransactions** : chaque facture déposée part chez Amazon Textract ou Mistral OCR, avec vos propres clés.
         - **eTransactions** : vos factures sont échangées avec la plateforme agréée que vous avez choisie.
 
         Le détail pour l'IA figure sur la page [IA et agents](/fr/ecosysteme/intelligence-artificielle).

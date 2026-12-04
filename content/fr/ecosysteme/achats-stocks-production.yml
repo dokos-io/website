@@ -33,7 +33,7 @@ chain:
   steps:
     - { title: Commande client, number: CMD-2026-0315, does: "lance le besoin de fabrication" }
     - { title: Plan de production, number: PP-2026-0042, does: "calcule les composants et demande ce qui manque" }
-    - { title: Ordre de travail, number: OT-2026-0118, does: "réserve les matières et les envoie à l'atelier" }
+    - { title: Ordre de travail, number: OT-2026-0118, does: "transfère les matières vers l'atelier" }
     - { title: Carte de travail, number: CT-2026-0356, does: "enregistre les temps, les pièces produites et les pertes" }
     - { title: Produit fini, number: LOT-2026-0089, does: "entre en stock avec son coût réel" }
 
@@ -41,13 +41,13 @@ chain:
 carousel:
   # source : doc.dokos.io/v5/dokos/stocks/stock-level-report
   - title: Les ruptures vues à l'avance
-    description: La quantité projetée tient compte de ce qui est commandé, réservé et planifié. Quand un article passe sous son seuil de réapprovisionnement, vous le voyez avant de manquer.
+    description: La quantité projetée tient compte de ce qui est commandé, réservé et planifié. Quand un article passe sous son seuil de réapprovisionnement, Dokos peut créer la demande de matériel avant que vous ne manquiez.
   # source : doc.dokos.io/v5/dokos/stocks/{batch,serial-no}
   - title: Chaque lot retrouvé
-    description: Lots et numéros de série sont suivis de la réception à la livraison, avec leur date de péremption. En sortie, Dokos propose le lot à utiliser selon la date d'expiration.
+    description: "Lots et numéros de série sont suivis de la réception à la livraison, avec leur date de péremption. En sortie, Dokos propose le lot à utiliser selon la règle choisie : premier entré, dernier entré ou date de péremption."
   # source : doc.dokos.io/v5/dokos/production/ordre-de-travail ; content/fr/modules/production.yml
   - title: Le coût réel de chaque fabrication
-    description: Les matières consommées et les temps saisis par l'atelier, multipliés par le coût horaire de chaque poste, donnent le coût réel. L'ordre de travail l'affiche à côté du coût prévu.
+    description: Le produit fini entre en stock au coût des matières réellement consommées et des temps saisis par l'atelier, multipliés par le coût horaire de chaque poste. L'ordre de travail compare le coût des opérations prévu et réel.
 
 modules:
   title: Les applications de ce domaine
@@ -56,7 +56,7 @@ modules:
     - label: Acheter et stocker
       items:
         - title: Achats
-          description: Demandes de matériel, devis et commandes fournisseurs, réceptions et factures d'achat, avec une note par fournisseur.
+          description: Demandes de matériel, devis et commandes fournisseurs, réceptions et factures d'achat, avec une fiche d'évaluation par fournisseur.
           icon: i-icon-park-outline-buy
           to: /fr/modules/achats
         - title: Stocks
@@ -79,7 +79,7 @@ faq:
   items:
     # source : doc.dokos.io/v5/dokos/production/plan-production ; content/fr/modules/production.yml
     - label: Puis-je fabriquer sur stock, sans commande client ?
-      content: Oui. Le plan de production part aussi de vos prévisions, de vos demandes de matériel ou de vos seuils de réapprovisionnement. Il crée les ordres de travail à lancer et les demandes d'achat des composants manquants.
+      content: Oui. Le plan de production part aussi de vos demandes de matériel, dont celles que Dokos peut créer quand un article passe sous son seuil de réapprovisionnement. Il crée les ordres de travail à lancer et les demandes de matériel des composants manquants.
     # source : doc.dokos.io/v5/dokos/production/sous-traitance
     - label: Puis-je confier une partie de la fabrication à un sous-traitant ?
       content: Oui. Une commande de sous-traitance liste les matières à lui envoyer, calculées depuis la nomenclature. À la réception, le produit fini entre en stock à son coût réel, matières fournies et prix de la prestation compris.
@@ -91,10 +91,10 @@ faq:
       content: Avec l'application [eTransactions](/fr/modules/etransactions), Dokos les récupère sur votre plateforme agréée, les lit et les rapproche de vos commandes et de vos réceptions. Vous n'avez plus qu'à les vérifier.
     # source : doc.dokos.io/v5/dokos/stocks/valorisation-des-stocks ; content/fr/modules/stocks.yml
     - label: Les mouvements de stock écrivent-ils en comptabilité ?
-      content: Oui, en inventaire permanent. Chaque mouvement passe l'écriture correspondante, et votre stock est valorisé en premier entré, premier sorti ou en moyenne pondérée, au choix et article par article.
+      content: "Oui, en inventaire permanent. Chaque mouvement passe l'écriture correspondante, et votre stock est valorisé selon la méthode choisie, article par article : premier entré premier sorti, dernier entré premier sorti, moyenne pondérée ou coût standard."
     # source : doc.dokos.io/v5/dokos/production/createur-de-nomenclature ; stocks/utilisation/creer-stock-ouverture
     - label: Comment reprendre mes nomenclatures et mon stock ?
-      content: Vos nomenclatures s'importent depuis un fichier CSV, ou depuis un fichier STEP de votre logiciel de conception. Votre stock de départ se saisit par entrepôt, avec ses lots et ses numéros de série. Nous pouvons vous accompagner pour une reprise plus complète.
+      content: L'éditeur de nomenclature importe vos nomenclatures depuis un fichier CSV, ou depuis un fichier STEP de votre logiciel de conception. Votre stock de départ se saisit par entrepôt, avec ses lots et ses numéros de série. Nous pouvons vous accompagner pour une reprise plus complète.
 
 cta:
   title: Racontez-nous comment travaille votre atelier

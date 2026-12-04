@@ -29,7 +29,7 @@ Rien ne change pour vous si vous n'utilisez pas de caisse ou si vous facturez de
 
 Ce module s'achète une seule fois, 200 € HT par site, et reste valable à vie, sans abonnement. Il est compatible avec Dokos version 5. Chaque future version majeure fera l'objet d'une nouvelle certification, et sera proposée séparément si vous souhaitez y passer le moment venu.
 
-👉 [help@dokos.io](mailto:help@dokos.io)
+👉 [help@dokos.cloud](mailto:help@dokos.cloud)
 
 ---
 
