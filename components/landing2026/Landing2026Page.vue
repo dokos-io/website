@@ -28,6 +28,8 @@ const sectionsFor = (key: string) => {
     if (name !== 'sections' || !page.value?.sections) return []
     return index === undefined ? page.value.sections : page.value.sections.slice(Number(index), Number(index) + 1)
 }
+// Apps of the theme, in labelled groups (`modules.groups`) or as one grid (`modules.items`).
+const moduleGroups = computed<{ label?: string; items: any[] }[]>(() => page.value?.modules?.groups ?? [{ items: page.value?.modules?.items ?? [] }])
 const clean = (title?: string) => (title || '').trim().replace(/\.(\s*(<\/[a-z]+>)*)$/i, '$1')
 const NuxtLink = resolveComponent('NuxtLink')
 </script>
@@ -54,6 +56,10 @@ const NuxtLink = resolveComponent('NuxtLink')
             <template v-if="page.hero.video" #visual>
                 <InViewVideo class="w-full rounded-xl shadow-[0_18px_40px_rgba(0,0,0,0.35)]" :src="page.hero.video" :fallback="page.hero.video_mp4" :poster="page.hero.poster" />
             </template>
+            <!-- Or Europe in dots, the hosting countries lit (hébergement page). -->
+            <template v-else-if="page.hero.map" #visual>
+                <Landing2026Map :block="page.hero.map" />
+            </template>
             <!-- Or the steps of a mission (ingénierie page). -->
             <template v-else-if="page.hero.timeline" #visual>
                 <Landing2026Timeline :block="page.hero.timeline" />
@@ -76,6 +82,9 @@ const NuxtLink = resolveComponent('NuxtLink')
                     </div>
                 </dl>
             </section>
+
+            <!-- One deal followed document by document (theme pages): the homepage chain. -->
+            <Home2026Software v-if="key === 'chain' && page.chain" :block="page.chain" />
 
             <!-- Side by side choices, and where the data goes (IA page). -->
             <Landing2026Choices v-if="key === 'choices' && page.choices" :block="page.choices" />
@@ -236,7 +245,7 @@ const NuxtLink = resolveComponent('NuxtLink')
                 <div class="rounded-2xl bg-dokos-900 text-white">
                     <div class="mx-auto flex max-w-[1360px] flex-col gap-12 px-4 py-24 sm:px-8 sm:py-28">
                         <Landing2026Heading :title="page.reversibility.title" :description="page.reversibility.description" tone="dark" />
-                        <ol class="h26-reveal grid gap-x-10" :class="page.reversibility.items.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'">
+                        <ol class="h26-reveal grid gap-x-10" :class="[2, 4].includes(page.reversibility.items.length) ? 'lg:grid-cols-2' : 'lg:grid-cols-3'">
                             <li v-for="(item, i) in page.reversibility.items" :key="i" class="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t-[1.5px] border-white/40 py-6">
                                 <span class="font-typed text-lg text-accent">{{ num(i) }}</span>
                                 <span class="flex flex-col gap-2">
@@ -316,24 +325,27 @@ const NuxtLink = resolveComponent('NuxtLink')
             <!-- Apps of the theme (ecosystem pages), each on a white sheet. -->
             <section v-if="key === 'modules' && page.modules" :id="page.modules.id" class="mx-auto flex max-w-[1360px] scroll-mt-20 flex-col gap-12 px-4 py-24 sm:px-8 sm:py-32">
                 <Landing2026Heading :title="page.modules.title" :description="page.modules.description" />
-                <div class="h26-reveal grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    <component
-                        :is="item.to ? NuxtLink : 'div'"
-                        v-for="(item, i) in page.modules.items"
-                        :key="i"
-                        :to="item.to"
-                        class="flex flex-col gap-3 bg-white p-6 shadow-[0_12px_30px_rgba(43,42,39,0.12)]"
-                        :class="{ 'h26-lift': item.to }"
-                    >
-                        <div class="flex items-center gap-3">
-                            <img v-if="item.logo" :src="item.logo.light" alt="" class="size-10 rounded-sm" loading="lazy">
-                            <UIcon v-else :name="item.icon || 'i-heroicons-cube'" class="size-9 shrink-0 text-dokos-500" />
-                            <b class="text-2xl font-extrabold tracking-[-0.02em]">{{ item.title }}</b>
-                        </div>
-                        <span v-if="item.tag" class="font-typed text-sm text-accent">{{ item.tag }}</span>
-                        <p class="leading-relaxed text-stone-600">{{ item.description }}</p>
-                        <AppImage v-if="item.screenshot" :src="item.screenshot" class="mt-auto w-full rounded-lg" loading="lazy" />
-                    </component>
+                <div v-for="group in moduleGroups" :key="group.label || 'all'" class="h26-reveal flex flex-col gap-5">
+                    <p v-if="group.label" class="font-typed text-lg">{{ group.label }}</p>
+                    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        <component
+                            :is="item.to ? NuxtLink : 'div'"
+                            v-for="(item, i) in group.items"
+                            :key="i"
+                            :to="item.to"
+                            class="flex flex-col gap-3 bg-white p-6 shadow-[0_12px_30px_rgba(43,42,39,0.12)]"
+                            :class="{ 'h26-lift': item.to }"
+                        >
+                            <div class="flex items-center gap-3">
+                                <img v-if="item.logo" :src="item.logo.light" alt="" class="size-10 rounded-sm" loading="lazy">
+                                <UIcon v-else :name="item.icon || 'i-heroicons-cube'" class="size-9 shrink-0 text-dokos-500" />
+                                <b class="text-2xl font-extrabold tracking-[-0.02em]">{{ item.title }}</b>
+                            </div>
+                            <span v-if="item.tag" class="font-typed text-sm text-accent">{{ item.tag }}</span>
+                            <p class="leading-relaxed text-stone-600">{{ item.description }}</p>
+                            <AppImage v-if="item.screenshot" :src="item.screenshot" class="mt-auto w-full rounded-lg" loading="lazy" />
+                        </component>
+                    </div>
                 </div>
                 <!-- More examples, as a line of chips under the cards (ingénierie page). -->
                 <div v-if="page.modules.more?.items?.length" class="h26-reveal flex flex-col gap-4">

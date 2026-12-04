@@ -75,6 +75,8 @@ const landingSchema = z.object({
   dataflow: obj().optional(),
   // Certifications page: fingerprints of the certified version.
   integrity: obj().optional(),
+  // Theme pages: one deal followed document by document (components/home2026/Home2026Software.vue).
+  chain: obj().optional(),
   // Pricing page: how to choose, before the tables.
   guide: obj().optional(),
   // « Comment nous travaillons ensemble » (content/fr/travailler-ensemble.yml, components/together2026/).

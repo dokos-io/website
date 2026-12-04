@@ -49,7 +49,7 @@ proof:
 
 operations:
   title: Nos interventions
-  description: Cinq natures de mission, seules ou enchaînées.
+  description: Cinq types de mission, ponctuelles ou dans la durée.
   items:
     - title: Architecture de plateforme
       description: Dimensionnement, découpage en applications, stratégie de montée de version, articulation avec votre système d'information. Elle se fait avant la migration et les développements.

@@ -14,7 +14,7 @@ La durée initiale du présent contrat est fixée à un (1) mois calendaire, ren
 
 La facturation est émise en début de chaque mois pour la période du mois en cours. En cas de signature du contrat en cours de mois, la première facture sera calculée au prorata temporis du nombre de jours restants jusqu'à la fin du mois calendaire en cours.
 
-Le Client peut résilier le contrat à tout moment, sous réserve de fournir un préavis écrit de trente (30) jours avant la fin de la période mensuelle en cours, soit par courrier recommandé avec accusé de réception, soit par email à l'adresse : <help@dokos.io>.
+Le Client peut résilier le contrat à tout moment, sous réserve de fournir un préavis écrit de trente (30) jours avant la fin de la période mensuelle en cours, soit par courrier recommandé avec accusé de réception, soit par email à l'adresse : <help@dokos.cloud>.
 
 La résiliation prendra effet à la fin du mois suivant la réception du préavis. En cas de résiliation, aucun remboursement partiel ne sera effectué pour la période déjà facturée.
 

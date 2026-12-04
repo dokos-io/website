@@ -23,7 +23,7 @@ guide:
   hosting_hint: Un choix parmi trois.
   hosting:
     - name: Suivi par notre équipe
-      text: Nous hébergeons Dokos et répondons à vos questions d'usage. À partir de 499 € par mois, un engagement de niveau de service (SLA) s'applique.
+      text: Nous hébergeons Dokos et répondons à vos questions d'usage. À partir de 499 € par mois, des garanties de niveau de service s'appliquent.
       from: À partir de
       price: 99 € HT / mois
       trial: 14 jours d'essai gratuit, support dès l'abonnement
@@ -65,15 +65,15 @@ lanes:
       tagline: Nous hébergeons et suivons votre installation.
       highlight: true
       caution: >-
-        À partir de 499 €, un engagement de niveau de service (SLA) s'applique : délais de
-        prise en charge et de rétablissement inscrits au contrat, du lundi au vendredi de 8h
+        À partir de 499 €, des garanties de niveau de service s'appliquent : délais
+        d'intervention et de résolution inscrits au contrat, du lundi au vendredi de 8h
         à 20h. En dessous, le support répond aux questions d'usage du lundi au vendredi de 9h
         à 18h, sans engagement de délai.
         Ces quatre formules sont hébergées sur des serveurs mutualisés, partagés avec d'autres
         sites. Pour des performances qui ne dépendent que de vous, l'hébergement dédié commence
         à 1 199 € HT par mois.
       # Conseil affiché au-dessus du tableau : c'est le service voulu qui fait monter de niveau, pas le calcul.
-      advice: "Choisissez la formule d'entrée qui correspond au service attendu : 99 € pour le support, 499 € pour un engagement de niveau de service (SLA). La puissance de base suffit à la plupart des équipes. En cas de dépassement, vous passez à la formule supérieure."
+      advice: "Choisissez la formule d'entrée qui correspond au service attendu : 99 € pour le support, 499 € pour des garanties de niveau de service. La puissance de base suffit à la plupart des équipes. En cas de dépassement, vous passez à la formule supérieure."
       columns:
         - Formule
         - Pour qui
@@ -83,16 +83,16 @@ lanes:
       rows:
         - ["99 € HT / mois", "Formule d'entrée avec support, suffisante pour la plupart des équipes.", "2 h", "2 Go", "10 Go"]
         - ["199 € HT / mois", "Pour un usage plus soutenu.", "3 h", "2 Go", "15 Go"]
-        - ["499 € HT / mois", "Formule d'entrée avec SLA (niveau 1).", "4 h", "3 Go", "25 Go"]
-        - ["999 € HT / mois", "SLA de niveau 2 et ressources étendues.", "6 h", "4 Go", "50 Go"]
+        - ["499 € HT / mois", "Formule d'entrée avec garanties de niveau de service (niveau 1).", "4 h", "3 Go", "25 Go"]
+        - ["999 € HT / mois", "Garanties de niveau de service de niveau 2 et ressources étendues.", "6 h", "4 Go", "50 Go"]
       footnote: >-
         Hébergement dédié à partir de 1 199 € HT par mois (2 vCPU, 8 Go de RAM, 100 Go
         de stockage), jusqu'à 9 999 € HT pour 16 vCPU, 128 Go et 1 To. Vous disposez de
         deux serveurs dédiés, un pour l'application et un pour la base de données, et
         vous créez autant de benchs et de sites que vous le souhaitez. Les formules
-        dédiées comprennent toutes le support technique standard et le SLA de niveau 2.
+        dédiées comprennent toutes le support technique standard et les garanties de niveau de service de niveau 2.
       cta:
-        label: Voir le SLA en détail
+        label: Voir les garanties en détail
         to: /fr/exploitation
         color: primary
         icon: i-heroicons-arrow-right-20-solid
@@ -129,7 +129,7 @@ lanes:
       name: En autonomie, hébergé chez nous
       tagline: Nous hébergeons, vous gérez le reste.
       caution: >-
-        Ces deux formules ne comprennent ni support ni délai de rétablissement. Elles
+        Ces deux formules ne comprennent ni support ni délai de résolution. Elles
         conviennent aux petites structures autonomes et aux usages non critiques, comme
         un environnement de préproduction ou de test. Si votre activité dépend du site,
         choisissez une formule avec support.
@@ -194,7 +194,7 @@ faq:
       content: Une révision est possible en cas d'évolution significative des conditions économiques ou réglementaires. Elle suppose un préavis écrit de soixante jours, et vous pouvez alors résilier sans pénalité en le notifiant dans les trente jours. Sans réponse de votre part, les nouveaux prix s'appliquent à la date indiquée.
     - label: Quel est le préavis de résiliation ?
       # source: hostingconditions.md, §5
-      content: Trente jours avant la fin de la période mensuelle en cours, par courrier recommandé avec accusé de réception ou par email à help@dokos.io. La résiliation prend effet à la fin du mois suivant la réception du préavis. Aucun remboursement partiel n'est effectué sur une période déjà facturée. Le contrat est mensuel et se renouvelle chaque mois ; le premier mois est facturé au prorata des jours restants.
+      content: Trente jours avant la fin de la période mensuelle en cours, par courrier recommandé avec accusé de réception ou par email à help@dokos.cloud. La résiliation prend effet à la fin du mois suivant la réception du préavis. Aucun remboursement partiel n'est effectué sur une période déjà facturée. Le contrat est mensuel et se renouvelle chaque mois ; le premier mois est facturé au prorata des jours restants.
     - label: Peut-on être accompagné en auto-hébergement ?
       content: Oui. Les packs d'accompagnement sont ouverts à tous les utilisateurs, y compris ceux qui hébergent Dokos eux-mêmes. Le suivi par notre équipe, en revanche, suppose que nous ayons la main sur l'infrastructure ou un accès équivalent. C'est ce qui rend les délais tenables.
     - label: Les tarifs affichés sont-ils à jour ?
