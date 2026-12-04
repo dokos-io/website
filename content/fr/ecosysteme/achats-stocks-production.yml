@@ -1,59 +1,106 @@
-# Sources : content/fr/modules/{achats,stocks,production,qualite}.yml (navigation.description, sections).
+# Page de domaine « Achats, stocks & production », sur le modèle du pilote vente-relation-client (Céline, 3 décembre
+# 2026) : la chaîne montre la fabrication à la commande (commande client, plan de production, ordre de travail,
+# carte de travail, produit fini). Sources : content/fr/modules/{achats,stocks,production,qualite,etransactions}.yml ;
+# doc.dokos.io/v5/dokos/production (plan-production, ordre-de-travail, carte-travail, sous-traitance,
+# createur-de-nomenclature), doc.dokos.io/v5/dokos/stocks (valorisation-des-stocks, batch, serial-no,
+# stock-level-report, quality-inspection, recus-achats, utilisation/creer-stock-ouverture).
 title: Achats, stocks & production
-description: Du bon de commande à la sortie d'entrepôt, une seule chaîne d'approvisionnement, de stock et de fabrication.
+description: Achats, stocks, fabrication et contrôle qualité sur la même base. De la commande client au produit fini, chaque mouvement d'article est enregistré au moment où il a lieu.
 navigation:
   title: Achats, stocks & production
   icon: i-heroicons-cube
 
+order: [chain, carousel, modules, faq, cta]
+
 hero:
   headline:
     label: L'écosystème Dokos
-    icon: i-heroicons-cube
     to: /fr/modules
-  title: Du bon de commande à la <span class="text-primary">sortie d'entrepôt</span>, une seule chaîne.
-  description: Les achats, les stocks, la production et le contrôle qualité partagent la même nomenclature et les mêmes emplacements. Un ordre de fabrication consomme le stock réel.
+  title: Votre stock suit enfin votre atelier
+  description: Les achats partent d'un tableur, l'atelier note ses temps sur papier, et le stock se corrige à l'inventaire. Dans Dokos, chaque achat, chaque fabrication et chaque mouvement d'article met le stock à jour au moment où il a lieu.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
-    - label: Tout l'écosystème
-      to: /fr/modules
-      size: xl
-      color: neutral
-      variant: outline
+    - label: Essayer Dokos
+      to: /fr/tarifs
+
+# La chaîne de l'accueil (components/home2026/Home2026Software.vue), version fabrication à la commande.
+# source : doc.dokos.io/v5/dokos/production/{plan-production,ordre-de-travail,carte-travail}
+chain:
+  title: De la commande client au produit fini
+  description: "Chaque document reprend le précédent. La nomenclature dit ce qu'il faut, le stock dit ce qui manque, et l'atelier enregistre ce qu'il a réellement consommé et produit."
+  does_label: Dokos s'en charge
+  steps:
+    - { title: Commande client, number: CMD-2026-0315, does: "lance le besoin de fabrication" }
+    - { title: Plan de production, number: PP-2026-0042, does: "calcule les composants et demande ce qui manque" }
+    - { title: Ordre de travail, number: OT-2026-0118, does: "réserve les matières et les envoie à l'atelier" }
+    - { title: Carte de travail, number: CT-2026-0356, does: "enregistre les temps, les pièces produites et les pertes" }
+    - { title: Produit fini, number: LOT-2026-0089, does: "entre en stock avec son coût réel" }
+
+# Trois arguments, en colonnes numérotées.
+carousel:
+  # source : doc.dokos.io/v5/dokos/stocks/stock-level-report
+  - title: Les ruptures vues à l'avance
+    description: La quantité projetée tient compte de ce qui est commandé, réservé et planifié. Quand un article passe sous son seuil de réapprovisionnement, vous le voyez avant de manquer.
+  # source : doc.dokos.io/v5/dokos/stocks/{batch,serial-no}
+  - title: Chaque lot retrouvé
+    description: Lots et numéros de série sont suivis de la réception à la livraison, avec leur date de péremption. En sortie, Dokos propose le lot à utiliser selon la date d'expiration.
+  # source : doc.dokos.io/v5/dokos/production/ordre-de-travail ; content/fr/modules/production.yml
+  - title: Le coût réel de chaque fabrication
+    description: Les matières consommées et les temps saisis par l'atelier, multipliés par le coût horaire de chaque poste, donnent le coût réel. L'ordre de travail l'affiche à côté du coût prévu.
 
 modules:
   title: Les applications de ce domaine
-  description: Utiles séparément pour une PME de distribution, ou combinés pour un site de production.
+  description: Achats et Stocks suffisent à une entreprise de distribution. Production et Qualité s'ajoutent quand vous fabriquez, sur la même base.
+  groups:
+    - label: Acheter et stocker
+      items:
+        - title: Achats
+          description: Demandes de matériel, devis et commandes fournisseurs, réceptions et factures d'achat, avec une note par fournisseur.
+          icon: i-icon-park-outline-buy
+          to: /fr/modules/achats
+        - title: Stocks
+          description: Chaque entrée, sortie et transfert, par entrepôt, lot et numéro de série, avec la valorisation de votre stock.
+          icon: i-vaadin-stock
+          to: /fr/modules/stocks
+    - label: Fabriquer et contrôler
+      items:
+        - title: Production
+          description: Nomenclatures, plans de production, ordres de travail et sous-traitance, avec le coût réel de chaque fabrication.
+          icon: i-fluent-manufacturer-24-regular
+          to: /fr/modules/production
+        - title: Qualité
+          description: Inspections à la réception et en atelier, procédures, objectifs mesurés et non-conformités suivies jusqu'à leur action corrective.
+          icon: i-carbon-rule-data-quality
+          to: /fr/modules/qualite
+
+faq:
+  title: Questions fréquentes
   items:
-    - title: Achats
-      description: Demandes de matériel, devis et commandes fournisseurs, réceptions et factures d'achat, avec une carte de pointage par fournisseur.
-      icon: i-icon-park-outline-buy
-      to: /fr/modules/achats
-    - title: Stocks
-      description: Chaque entrée, sortie et transfert d'articles, par entrepôt, lot et numéro de série, avec la valorisation du stock.
-      icon: i-vaadin-stock
-      to: /fr/modules/stocks
-    - title: Production
-      description: Nomenclatures, ordres de travail et cartes de travail, avec le coût réel de chaque lot fabriqué.
-      icon: i-fluent-manufacturer-24-regular
-      to: /fr/modules/production
-    - title: Qualité
-      description: Procédures, objectifs mesurés, inspections en réception et en atelier, et non-conformités suivies jusqu'à leur action corrective.
-      icon: i-carbon-rule-data-quality
-      to: /fr/modules/qualite
+    # source : doc.dokos.io/v5/dokos/production/plan-production ; content/fr/modules/production.yml
+    - label: Puis-je fabriquer sur stock, sans commande client ?
+      content: Oui. Le plan de production part aussi de vos prévisions, de vos demandes de matériel ou de vos seuils de réapprovisionnement. Il crée les ordres de travail à lancer et les demandes d'achat des composants manquants.
+    # source : doc.dokos.io/v5/dokos/production/sous-traitance
+    - label: Puis-je confier une partie de la fabrication à un sous-traitant ?
+      content: Oui. Une commande de sous-traitance liste les matières à lui envoyer, calculées depuis la nomenclature. À la réception, le produit fini entre en stock à son coût réel, matières fournies et prix de la prestation compris.
+    # source : doc.dokos.io/v5/dokos/stocks/quality-inspection ; content/fr/modules/qualite.yml
+    - label: Puis-je contrôler la qualité à la réception et en atelier ?
+      content: Oui. Une inspection, avec ses mesures et ses critères d'acceptation, se déclenche sur la réception, la livraison ou la carte de travail. Selon votre réglage, Dokos bloque le document tant qu'elle n'est pas faite, ou vous avertit.
+    # source : content/fr/modules/etransactions.yml (réception en production, rapprochement avec les reçus d'achat)
+    - label: Et les factures électroniques de mes fournisseurs ?
+      content: Avec l'application [eTransactions](/fr/modules/etransactions), Dokos les récupère sur votre plateforme agréée, les lit et les rapproche de vos commandes et de vos réceptions. Vous n'avez plus qu'à les vérifier.
+    # source : doc.dokos.io/v5/dokos/stocks/valorisation-des-stocks ; content/fr/modules/stocks.yml
+    - label: Les mouvements de stock écrivent-ils en comptabilité ?
+      content: Oui, en inventaire permanent. Chaque mouvement passe l'écriture correspondante, et votre stock est valorisé en premier entré, premier sorti ou en moyenne pondérée, au choix et article par article.
+    # source : doc.dokos.io/v5/dokos/production/createur-de-nomenclature ; stocks/utilisation/creer-stock-ouverture
+    - label: Comment reprendre mes nomenclatures et mon stock ?
+      content: Vos nomenclatures s'importent depuis un fichier CSV, ou depuis un fichier STEP de votre logiciel de conception. Votre stock de départ se saisit par entrepôt, avec ses lots et ses numéros de série. Nous pouvons vous accompagner pour une reprise plus complète.
 
 cta:
-  title: Reconstituez votre chaîne d'approvisionnement dans Dokos
-  description: Nomenclatures, gammes de fabrication et historique de stock se reprennent depuis un ERP existant ou un tableur.
+  title: Racontez-nous comment travaille votre atelier
+  description: De l'achat des matières à l'expédition, décrivez-nous vos flux. Un premier échange d'une heure, gratuit, suffit pour voir comment vos achats, vos stocks et votre fabrication s'enchaînent dans Dokos.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
-    - label: Voir les offres d'ingénierie
-      to: /fr/ingenierie
-      size: xl
-      color: neutral
-      variant: outline
+    - label: Voir les tarifs
+      to: /fr/tarifs

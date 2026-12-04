@@ -1,98 +1,152 @@
-# Sources : content/fr/modules/{crm,ventes,e-commerce,reservations-de-ressources,construction,tribu,
-# woocommerce,hiboutik,ecommerce-integrations}.yml (navigation.description).
+# Page de domaine « Vente & relation client », pilote des pages de domaine (Céline, 3 décembre 2026) : le problème
+# du lecteur d'abord, le parcours montré document par document (la chaîne de l'accueil), les applications groupées,
+# trois arguments, une FAQ. Sources : content/fr/modules/{crm,ventes,e-commerce,reservations-de-ressources,
+# construction,tribu,woocommerce,hiboutik,ecommerce-integrations}.yml ;
+# accueil-2026.yml (chaîne et vidéo « quotidien ») ; modules/comptabilite.yml (Factur-X généré à la validation) ;
+# doc.dokos.io/v5/dokos/ventes (devis, commande-client, abonnements, demande-de-paiement), comptabilite/acomptes,
+# parametrage/clients (portail), crm (pistes, opportunités, synchronisation Frappe CRM).
 title: Vente & relation client
-description: CRM, ventes, boutique en ligne, réservations, adhésions et points de vente partagent la même base client, du premier contact à la facture.
+description: CRM, devis, commandes, factures et boutique en ligne sur la même base client. Un prospect devient un devis, une commande, une facture et un paiement, sans ressaisie.
 navigation:
   title: Vente & relation client
   icon: i-heroicons-shopping-cart
 
+order: [chain, carousel, modules, faq, cta]
+
 hero:
   headline:
     label: L'écosystème Dokos
-    icon: i-heroicons-shopping-cart
     to: /fr/modules
-  title: De la prospection à l'encaissement,<br><span class="text-primary">une seule base client</span>.
-  description: Un devis accepté dans le CRM devient une commande, puis une facture, sans ressaisie. Le catalogue, les stocks et les tarifs sont partagés entre le CRM, les ventes, la boutique en ligne et le point de vente.
+  title: Vos outils de vente se parlent enfin
+  description: Le CRM d'un côté, la facturation de l'autre, la boutique en ligne à part, et un tableur pour faire le lien. Dans Dokos, prospects, devis, commandes, factures et paiements partagent la même base client.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
-    - label: Tout l'écosystème
-      to: /fr/modules
-      size: xl
-      color: neutral
-      variant: outline
+    - label: Essayer Dokos
+      to: /fr/tarifs
+  # Flow prépare un devis à partir d'une phrase (vidéo de l'accueil et de la page IA).
+  video: /home/2026/ai/quotidien.webm
+  video_mp4: /home/2026/ai/quotidien.mp4
+  poster: /ecosysteme/ia/quotidien-poster.webp
+
+# La chaîne de l'accueil (components/home2026/Home2026Software.vue), version vente : du prospect au paiement,
+# avec l'abonnement à la place de la livraison.
+chain:
+  title: Saisi une fois, du prospect au paiement
+  description: "Chaque document reprend le précédent. Le client, les articles, les prix et les remises ne se saisissent qu'une fois, et vous retrouvez tout l'historique sur la fiche client."
+  does_label: Dokos s'en charge
+  steps:
+    - { title: Prospect, number: CRM-2026-0142, does: "suit les échanges jusqu'à la signature" }
+    - { title: Devis, number: DEV-2026-0388, does: "reprend vos prix et les remises du client, avec sa date de validité" }
+    - { title: Commande, number: CMD-2026-0291, does: "suit ce qui reste à livrer et à facturer" }
+    # source : content/fr/modules/ventes.yml (abonnements) et paiements.yml (carte, prélèvement SEPA)
+    - { title: Abonnement, number: ABO-2026-0057, does: "facture seul à chaque période" }
+    - { title: Facture, number: FA-2026-0412, does: "se génère au format Factur-X" }
+    - { title: Paiement, number: PAY-2026-0198, does: "par carte ou prélèvement, rapproché de votre relevé" }
+
+# Trois arguments, en colonnes numérotées.
+carousel:
+  # source : accueil-2026.yml (« la même fiche client : tout l'historique au même endroit »)
+  - title: Tout l'historique sur la fiche client
+    description: Échanges, devis, commandes, livraisons, factures et paiements se retrouvent sur la même fiche. Chacun voit où en est un client sans demander à un collègue.
+  - title: L'IA prépare vos devis
+    description: Demandez à Flow le devis d'un client, comme sa dernière commande. Il le prépare à partir de vos données, et vous le validez.
+  - title: Vos factures au format Factur-X
+    description: Chaque facture validée se génère au format Factur-X. L'envoi par plateforme agréée sera disponible avant l'échéance de septembre 2027.
 
 modules:
   title: Les applications de ce domaine
-  description: Chacune s'installe seule ou avec les autres, sur la même base.
+  # Paiements appartient au domaine Finance (une application, un seul domaine) : il est cité dans la FAQ.
+  description: Pour vendre aux entreprises, aux particuliers ou à vos adhérents. Chacune s'installe seule ou avec les autres, sur la même base.
+  groups:
+    - label: Le cœur
+      items:
+        - title: CRM
+          description: Prospects, pipeline commercial et devis, du premier contact à la signature.
+          to: /fr/modules/crm
+          logo:
+            light: /frappe/crm.svg
+            dark: /frappe/crm.svg
+        - title: Ventes
+          description: Devis, commandes, livraisons, factures et abonnements, avec les tarifs et les stocks du site.
+          icon: i-ep-sell
+          to: /fr/modules/ventes
+        - title: Webshop
+          description: Une boutique en ligne et un portail client sur le même catalogue et les mêmes stocks.
+          to: /fr/modules/e-commerce
+          logo:
+            light: /frappe/webshop_logo.svg
+            dark: /frappe/webshop_logo.svg
+    - label: Selon votre activité
+      items:
+        - title: Bookings
+          description: Des salles, des équipements ou des créneaux réservables par vos clients, avec des crédits pour les tiers-lieux.
+          to: /fr/modules/reservations-de-ressources
+          logo:
+            light: /frappe/bookings_logo.svg
+            dark: /frappe/bookings_logo.svg
+        - title: Construction
+          description: Des devis construits par sections avec sous-totaux, puis des factures de situation à l'avancement du chantier.
+          to: /fr/modules/construction
+          logo:
+            light: /frappe/construction_logo.svg
+            dark: /frappe/construction_logo.svg
+        - title: Tribu
+          description: Adhérents, cotisations et dons de votre association, avec inscription et paiement en ligne et facturation automatique.
+          icon: i-heroicons-identification
+          to: /fr/modules/tribu
+    - label: Si vous vendez déjà ailleurs
+      items:
+        - title: Dokos WooCommerce
+          description: Chaque commande de votre boutique WooCommerce devient une commande client Dokos, et vos stocks repartent vers la boutique.
+          to: /fr/modules/woocommerce
+          logo:
+            light: /frappe/woocommerce_logo.svg
+            dark: /frappe/woocommerce_logo.svg
+        - title: Hiboutik
+          description: Chaque vente de votre caisse Hiboutik remonte en facture de vente, et vos articles et vos stocks partent vers la caisse.
+          to: /fr/modules/hiboutik
+          logo:
+            light: /frappe/hiboutik_logo.svg
+            dark: /frappe/hiboutik_logo.svg
+        # Marqué « bientôt » comme sur la page Écosystème (status: soon).
+        - title: eCommerce Integrations
+          tag: Bientôt disponible
+          description: Les connecteurs publiés par Frappe pour Shopify, Unicommerce, Zenoti et Amazon, pour vos commandes et vos stocks.
+          icon: i-heroicons-shopping-bag
+          to: /fr/modules/ecommerce-integrations
+
+faq:
+  title: Questions fréquentes
   items:
-    - title: CRM
-      description: Prospects, pipeline commercial et devis, du premier contact à la signature.
-      icon: i-carbon-chart-relationship
-      to: /fr/modules/crm
-      logo:
-        light: /frappe/crm.svg
-        dark: /frappe/crm.svg
-    - title: Ventes
-      description: Devis, commandes, livraisons, factures et abonnements, avec les tarifs et les stocks du site.
-      icon: i-ep-sell
-      to: /fr/modules/ventes
-    - title: Webshop
-      description: Une boutique en ligne et un portail client sur le même catalogue et les mêmes stocks.
-      icon: i-gg-website
-      to: /fr/modules/e-commerce
-      logo:
-        light: /frappe/webshop_logo.svg
-        dark: /frappe/webshop_logo.svg
-    - title: Bookings
-      description: Des salles, des équipements ou des créneaux réservables par vos clients, avec des crédits pour les tiers-lieux.
-      icon: i-material-symbols-location-on-outline-rounded
-      to: /fr/modules/reservations-de-ressources
-      logo:
-        light: /frappe/bookings_logo.svg
-        dark: /frappe/bookings_logo.svg
-    - title: Construction
-      description: Des devis construits par sections avec sous-totaux, puis des factures de situation à l'avancement du chantier.
-      icon: i-heroicons-calculator
-      to: /fr/modules/construction
-      logo:
-        light: /frappe/construction_logo.svg
-        dark: /frappe/construction_logo.svg
-    - title: Tribu
-      description: Adhérents, cotisations et dons de votre association, avec inscription et paiement en ligne et facturation automatique.
-      icon: i-heroicons-identification
-      to: /fr/modules/tribu
-    - title: Dokos WooCommerce
-      description: Chaque commande de votre boutique WooCommerce devient une commande client Dokos, et vos stocks repartent vers la boutique.
-      icon: i-simple-icons-woocommerce
-      to: /fr/modules/woocommerce
-      logo:
-        light: /frappe/woocommerce_logo.svg
-        dark: /frappe/woocommerce_logo.svg
-    - title: Hiboutik
-      description: Chaque vente de votre caisse Hiboutik remonte en facture de vente, et vos articles et vos stocks partent vers la caisse.
-      icon: i-heroicons-shopping-bag
-      to: /fr/modules/hiboutik
-      logo:
-        light: /frappe/hiboutik_logo.svg
-        dark: /frappe/hiboutik_logo.svg
-    - title: eCommerce Integrations
-      description: Les connecteurs publiés par Frappe pour Shopify, Unicommerce, Zenoti et Amazon, pour vos commandes et vos stocks.
-      icon: i-heroicons-shopping-bag
-      to: /fr/modules/ecommerce-integrations
+    - label: Puis-je garder ma boutique WooCommerce ?
+      content: Oui. Le connecteur [Dokos WooCommerce](/fr/modules/woocommerce) transforme chaque commande de la boutique en commande client dans Dokos, et renvoie vos stocks vers la boutique.
+    - label: Puis-je reprendre mes contacts et mes clients ?
+      content: Oui. Vos contacts, vos clients et vos articles s'importent depuis un tableur. Pour une reprise plus complète, nous pouvons vous accompagner avec des heures d'accompagnement ou une mission de migration.
+    # source : content/fr/modules/crm.yml (Frappe CRM sur le même site, intégration à activer)
+    - label: Le CRM est-il un outil à part ?
+      content: Dokos suit déjà vos pistes, vos prospects et vos opportunités jusqu'au devis. L'application CRM ajoute une interface dédiée à vos commerciaux, installée sur le même site. Une fois l'intégration activée, une affaire gagnée crée le client dans Dokos, et le devis s'ouvre prérempli, sans ressaisie.
+    # source : doc.dokos.io/v5/dokos/ventes/devis
+    - label: Que deviennent les devis sans réponse ?
+      content: Chaque devis porte une date de validité, d'un mois par défaut. Passée cette date sans commande, il passe tout seul au statut Expiré. Un devis refusé se classe comme perdu, avec sa raison, et le rapport des devis perdus vous montre pourquoi vous perdez des affaires.
+    # source : doc.dokos.io/v5/dokos/ventes/commande-client ; comptabilite/acomptes ; content/fr/modules/ventes.yml
+    - label: Puis-je demander un acompte, puis facturer en plusieurs fois ?
+      content: Oui. Depuis la commande, vous émettez une facture d'acompte, en pourcentage ou en montant. Vous livrez et facturez ensuite au fil de l'eau, la commande indique ce qui reste à faire, et les acomptes encaissés se déduisent de la facture finale.
+    # source : content/fr/modules/paiements.yml
+    - label: Mes clients peuvent-ils payer en ligne ?
+      content: Oui, avec l'application [Paiements](/fr/modules/paiements). Une demande de paiement envoie au client un email avec son lien, pour la facture entière ou pour une échéance. Il règle par carte, par prélèvement SEPA ou par PayPal, et le paiement s'enregistre dans Dokos.
+    # source : content/fr/modules/ventes.yml (abonnements)
+    - label: Puis-je facturer des abonnements ?
+      content: Oui, au mois, au trimestre ou à l'année, avec une période d'essai si vous le souhaitez. Un abonnement génère ses factures à chaque période. Si le client a enregistré un moyen de paiement, le règlement est déclenché automatiquement, sinon Dokos lui envoie un lien de paiement. Quand il s'arrête en cours de période, la dernière période peut être facturée au prorata.
+    # source : doc.dokos.io/v5/dokos/parametrage/clients (utilisateurs du portail)
+    - label: Mes clients peuvent-ils retrouver leurs documents en ligne ?
+      content: Oui. Vous donnez à un contact l'accès au portail client, où il consulte ses devis, ses commandes et ses factures.
 
 cta:
-  title: Vos outils de vente ne se parlent pas entre eux
-  description: Décrivez-nous votre parcours client actuel. Nous vous dirons ce qu'une base commune change, et ce qu'elle ne changera pas.
+  title: Racontez-nous votre parcours client
+  description: Du premier contact au paiement, décrivez-nous comment vous vendez aujourd'hui. Un premier échange d'une heure, gratuit, suffit pour voir ce qu'une base commune vous apporte.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
     - label: Voir les tarifs
       to: /fr/tarifs
-      size: xl
-      color: neutral
-      variant: outline

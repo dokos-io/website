@@ -36,7 +36,7 @@ const SKIP_DIRS = new Set(['blog'])
 const SKIP_FILES = new Set(['hostingconditions.md', 'termsandconditions.md', 'legal.md', 'securityandprivacy.md', 'rgpdandeprivacy.md'])
 // Pages allowed to name a client, with that client's agreement: only the
 // client_name rule is lifted for them, every other rule still applies.
-const CLIENT_NAME_AGREED = new Set(['content/fr/osxp-2026.yml', 'content/fr/ingenierie.yml'])
+const CLIENT_NAME_AGREED = new Set(['content/fr/osxp-2026.yml', 'content/fr/ingenierie.yml', 'content/fr/exploitation/frappe-erpnext.yml'])
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {

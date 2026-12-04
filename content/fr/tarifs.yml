@@ -65,8 +65,8 @@ lanes:
       tagline: Nous hébergeons et suivons votre installation.
       highlight: true
       caution: >-
-        À partir de 499 €, un engagement de niveau de service (SLA) s'applique : délais de
-        prise en charge et de rétablissement inscrits au contrat, du lundi au vendredi de 8h
+        À partir de 499 €, un engagement de niveau de service (SLA) s'applique : délais
+        d'intervention et de résolution inscrits au contrat, du lundi au vendredi de 8h
         à 20h. En dessous, le support répond aux questions d'usage du lundi au vendredi de 9h
         à 18h, sans engagement de délai.
         Ces quatre formules sont hébergées sur des serveurs mutualisés, partagés avec d'autres
@@ -129,7 +129,7 @@ lanes:
       name: En autonomie, hébergé chez nous
       tagline: Nous hébergeons, vous gérez le reste.
       caution: >-
-        Ces deux formules ne comprennent ni support ni délai de rétablissement. Elles
+        Ces deux formules ne comprennent ni support ni délai de résolution. Elles
         conviennent aux petites structures autonomes et aux usages non critiques, comme
         un environnement de préproduction ou de test. Si votre activité dépend du site,
         choisissez une formule avec support.
