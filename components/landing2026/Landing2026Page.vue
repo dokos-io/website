@@ -51,8 +51,9 @@ const NuxtLink = resolveComponent('NuxtLink')
             :title="page.hero.title"
             :description="page.hero.description"
             :links="page.hero.links"
+            :wide="page.hero.video_wide"
         >
-            <!-- Optional video beside the text (IA page: Flow at work). -->
+            <!-- Optional video beside the text (IA page: Flow at work), larger with `video_wide`. -->
             <template v-if="page.hero.video" #visual>
                 <InViewVideo class="w-full rounded-xl shadow-[0_18px_40px_rgba(0,0,0,0.35)]" :src="page.hero.video" :fallback="page.hero.video_mp4" :poster="page.hero.poster" />
             </template>

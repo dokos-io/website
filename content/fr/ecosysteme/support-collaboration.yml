@@ -1,69 +1,123 @@
-# Sources : content/fr/modules/{support,raven,wiki,telephony}.yml (navigation.description, README des dépôts
-# frappe/helpdesk, frappe/raven, frappe/wiki, frappe/telephony cités dans ces pages).
-title: Support & collaboration
-description: Le support client, la messagerie d'équipe et la documentation interne, connectés aux mêmes données que vos modules commerciaux et opérationnels.
+# Page de domaine « Service client & équipe » (adresse /fr/ecosysteme/support-collaboration), sur le modèle du pilote
+# vente-relation-client. Faits (Céline, 4 décembre 2026) : le lecteur est le responsable du service client ;
+# Telephony, disponible en France (CH, 7 décembre 2026), n'est pas présentée ici ; Dokos utilise Helpdesk, Raven et Wiki en
+# interne ; l'onglet client d'un ticket Helpdesk liste ses tickets précédents ; les trois applications sont comprises
+# dans le tarif de Dokos. Raven et Wiki ont autant de place que Helpdesk. Sources : content/fr/modules/{support,raven,wiki}.yml.
+title: Service client & équipe
+description: Helpdesk, Raven et Wiki sur le même site que Dokos. Chaque demande client devient un ticket suivi jusqu'à sa réponse, et votre équipe échange et documente à côté de vos dossiers.
 navigation:
-  title: Support & collaboration
+  title: Service client & équipe
   icon: i-heroicons-chat-bubble-left-right
+
+order: [proof, chain, carousel, modules, faq, cta]
 
 hero:
   headline:
     label: L'écosystème Dokos
-    icon: i-heroicons-chat-bubble-left-right
     to: /fr/modules
-  title: Le support client et la <span class="text-primary">connaissance interne</span>, au même endroit.
-  description: Un ticket de support voit l'historique complet d'un client, sans changer d'outil. Les procédures internes restent documentées et cherchables plutôt que dispersées entre emails et fichiers partagés.
+  title: Chaque demande client suivie jusqu'à sa réponse
+  description: Les demandes arrivent dans une boîte mail partagée, personne ne sait qui s'en occupe, et le client rappelle pour savoir où en est la sienne. Avec Helpdesk, chaque email devient un ticket confié à un agent et suivi dans le temps. Votre équipe en parle dans Raven et retrouve ses procédures dans le Wiki, sur le même site.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
-    - label: Tout l'écosystème
-      to: /fr/modules
-      size: xl
-      color: neutral
-      variant: outline
+    - label: Essayer Dokos
+      to: /fr/tarifs
+  # Ticket 2706 de Maison Verdier : la liste, la fiche, les tickets précédents, l'échange Raven, le Wiki, la réponse puis
+  # le portail client (vraies prises sur demo-develop.dokos.cloud, montage video-support, validé par Céline le 7 décembre 2026).
+  video: /ecosysteme/support-collaboration/hero.webm
+  video_mp4: /ecosysteme/support-collaboration/hero.mp4
+  poster: /ecosysteme/support-collaboration/hero-poster.webp
+  video_wide: true
+
+# Céline, 4 décembre 2026 : nous utilisons les trois applications en interne.
+proof:
+  items:
+    - label: Notre propre support
+      value: Helpdesk
+      note: Nous y traitons les demandes de nos clients
+    - label: Les échanges de notre équipe
+      value: Raven
+      note: Avec nos documents Dokos dans les conversations
+    - label: Nos procédures internes
+      value: Wiki
+      note: Écrites, relues et retrouvées au même endroit
+
+# La chaîne de l'accueil (components/home2026/Home2026Software.vue), version support : la vie d'un ticket.
+# source : content/fr/modules/support.yml
+chain:
+  title: De l'email reçu au ticket résolu
+  description: "Le ticket garde tout : le client, les échanges, le délai à tenir et la réponse."
+  does_label: Helpdesk s'en charge
+  steps:
+    - { title: Demande, number: "TICKET #4821", does: "un email reçu devient un ticket" }
+    - { title: Affectation, number: Équipe facturation, does: "le confie à un agent selon le type ou la charge" }
+    - { title: Délai, number: Priorité haute, does: "fixe le délai de première réponse, selon vos horaires" }
+    - { title: Réponse, number: Article KB-0042, does: "s'appuie sur une réponse déjà rédigée" }
+    - { title: Suivi, number: Portail client, does: "le client voit où en est sa demande" }
+    - { title: Résolu, number: "TICKET #4821", does: "reste dans l'historique du client" }
+
+# Trois arguments, un par application.
+carousel:
+  # Céline, 4 décembre 2026 : l'onglet client du ticket liste ses tickets précédents.
+  - title: Ses demandes précédentes sous les yeux
+    description: Helpdesk partage les contacts et les clients de Dokos. Depuis un ticket, l'onglet client liste toutes ses demandes précédentes. L'agent sait d'où part la conversation.
+  # source : content/fr/modules/raven.yml
+  - title: L'équipe en parle à côté du dossier
+    description: Dans Raven, un lien vers une commande ou une facture s'affiche en carte, avec son statut, et une validation se donne depuis le message. Sur Dokos Cloud, les messages restent dans votre base, en France ou en Allemagne.
+  # source : content/fr/modules/wiki.yml
+  - title: Vos procédures enfin au même endroit
+    description: Le Wiki rassemble vos procédures en pages, dans des espaces publics ou réservés à certains rôles. Chaque modification est relue avant publication, et l'assistant IA y cherche ses réponses.
 
 modules:
   title: Les applications de ce domaine
-  description: Quatre applications. Helpdesk, Raven et Wiki s'installent séparément. Telephony s'ajoute à Helpdesk ou au CRM.
+  description: Pour les équipes qui répondent aux clients et ont besoin de s'organiser entre elles. Toutes les trois s'installent sur votre site Dokos.
   items:
     - title: Helpdesk
       description: Chaque demande client devient un ticket, avec des délais de réponse par priorité, une base de connaissances et un portail où le client suit sa demande.
-      icon: i-ri-customer-service-2-line
       to: /fr/modules/support
       logo:
         light: /frappe/helpdesk.png
         dark: /frappe/helpdesk.png
     - title: Raven
-      description: Une messagerie d'équipe installée sur votre site, avec des canaux, des fils et vos documents Dokos affichés en carte dans la conversation.
-      icon: i-heroicons-chat-bubble-left-right
+      description: Une messagerie d'équipe installée sur votre site, avec des canaux, des fils, des applications mobiles et vos documents Dokos affichés en carte.
       to: /fr/modules/raven
       logo:
         light: /frappe/raven.webp
         dark: /frappe/raven.webp
     - title: Wiki
-      description: Vos procédures publiées en pages web depuis votre site, avec un historique des révisions et une relecture avant publication.
-      icon: i-heroicons-book-open
+      description: Vos procédures publiées en pages depuis votre site, avec un historique des révisions et une relecture avant publication.
       to: /fr/modules/wiki
       logo:
         light: /frappe/wiki.png
         dark: /frappe/wiki.png
-    - title: Telephony
-      description: Relie un compte Exotel ou Twilio à votre site. Vous passez et recevez les appels depuis un ticket Helpdesk ou une fiche CRM, et chaque appel est journalisé.
-      icon: i-heroicons-phone
-      to: /fr/modules/telephony
+
+faq:
+  title: Questions fréquentes
+  items:
+    # Céline, 4 décembre 2026 : compris dans le tarif de Dokos.
+    - label: Ces applications coûtent-elles en plus ?
+      content: Non. Helpdesk, Raven et Wiki sont compris dans votre formule Dokos et s'installent depuis la marketplace, sans abonnement à part. Voir nos [tarifs](/fr/tarifs).
+    # source : content/fr/modules/support.yml
+    - label: Mes clients voient-ils leurs tickets ?
+      content: Oui. Le portail client montre à chacun ses tickets, leur état et l'historique des échanges. Il répond depuis le portail ou par email.
+    - label: Les délais tiennent-ils compte de nos horaires ?
+      content: Oui. Vous définissez vos heures de travail et vos jours fériés. Les compteurs de première réponse et de résolution se mettent en pause en dehors de ces heures, et quand le ticket attend une réponse du client.
+    - label: Par quels canaux les demandes arrivent-elles ?
+      content: Par email et par le portail client. Vous reliez la boîte mail de votre support à votre site, et les réponses des agents partent de cette même adresse.
+    # source : content/fr/modules/raven.yml
+    - label: Raven fonctionne-t-il sur téléphone ?
+      content: Oui. Les applications iOS et Android se connectent à votre site, et chaque canal y est synchronisé avec la version web.
+    - label: Faut-il du code pour poster un document dans Raven ?
+      content: Non. Vous choisissez le type de document, l'événement (création, modification, validation), des conditions et le modèle du message, puis le canal de destination.
+    # source : content/fr/modules/wiki.yml
+    - label: L'assistant IA lit-il notre wiki ?
+      content: Oui. L'assistant de [Dokos AI](/fr/ecosysteme/intelligence-artificielle) cherche dans votre wiki interne pour répondre aux questions de vos utilisateurs.
 
 cta:
-  title: Sortez votre support client de la boîte mail partagée
-  description: Décrivez-nous vos volumes et vos délais actuels. Nous vous dirons ce qu'un outil dédié change, et à partir de quel volume ça devient utile.
+  title: Parlons de votre service client
+  description: Décrivez-nous vos volumes et vos délais de réponse actuels. Nous regarderons avec vous ce qu'un outil dédié changerait pour votre équipe. Le premier échange d'une heure est gratuit.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
     - label: Voir les tarifs
       to: /fr/tarifs
-      size: xl
-      color: neutral
-      variant: outline

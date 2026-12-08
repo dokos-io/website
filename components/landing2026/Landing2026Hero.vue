@@ -3,7 +3,8 @@
 // hero, without the video. The small line above the title can link back (a
 // module page links to the ecosystem); an optional logo sits before the title.
 // The `visual` slot puts a drawing beside the text on large screens, under it
-// on a phone.
+// on a phone. With `wide`, the visual takes the larger column and the title
+// shrinks: a screen recording of Dokos needs the room to stay readable.
 
 const props = defineProps<{
     headline?: { label: string; to?: string };
@@ -11,6 +12,7 @@ const props = defineProps<{
     description?: string;
     links?: { label: string; to: string; target?: string }[];
     logo?: string;
+    wide?: boolean;
 }>()
 
 const NuxtLink = resolveComponent('NuxtLink')
@@ -19,6 +21,7 @@ const isExternal = (to: string) => /^https?:/.test(to)
 const title = computed(() => (props.title || '').trim().replace(/\.(\s*(<\/[a-z]+>)*)$/i, '$1'))
 // Hero titles are sentences: long ones get a smaller size so they stay on a few lines.
 const size = computed(() => {
+    if (props.wide) return 'text-[clamp(2.25rem,3.4vw,3.75rem)]'
     const length = title.value.replace(/<[^>]+>/g, '').length
     if (length > 60) return 'text-[clamp(2.25rem,5.2vw,4.75rem)]'
     if (length > 30) return 'text-[clamp(2.5rem,5.8vw,5.25rem)]'
@@ -30,7 +33,7 @@ const size = computed(() => {
     <section class="px-2 sm:px-4">
         <div class="relative isolate flex min-h-[clamp(420px,58vh,600px)] flex-col justify-end overflow-hidden rounded-2xl bg-dokos-900 text-white">
             <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_30%,var(--color-dokos-800),var(--color-dokos-900)_60%)]" aria-hidden="true" />
-            <div class="grid items-end gap-10 px-6 pt-24 pb-10 sm:px-12 sm:pb-14" :class="{ 'lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-center lg:pt-14': $slots.visual }">
+            <div class="grid items-end gap-10 px-6 pt-24 pb-10 sm:px-12 sm:pb-14" :class="$slots.visual && (wide ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:pt-14' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-center lg:pt-14')">
                 <div class="flex min-w-0 flex-col gap-5">
                     <component
                         :is="headline.to ? NuxtLink : 'p'"

@@ -1,33 +1,66 @@
+# Page de domaine « Site web & outils numériques », sur le modèle du pilote vente-relation-client (Céline,
+# 4 décembre 2026). Lecteur : le dirigeant de PME qui jongle entre un éditeur de site, un outil d'emailing, un tableur
+# et Zapier. Fil commun : tout part de la même base. Faits : Blog et Newsletter sont proposés sur Dokos Cloud ;
+# Frappe Suite reste affichée, en sortie prochaine ; MyUnisoft n'est pas encore en production (pas citée). L'OCR est
+# passé dans eTransactions (domaine Finance) et n'est plus cité ici. Sources : content/fr/modules/{builder,blog-app,
+# newsletter,insights,integrations,suite}.yml ; doc.dokos.io/v5/dodock/fonctionnalites (site-web, webhooks,
+# integrations, concepts) ; doc.dokos.io/v5/integrations (Zapier, Make, Google, messagerie, sauvegarde).
 title: Site web & outils numériques
-# Sources : content/fr/modules/{builder,insights,integrations,ocr,newsletter,blog-app}.yml (navigation.description
-# et install). Print Designer (déprécié) et Frappe Drive (archivé, rejoint Frappe Suite d'après le README de
-# github.com/frappe/drive) sont retirés de la liste.
-description: Site web, blog, lettres d'information, rapports et intégrations, construits sur les mêmes données que le reste de Dokos.
+description: Votre site, vos formulaires, vos lettres d'information et vos tableaux de bord partent de la même base que votre gestion, et Dokos se branche sur vos autres outils.
 navigation:
   title: Site web & outils numériques
   icon: i-heroicons-globe-alt
 
+order: [chain, carousel, modules, faq, cta]
+
 hero:
   headline:
     label: L'écosystème Dokos
-    icon: i-heroicons-globe-alt
     to: /fr/modules
-  title: Votre site et vos rapports, <span class="text-primary">sur vos données Dokos</span>.
-  description: Un tableau de bord Insights lit directement vos données de gestion, sans export. L'OCR lit une facture fournisseur en PDF et prépare la facture d'achat, que vous rapprochez de la commande.
+  title: Vos outils branchés sur vos données
+  description: Votre site affiche votre catalogue, vos formulaires remplissent vos fiches, votre lettre d'information s'adresse à vos contacts et vos tableaux de bord lisent vos chiffres. Tout part de la même base, et vos autres outils s'y connectent.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
-    - label: Tout l'écosystème
-      to: /fr/modules
-      size: xl
-      color: neutral
-      variant: outline
+    - label: Essayer Dokos
+      to: /fr/tarifs
+  # Atelier Morel : la page /ateliers modifiée dans le Builder, l'inscription par le formulaire web, la fiche et le devis,
+  # la liste de diffusion dynamique, la campagne programmée, le tableau Insights (vraies prises sur demo-develop.dokos.cloud,
+  # historique hebdomadaire des inscriptions fabriqué pour la démo, montage video-siteweb, validé par Céline le 7 décembre 2026).
+  video: /ecosysteme/site-web-outils-numeriques/hero.webm
+  video_mp4: /ecosysteme/site-web-outils-numeriques/hero.mp4
+  poster: /ecosysteme/site-web-outils-numeriques/hero-poster.webp
+  video_wide: true
+
+# La chaîne de l'accueil (components/home2026/Home2026Software.vue), version site web : du visiteur au tableau de bord.
+# source : doc.dokos.io/v5/dodock/fonctionnalites/site-web (formulaire web) ; content/fr/modules/{builder,newsletter,insights}.yml
+chain:
+  title: Du visiteur au tableau de bord
+  description: "Le visiteur qui s'inscrit sur votre site arrive dans vos fiches, reçoit votre lettre d'information, et vous suivez le résultat sur vos chiffres réels."
+  does_label: Dokos s'en charge
+  steps:
+    - { title: Page web, number: /ateliers, does: "se construit dans l'éditeur visuel" }
+    - { title: Formulaire, number: Inscription, does: "enregistre la demande dans Dokos" }
+    - { title: Piste, number: CRM-2026-0187, does: "est suivie dans votre CRM jusqu'au devis" }
+    - { title: Liste de diffusion, number: Ateliers 2027, does: "se remplit depuis vos fiches" }
+    - { title: Newsletter, number: NL-2026-012, does: "part à la date prévue" }
+    - { title: Tableau de bord, number: Insights, does: "suit les inscriptions et les devis" }
+
+# Trois arguments, en colonnes numérotées.
+carousel:
+  # source : content/fr/modules/builder.yml ; doc.dokos.io/v5/dodock/fonctionnalites/site-web
+  - title: Un site qui suit vos données
+    description: Vous modifiez vos pages vous-même, dans un éditeur visuel. Une section peut afficher vos articles ou vos actualités, et elle se met à jour quand vos données changent.
+  # source : content/fr/modules/newsletter.yml ; doc.dokos.io/v5/dodock/fonctionnalites/site-web (formulaire web)
+  - title: Une seule liste de contacts
+    description: Les inscriptions de vos formulaires arrivent dans Dokos, et vos listes de diffusion se remplissent depuis vos contacts, vos prospects et vos clients. Vos envois partent de vos fiches à jour.
+  # source : doc.dokos.io/v5/integrations
+  - title: Relié à vos autres outils
+    description: Zapier et Make relient Dokos à des centaines de services. Vos agendas et vos contacts Google se synchronisent, et vos équipes reçoivent leurs notifications dans Slack ou Google Chat.
 
 modules:
   title: Les applications de ce domaine
-  description: Des outils transverses, utiles quel que soit le secteur d'activité.
+  description: Pour publier, communiquer et suivre vos chiffres sans multiplier les outils. Toutes s'installent sur votre site Dokos.
   items:
     - title: Builder
       description: Vous construisez les pages de votre site dans un éditeur visuel, reliées à vos données Dokos, et vous les publiez en un clic.
@@ -36,44 +69,62 @@ modules:
       logo:
         light: /frappe/builder.svg
         dark: /frappe/builder.svg
+    - title: Blog
+      description: Vous publiez des billets sur votre site, par auteur et par catégorie, avec commentaires et flux RSS.
+      icon: i-heroicons-newspaper
+      to: /fr/modules/blog-app
+    - title: Newsletter
+      description: Vous envoyez une lettre d'information à vos listes de diffusion, vous planifiez l'envoi et vous suivez les ouvertures.
+      icon: i-heroicons-envelope
+      to: /fr/modules/newsletter
     - title: Insights
-      description: Des tableaux de bord et rapports construits sur vos données de gestion, sans export vers un autre outil.
+      description: Des tableaux de bord construits sur vos données de gestion, sans export, et croisés si besoin avec d'autres sources.
       icon: i-heroicons-chart-bar
       to: /fr/modules/insights
       logo:
         light: /frappe/insights.svg
         dark: /frappe/insights.svg
     - title: Intégrations
-      description: Les paramètres des services connectés à votre site, avec les webhooks, les clés API et les clients OAuth que vos autres outils utilisent.
+      description: Zapier, Make, Google, notifications et sauvegardes externes, avec les webhooks et les accès API pour vos propres outils.
       icon: i-mdi-connection
       to: /fr/modules/integrations
-    - title: Newsletter
-      description: Vous envoyez une lettre d'information aux groupes d'e-mails de votre site, vous planifiez l'envoi et vous suivez les ouvertures.
-      icon: i-heroicons-envelope
-      to: /fr/modules/newsletter
-    - title: Blog
-      description: Vous publiez des billets sur votre site, par auteur et par catégorie, avec commentaires et flux RSS.
-      icon: i-heroicons-newspaper
-      to: /fr/modules/blog-app
+    # Céline, 4 décembre 2026 : gardée, en sortie prochaine (Frappe la marque encore en développement).
     - title: Frappe Suite
-      # source: content/fr/modules/suite.yml (README frappe/suite, marqué « [WIP] » par Frappe)
-      description: Fichiers, documents, tableurs, présentations et visioconférence dans une seule application de Frappe, qui remplace Drive. Frappe la marque encore comme en développement.
+      tag: Sortie prochaine
+      description: Fichiers, documents, tableurs, présentations et visioconférence dans une seule application, sur votre site.
       icon: i-heroicons-squares-2x2
       to: /fr/modules/suite
       logo:
         light: /frappe/suite.svg
         dark: /frappe/suite.svg
 
+faq:
+  title: Questions fréquentes
+  items:
+    # source : doc.dokos.io/v5/dodock/fonctionnalites/concepts ; content/fr/modules/insights.yml
+    - label: Faut-il Insights pour avoir des rapports ?
+      content: Non. Dokos a ses propres rapports, et ses espaces de travail affichent les indicateurs de chaque domaine. Insights sert à construire vos tableaux de bord vous-même, sans écrire de SQL, et à croiser vos données Dokos avec d'autres sources.
+    # source : doc.dokos.io/v5/dodock/fonctionnalites/site-web (formulaire web)
+    - label: Puis-je collecter des informations depuis mon site ?
+      content: Oui. Un formulaire web enregistre chaque réponse directement dans Dokos, comme une demande de contact ou une inscription. Vous choisissez qui peut le remplir, et vous testez les réponses avant de partager le lien.
+    # Céline, 4 décembre 2026 : le nom de domaine peut être conservé.
+    - label: Puis-je garder mon nom de domaine ?
+      content: Oui. Votre site Dokos peut être servi à votre propre nom de domaine, celui que vos clients connaissent déjà.
+    # source : doc.dokos.io/v5/integrations ; doc.dokos.io/v5/dodock/fonctionnalites/webhooks
+    - label: Puis-je relier Dokos à un outil qui n'est pas dans la liste ?
+      content: Souvent, oui. Zapier et Make couvrent la plupart des services courants. Pour vos propres outils, un webhook prévient l'outil dès qu'un document change, et l'API lit ou écrit vos données avec les mêmes permissions que l'interface.
+    # source : doc.dokos.io/v5/dodock/fonctionnalites/site-web (données personnelles)
+    - label: Les visiteurs peuvent-ils demander l'effacement de leurs données ?
+      content: Oui. Les demandes d'export et de suppression des données personnelles se traitent depuis Dokos, conformément au RGPD.
+    # source : content/fr/modules/builder.yml
+    - label: L'IA peut-elle construire une page ?
+      content: Oui. L'assistant de Builder construit une page à partir de votre description, dans le style de vos pages existantes. Il fonctionne avec votre clé OpenRouter, et la génération vous est facturée par OpenRouter, à l'usage.
+
 cta:
-  title: Raccordez vos outils externes à Dokos
-  description: Décrivez-nous l'outil et l'usage. Nous vous dirons si une intégration existe déjà ou ce qu'il faut construire.
+  title: Parlons de vos outils
+  description: Dites-nous ce que vous utilisez pour votre site, vos envois et vos chiffres. Un premier échange d'une heure, gratuit, suffit pour voir ce que Dokos peut relier.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
-    - label: Voir les offres d'ingénierie
-      to: /fr/ingenierie
-      size: xl
-      color: neutral
-      variant: outline
+    - label: Voir les tarifs
+      to: /fr/tarifs

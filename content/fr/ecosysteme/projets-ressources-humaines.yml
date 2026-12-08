@@ -1,62 +1,131 @@
-# Sources : content/fr/modules/{projets,ressources-humaines,learning}.yml ; billet rentree-2026.md (refonte RH).
-# La paie héritée de Frappe HR n'est pas adaptée à la France (FAQ de ressources-humaines.yml) : elle n'est plus citée.
+# Page de domaine « Projets & ressources humaines », sur le modèle du pilote vente-relation-client (Céline,
+# 4 décembre 2026). Lecteur principal : le dirigeant d'une structure qui facture du temps ; fil commun : le temps des
+# équipes. Céline, 4 décembre 2026 : l'espace web Dokos RH est en production, la signature électronique non ;
+# l'intégration PayFit est presque finalisée (écrite au futur) ; la charge d'équipe tient compte des congés.
+# La paie française n'est pas prise en charge : la page le dit. Sources : content/fr/modules/{projets,
+# ressources-humaines,learning}.yml ; doc.dokos.io/v5/dokos/projets (projets, taches, feuilles-de-temps,
+# marge-par-affaire) ; doc.dokos.io/v5/dokos/hrms (conges, quarts-et-presences, notes-de-frais, application-mobile-rh,
+# dokos-rh, paie, integration-payfit).
 title: Projets & ressources humaines
-description: Le suivi des projets, des équipes et de la formation, connecté à la facturation client et à la comptabilité.
+description: Projets, feuilles de temps, marge par affaire, congés et notes de frais sur la même base. Le temps de vos équipes alimente vos factures et la marge de chaque projet.
 navigation:
   title: Projets & ressources humaines
   icon: i-heroicons-user-group
 
+order: [proof, chain, carousel, modules, faq, cta]
+
 hero:
   headline:
     label: L'écosystème Dokos
-    icon: i-heroicons-user-group
     to: /fr/modules
-  title: Vos équipes et vos projets, <span class="text-primary">une seule vue</span>.
-  description: Le temps passé sur un projet alimente à la fois le suivi d'avancement et la facturation client. Les congés et les absences d'une équipe se lisent en face de sa charge de travail réelle.
+  title: Ce que vous rapporte chaque heure
+  description: Vos équipes saisissent leur temps sur les projets, depuis leur poste ou leur téléphone. Dokos en fait vos factures, calcule la marge de chaque affaire et vous montre qui est disponible, congés compris.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
-    - label: Tout l'écosystème
-      to: /fr/modules
-      size: xl
-      color: neutral
-      variant: outline
+    - label: Essayer Dokos
+      to: /fr/tarifs
+  # Mission Maison Verdier : la commande ouvre le projet, la vue Gestion de projet (tâches, équipe, temps), la facture
+  # depuis les feuilles de temps, puis le bilan financier (vraies prises sur demo-develop.dokos.cloud, chiffres du bilan
+  # fabriqués pour la démo, montage video-projets, validé par Céline le 7 décembre 2026).
+  video: /ecosysteme/projets-ressources-humaines/hero.webm
+  video_mp4: /ecosysteme/projets-ressources-humaines/hero.mp4
+  poster: /ecosysteme/projets-ressources-humaines/hero-poster.webp
+  video_wide: true
+
+# Céline, 4 décembre 2026 : Dokos suit ses propres projets, son temps, ses congés et ses notes de frais dans Dokos.
+proof:
+  items:
+    - label: Nos propres projets
+      value: Projets
+      note: Chaque mission client y est suivie, tâche par tâche
+    - label: Notre temps passé
+      value: Feuilles de temps
+      note: Saisi par chacun de nous, projet par projet
+    - label: Nos congés et nos notes de frais
+      value: Dokos RH
+      note: Demandés et validés dans notre propre espace
+
+# La chaîne de l'accueil (components/home2026/Home2026Software.vue), version projet : de la commande à la marge.
+# source : doc.dokos.io/v5/dokos/projets/{projets,taches,feuilles-de-temps,marge-par-affaire}
+chain:
+  title: De la commande à la marge
+  description: "Chaque heure saisie suit le projet jusqu'à la facture. Vous voyez ce que l'affaire a coûté, ce qu'elle a rapporté et l'écart avec votre estimation."
+  does_label: Dokos s'en charge
+  steps:
+    - { title: Commande client, number: CMD-2026-0342, does: "ouvre le projet en un clic" }
+    - { title: Projet, number: PROJ-2026-0027, does: "reprend les tâches de votre modèle" }
+    - { title: Tâche, number: TASK-2026-0311, does: "s'enchaîne avec les autres dans le Gantt" }
+    - { title: Feuille de temps, number: TS-2026-0874, does: "se remplit au bureau ou sur mobile" }
+    - { title: Facture, number: FA-2026-0455, does: "reprend les heures facturables" }
+    - { title: Marge, number: Rentabilité des affaires, does: "compare le réel à l'estimé" }
+
+# Trois arguments, en colonnes numérotées.
+carousel:
+  # source : doc.dokos.io/v5/dokos/projets/marge-par-affaire
+  - title: La marge de chaque affaire
+    description: Temps passé, notes de frais, achats et matières consommées s'additionnent sur le projet. Le coût d'une heure part du coût employeur de chacun.
+  # source : doc.dokos.io/v5/dokos/hrms/{dokos-rh,application-mobile-rh}
+  - title: Un espace pour chaque salarié
+    description: Dans Dokos RH, chacun retrouve ses soldes de congés, ses notes de frais et ses documents. Sur son téléphone, il photographie ses justificatifs, saisit ses heures sur les projets, pointe et pose ses congés.
+  # source : doc.dokos.io/v5/dokos/projets/projets (charge de l'équipe) ; Céline, 4 décembre 2026 (congés compris)
+  - title: La charge de l'équipe, congés compris
+    description: La vue Gestion de projet montre la charge de chacun en tenant compte de ses congés. Vous voyez qui est disponible, et qui est déjà en surcharge, avant de confier une nouvelle tâche.
 
 modules:
   title: Les applications de ce domaine
-  description: Trois modules, utiles à des degrés différents selon que vous facturez du temps ou gérez des équipes internes.
+  description: Pour les structures qui facturent du temps, et pour suivre les congés, les présences et les notes de frais de vos équipes.
   items:
     - title: Projets
-      description: Des projets découpés en tâches, des feuilles de temps, et le coût et le montant facturable de chaque projet.
+      description: Projets, tâches, Gantt, feuilles de temps et facturation du temps passé, avec la marge de chaque affaire.
       icon: i-eos-icons-project-outlined
       to: /fr/modules/projets
     - title: Ressources humaines
-      description: Congés, présences, notes de frais et évaluations, avec une application mobile pour les demandes et les approbations. Le module est en cours de refonte depuis la rentrée 2026.
+      description: Congés, présences, quarts, notes de frais et évaluations, avec l'espace Dokos RH et l'application mobile pour les demandes et les approbations.
       icon: i-mdi-human-capacity-increase
       to: /fr/modules/ressources-humaines
       logo:
         light: /frappe/hrms_logo.svg
         dark: /frappe/hrms_logo.svg
     - title: Learning
-      description: Des cours en ligne, des sessions, des quiz et des certificats délivrés depuis votre site.
+      description: Des cours en ligne, des sessions, des quiz et des certificats, pour intégrer vos nouvelles recrues ou former vos clients.
       icon: i-heroicons-academic-cap
       to: /fr/modules/learning
       logo:
         light: /frappe/lms.png
         dark: /frappe/lms.png
 
+faq:
+  title: Questions fréquentes
+  items:
+    # source : content/fr/modules/projets.yml
+    - label: Comment fixer un taux horaire par personne ?
+      content: Pour chaque salarié et chaque type d'activité, vous fixez un coût de revient et un prix de facturation. Dokos les applique à ses feuilles de temps.
+    # source : doc.dokos.io/v5/dokos/projets/feuilles-de-temps (rappel des brouillons au 8e jour) ;
+    # doc.dokos.io/v5/dokos/hrms/application-mobile-rh (application du navigateur, Céline 4 décembre 2026)
+    - label: Comment m'assurer que les heures sont saisies ?
+      content: Chacun saisit ses heures au bureau, ou sur son téléphone avec l'application RH, qui s'ouvre dans le navigateur et s'installe sur l'écran d'accueil. Une feuille de temps restée en brouillon fait l'objet d'un rappel automatique.
+    # source : content/fr/modules/projets.yml ; doc.dokos.io/v5/dokos/projets/projets
+    - label: Mon client peut-il suivre l'avancement du projet ?
+      content: Oui. Vous lui donnez accès au projet depuis le portail, en choisissant s'il voit les pièces jointes et les feuilles de temps. Vous pouvez aussi lui envoyer les mises à jour du projet à fréquence régulière.
+    # source : doc.dokos.io/v5/dokos/hrms/notes-de-frais ; content/fr/modules/projets.yml
+    - label: Les notes de frais entrent-elles dans le coût du projet ?
+      content: Oui. Le salarié enregistre sa dépense avec son justificatif, son responsable approuve, et la note de frais passe son écriture comptable. Si elle porte sur un projet, elle s'ajoute à son coût.
+    # source : doc.dokos.io/v5/dokos/hrms/conges
+    - label: Les congés suivent-ils les règles françaises ?
+      content: Oui. Une société française reçoit par défaut les congés payés, les RTT et les congés pour événements familiaux. Les congés payés se comptent en jours ouvrables ou en jours ouvrés, et s'allouent depuis le contrat de travail ou une politique de congés.
+    # source : doc.dokos.io/v5/dokos/hrms/quarts-et-presences
+    - label: Mes équipes travaillent en horaires décalés, est-ce géré ?
+      content: Oui. Vous planifiez les quarts de chacun, les salariés pointent leur arrivée et leur départ, et Dokos marque la présence automatiquement, avec des seuils pour la demi-journée et l'absence.
+    # source : doc.dokos.io/v5/dokos/hrms/{paie,integration-payfit} ; PayFit presque finalisé (Céline), écrit au futur
+    - label: Dokos fait-il la paie ?
+      content: Non, la paie française n'est pas prise en charge. Une intégration avec PayFit est en cours de finalisation. Elle récupérera chaque mois l'écriture de paie en brouillon dans votre comptabilité, et synchronisera chaque nuit les absences validées dans PayFit.
+
 cta:
-  title: Vous facturez du temps, ou vous gérez des équipes internes
-  description: Le périmètre utile diffère selon votre activité. Décrivez-la, nous vous dirons quels modules l'adressent réellement.
+  title: Parlons de vos projets et de vos équipes
+  description: Décrivez-nous comment vous suivez aujourd'hui le temps passé, les congés et les notes de frais. Un premier échange d'une heure, gratuit, suffit pour voir ce que Dokos prend en charge.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
     - label: Voir les tarifs
       to: /fr/tarifs
-      size: xl
-      color: neutral
-      variant: outline
