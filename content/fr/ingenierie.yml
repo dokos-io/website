@@ -99,7 +99,7 @@ modules:
       description: Des modules métier construits sur ERPNext et Frappe avec l'équipe d'Orange, pour gérer les demandes de raccordement à l'échelle nationale. Le code est livré dans les dépôts d'Orange.
       icon: i-heroicons-signal
       tag: Grand groupe · Télécoms
-      to: /fr/osxp-2026
+      to: /fr/open-source-experience-2026
     - title: Un logiciel pour les sages-femmes
       description: Aucun logiciel de gestion n'était pensé pour leur métier. Nous en avons construit un sur Dokos, avec des sages-femmes, à partir de leur quotidien.
       icon: i-heroicons-heart

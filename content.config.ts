@@ -59,7 +59,7 @@ const landingSchema = z.object({
   discretion: obj().optional(),
   presentation: obj().optional(),
   start: obj().optional(),
-  // Open Source Experience 2026 preview (content/fr/osxp-2026.yml, components/osxp2026/).
+  // Open Source Experience 2026 page (content/fr/open-source-experience-2026.yml, components/osxp2026/).
   stack: obj().optional(),
   mastery: obj().optional(),
   framework: obj().optional(),

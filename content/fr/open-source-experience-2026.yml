@@ -1,7 +1,7 @@
-# Page Open Source Experience 2026, nouvelle version dans les codes de l'accueil 2026, en aperçu sur
-# /fr/osxp-2026, non indexée. Elle remplacera pages/open-source-experience-2026.vue une fois validée ; la
-# page 2025 reste en ligne pour montrer que le partenariat avec Orange dure.
-# Rendu : pages/osxp-2026.vue et components/osxp2026/ (le hero et la bande viennent de l'accueil).
+# Page Open Source Experience 2026, dans les codes de l'accueil 2026. Aperçue sur /fr/osxp-2026, elle remplace
+# l'ancienne page à /fr/open-source-experience-2026 (Céline, 8 décembre 2026) ; la page 2025 reste en ligne
+# pour montrer que le partenariat avec Orange dure.
+# Rendu : pages/open-source-experience-2026.vue et components/osxp2026/ (le hero et la bande viennent de l'accueil).
 # Écrite comme si Orange avait donné son accord pour nommer SECOIA OI (le projet) et Conectt (le produit),
 # et pour décrire l'intégration ; à réadapter avant publication en cas de refus.
 title: "Dokos à Open Source Experience 2026, avec Orange"

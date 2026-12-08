@@ -12,8 +12,7 @@ navigation: false
 announcement:
   label: Retrouvez-nous à l'Open Source Experience, les 9 et 10 décembre à Paris.
   cta: Voir le programme
-  # Nouvelle page OSXP 2026 (aperçu) ; à remettre sur /fr/open-source-experience-2026 quand elle la remplacera.
-  to: /fr/osxp-2026
+  to: /fr/open-source-experience-2026
 
 hero:
   kicker: Le logiciel de gestion libre
