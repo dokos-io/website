@@ -78,8 +78,8 @@ build:
   rules:
     - if: $CI_COMMIT_BRANCH == $SCALEWAY_DEPLOY_BRANCH && $SCALEWAY_DEPLOY == "true"
   variables:
-    SCW_VERSION: "2.65.2"
-    SCW_SHA256: "184e697e6ab8a8e825be1c5cf61d104341abe3598bb0e20b7a54618cb05231b3"
+    SCW_VERSION: "2.68.0"
+    SCW_SHA256: "ccae8d0b4701a8e32f0808b72372c5b8a27fd3a87e268b27bed1b3d02ab9cdf7"
     SCW_DEFAULT_REGION: fr-par
 
 image:scaleway:

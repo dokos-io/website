@@ -46,26 +46,53 @@ expect() {
   [[ -z "${3:-}" || "$location" == "$ENDPOINT$3" ]] || { echo "$1: Location $location, expected $3"; exit 1; }
 }
 
+# Print what we know when a deployment does not finish, then stop.
+diagnose() {
+  echo "Deployment of $IMAGE did not finish: $1"
+  scw container container get "$CONTAINER_ID" region="$REGION" -o json \
+    | jq -r '"  status: \(.status)\n  error: \(.error_message // "none")\n  image: \(.image)\n  updated at: \(.updated_at)\n  ready at: \(.ready_at // "never")"' || true
+  local endpoint code
+  endpoint="https://$(container_field '.public_endpoint // .domain_name' 2>/dev/null | sed 's#^https://##' || true)"
+  code=$(curl -s -o /dev/null -m 10 -w '%{http_code}' "$endpoint/fr" || true)
+  echo "  $endpoint/fr answers $code: until a deployment is ready, the previous revision keeps serving."
+  # Best effort: Scaleway incidents about containers or the registry often explain a stuck deployment.
+  curl -s -m 10 https://status.scaleway.com/api/v2/incidents/unresolved.json \
+    | jq -r '.incidents[]? | select(.name | test("contain|registry"; "i")) | "  Scaleway incident: \(.name) [\(.status)]"' 2>/dev/null || true
+  echo "  Check the container logs in Cockpit, then run the release job again (the image is already pushed)."
+  exit 1
+}
+
+# wait_settled <what>: wait until the container leaves its transient states. Prints its final status.
+wait_settled() {
+  local waited=0 status
+  while true; do
+    status=$(container_field '.status')
+    [[ "$status" == "ready" || "$status" == "error" ]] && { echo "$status"; return; }
+    (( waited >= READY_TIMEOUT )) && diagnose "$1: still '$status' after ${READY_TIMEOUT}s" >&2
+    echo "  status: $status" >&2
+    sleep 15; waited=$((waited + 15))
+  done
+}
+
 release() {
   : "${CONTAINER_ID:?No container ID: set SCW_SITE_CONTAINER_ID, or run setup.sh container}"
+
+  # A deployment from an earlier run can still be in progress: let it finish before we start ours.
+  local status
+  status=$(container_field '.status')
+  if [[ "$status" != "ready" && "$status" != "error" ]]; then
+    echo "The container is '$status' from an earlier deployment; waiting for it to settle."
+    wait_settled "earlier deployment" >/dev/null
+  fi
+
   echo "Deploying $IMAGE to container $CONTAINER_ID"
   scw container container update "$CONTAINER_ID" region="$REGION" image="$IMAGE" >/dev/null
 
   # The update starts a deployment; wait until the container is ready on the new image.
-  local waited=0 status
   sleep 10
-  while true; do
-    status=$(container_field '.status')
-    [[ "$status" == "ready" ]] && break
-    if [[ "$status" == "error" ]]; then
-      echo "Deployment failed: $(container_field '.error_message')"
-      exit 1
-    fi
-    (( waited >= READY_TIMEOUT )) && { echo "Still '$status' after ${READY_TIMEOUT}s."; exit 1; }
-    echo "  status: $status"
-    sleep 15; waited=$((waited + 15))
-  done
-  [[ "$(container_field '.image')" == "$IMAGE" ]] || { echo "The container does not run $IMAGE."; exit 1; }
+  status=$(wait_settled "new deployment")
+  [[ "$status" == "error" ]] && diagnose "the container reported an error"
+  [[ "$(container_field '.image')" == "$IMAGE" ]] || diagnose "the container is ready but does not run $IMAGE"
 
   # Smoke test on the container's own endpoint, before the cache is emptied.
   ENDPOINT="https://$(container_field '.public_endpoint // .domain_name' | sed 's#^https://##')"
