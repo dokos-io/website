@@ -59,6 +59,9 @@ export default defineNuxtConfig({
     '/fr/service-companies': { redirect: { to: '/fr/solutions/entreprises-de-services', statusCode: 301 } },
     '/production-companies': { redirect: { to: '/fr/solutions/industrie', statusCode: 301 } },
     '/fr/production-companies': { redirect: { to: '/fr/solutions/industrie', statusCode: 301 } },
+    // The 2026 Open Source Experience page was previewed here before it replaced the old one.
+    '/osxp-2026': { redirect: { to: '/fr/open-source-experience-2026', statusCode: 301 } },
+    '/fr/osxp-2026': { redirect: { to: '/fr/open-source-experience-2026', statusCode: 301 } },
     // Retired product pages (2026-11): OCR is part of eTransactions on V5,
     // Drive moved into Frappe Suite, Print Designer is no longer maintained.
     '/modules/ocr': { redirect: { to: '/fr/modules/etransactions', statusCode: 301 } },
@@ -209,6 +212,6 @@ export default defineNuxtConfig({
     // Built with the prerender, from every prerendered page, and served as
     // static files: at runtime the module no longer knows the prerendered URLs.
     zeroRuntime: true,
-    exclude: ['/osxp-2026', '/fr/osxp-2026', '/travailler-ensemble', '/fr/travailler-ensemble', '/api/**'],
+    exclude: ['/travailler-ensemble', '/fr/travailler-ensemble', '/api/**'],
   },
 })

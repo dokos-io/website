@@ -154,8 +154,9 @@ const desktop_links = computed(() => links.value.map((item, index) =>
     <template #left>
       <NuxtLink :to="localePath('/')" class="flex items-center gap-2.5">
         <img width="40" height="39" src="/dokos_logo_rect.svg" alt="Dokos">
-        <!-- On the 2026 preview the name is written beside the mark, so it reads on arrival. -->
-        <img v-if="is2026" width="83" height="24" src="/dokos_wordmark.svg" alt="" aria-hidden="true" class="h-6 w-auto">
+        <!-- On the 2026 preview the name is written beside the mark, so it reads on arrival.
+             Not on phones, where it runs into the "Essayer Dokos" button. -->
+        <img v-if="is2026" width="83" height="24" src="/dokos_wordmark.svg" alt="" aria-hidden="true" class="hidden h-6 w-auto sm:block">
       </NuxtLink>
     </template>
 
