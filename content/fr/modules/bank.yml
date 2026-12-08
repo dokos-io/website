@@ -47,7 +47,7 @@ for_whom:
       description: Les opérations de la veille sont déjà dans Dokos. Le pointage se fait au fil de l'eau.
       icon: i-heroicons-calculator
     - title: Vous voulez voir votre trésorerie à venir
-      description: Dokos V5 propose un prévisionnel de trésorerie, en version bêta depuis la rentrée 2026. Il lit les transactions que Bank importe.
+      description: Dokos V5 propose un prévisionnel de trésorerie. Il lit les transactions que Bank importe.
       icon: i-heroicons-presentation-chart-line
 
 fit:
@@ -73,11 +73,11 @@ features:
     description: Après la connexion, cliquez sur « Mettre à jour les comptes bancaires ». Pour chaque compte, vous indiquez le compte bancaire Dokos à associer et la date de début de synchronisation. À la première connexion, l'historique disponible chez votre banque est importé, soit quelques semaines à quelques mois selon la banque.
     badge: Synchronisation
   - title: Rapprochez dans le nouveau module bancaire
-    description: Dokos V5 propose le module Banking, en version bêta, à l'adresse <code>/banking</code> de votre site. Vous sélectionnez un compte et une période, puis le panneau de correspondance propose des factures, des écritures de paiement et des écritures de journal pour chaque transaction. Une transaction peut couvrir plusieurs factures. Des règles appliquent un tiers, un compte ou une catégorie aux libellés que vous définissez, et un journal des actions trace chaque rapprochement.
-    badge: Bêta
+    description: Dokos V5 propose le module Banking, à l'adresse <code>/banking</code> de votre site. Vous sélectionnez un compte et une période, puis le panneau de correspondance propose des factures, des écritures de paiement et des écritures de journal pour chaque transaction. Une transaction peut couvrir plusieurs factures. Des règles appliquent un tiers, un compte ou une catégorie aux libellés que vous définissez, et un journal des actions trace chaque rapprochement.
+    badge: Banking
   - title: Anticipez votre trésorerie
-    description: Le prévisionnel de trésorerie, en version bêta depuis la rentrée 2026, affiche vos entrées, vos sorties et le solde projeté des semaines et des mois à venir. Ouvrez-le depuis Comptabilité > Trésorerie, ou à l'adresse <code>/desk/cash-flow-forecast</code> de votre site. Il lit vos factures non payées, vos abonnements, vos commandes, vos notes de frais et vos fiches de paie, et vous ajoutez des entrées manuelles.
-    badge: Bêta
+    description: Le prévisionnel de trésorerie affiche vos entrées, vos sorties et le solde projeté des semaines et des mois à venir. Ouvrez-le depuis Comptabilité > Trésorerie, ou à l'adresse <code>/desk/cash-flow-forecast</code> de votre site. Il lit vos factures non payées, vos abonnements, vos commandes, vos notes de frais et vos fiches de paie, et vous ajoutez des entrées manuelles.
+    badge: Trésorerie
 
 install:
   steps:
@@ -100,7 +100,7 @@ faq:
     - label: Puis-je utiliser Bank en auto-hébergement ?
       content: La documentation indique que la synchronisation Bridge est disponible uniquement sur Dokos Cloud. En auto-hébergement, elle propose un abonnement Plaid ou l'import de fichiers. Le module Banking importe vos relevés aux formats OFX, CSV, XLSX et PDF (avec du texte sélectionnable ; les scans ne sont pas lus) et ne crée pas de doublon quand le fichier porte un numéro de référence.
     - label: Dois-je passer au module Banking ?
-      content: Non. Le module est en bêta. L'outil « Rapprochement bancaire » et la liste « Transaction bancaire » restent disponibles. Les deux outils partagent les mêmes données. Ce que vous rapprochez dans l'un apparaît dans l'autre.
+      content: Non. L'outil « Rapprochement bancaire » et la liste « Transaction bancaire » restent disponibles. Les deux outils partagent les mêmes données. Ce que vous rapprochez dans l'un apparaît dans l'autre.
     - label: Que se passe-t-il si une opération manque ?
       content: Vérifiez la date de synchronisation du compte, puis relancez la mise à jour depuis le document Banque. Le journal des erreurs du document Banque indique la cause d'un échec.
 

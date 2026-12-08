@@ -1,83 +1,139 @@
-# Sources : content/fr/modules/{comptabilite,bank,paiements,etransactions}.yml ; billet rentree-2026.md
-# (module Banking et prévisionnel de trésorerie en bêta) ; certifications.md (licence Certification Caisse).
+# Page de domaine « Finance & comptabilité », sur le modèle du pilote vente-relation-client. Faits (Céline,
+# 4 décembre 2026) : le module Banking et le prévisionnel de trésorerie sont prêts (plus en bêta) ; l'expert-comptable
+# est un lecteur à part entière ; les immobilisations sont gérées mais ne font pas un argument. Les relances d'impayés
+# ne sont pas documentées : la page n'en parle pas. Sources : content/fr/modules/{comptabilite,bank,paiements,
+# etransactions}.yml ; doc.dokos.io/v5/dokos/comptabilite (taxes-et-declarations/tva-france-declaration, import-fec,
+# rapports/fichier-des-ecritures-comptables, bon-de-cloture-de-periode, periode-comptable, rapprochement-bancaire,
+# nouveau-module-bancaire, tresorerie/prevision-tresorerie, dimensions-comptables, centres-de-couts, ouverture-facture).
 title: Finance & comptabilité
-description: Chaque facture, chaque paiement et chaque mouvement de stock alimente les comptes. Le rapprochement bancaire, les paiements en ligne et les factures électroniques s'appuient sur les mêmes écritures.
+description: Chaque facture et chaque paiement passent leur écriture, vos relevés arrivent chaque jour et votre trésorerie se projette à six mois. Votre expert-comptable reçoit un FEC contrôlé.
 navigation:
   title: Finance & comptabilité
   icon: i-heroicons-banknotes
 
+order: [proof, chain, carousel, modules, faq, cta]
+
 hero:
   headline:
     label: L'écosystème Dokos
-    icon: i-heroicons-banknotes
     to: /fr/modules
-  title: Une comptabilité qui se met à jour<br><span class="text-primary">à chaque document</span>.
-  description: Une facture validée crée son écriture. Un paiement reçu la solde. Un mouvement de stock passe dans les comptes. Le rapprochement bancaire et les rapports financiers lisent ces écritures, sans ressaisie entre deux logiciels.
+  title: Vos comptes à jour, sans ressaisie
+  description: Dans Dokos, votre comptabilité se tient à partir de vos factures, de vos paiements et de vos relevés, au jour le jour. Vous savez où en est votre trésorerie, et votre expert-comptable travaille sur des chiffres à jour.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
-    - label: Tout l'écosystème
-      to: /fr/modules
-      size: xl
-      color: neutral
-      variant: outline
+    - label: Essayer Dokos
+      to: /fr/tarifs
+  # Maison Verdier, de la facture validée au FEC, puis la trésorerie à six mois (vraies prises sur demo-develop.dokos.cloud, montage video-finance).
+  video: /ecosysteme/finance-comptabilite/hero.webm
+  video_mp4: /ecosysteme/finance-comptabilite/hero.mp4
+  poster: /ecosysteme/finance-comptabilite/hero-poster.webp
+  # À côté du titre, dans la plus grande colonne, pour que la capture de Dokos se lise (Céline, 7 décembre 2026).
+  video_wide: true
 
-scope:
-  title: Ce que couvre ce domaine
-  description: Conçu pour les obligations françaises, utilisable en multi-société et multi-devise.
+# source : content/fr/modules/comptabilite.yml ; certifications.yml ; etransactions.yml (premières factures reçues à l'été 2026)
+proof:
   items:
-    - title: Plan comptable français
-      description: Plan de comptes, TVA, écritures, grand livre, balance, bilan et compte de résultat, avec export vers votre expert-comptable.
-      icon: i-heroicons-book-open
-    - title: Encaissement certifié LNE
-      description: Pour les entreprises qui facturent des particuliers, le module Certification Caisse est certifié par le LNE. Vous l'installez et vous demandez une licence à Dokos SAS. La licence porte les clés de signature de chaque société et l'accès au journal de signature externe de Dokos SAS. Les empreintes du périmètre certifié sont publiées sur la page Certifications.
-      icon: i-octicon-law
-    - title: Facturation électronique
-      description: "Réception des factures CII, Factur-X et UBL, par la plateforme agréée de votre choix. L'émission sera disponible avant l'échéance de septembre 2027."
-      icon: i-heroicons-document-check
-    - title: Rapprochement bancaire
-      description: Vos relevés arrivent chaque jour par Bank, ou vous les importez en OFX, CSV, XLSX ou PDF. Le module Banking, en bêta, propose les correspondances. Le prévisionnel de trésorerie, en bêta, lit vos factures, vos commandes et vos abonnements.
-      icon: i-heroicons-building-library
+    - label: Comptabilité française
+      value: CA3 · FEC
+      note: Plan comptable français, TVA et FEC selon les règles de la DGFiP
+    - label: Encaissement
+      value: Certifié LNE
+      note: Avec le module Certification Caisse et sa licence
+    - label: Factures électroniques
+      value: Depuis l'été 2026
+      note: Reçues chez nos clients par leur plateforme agréée
+
+# La chaîne de l'accueil (components/home2026/Home2026Software.vue), version comptable : de la facture au FEC.
+chain:
+  title: De la facture au FEC
+  description: "Chaque document passe son écriture au moment où il est validé. La TVA et le FEC se calculent depuis le grand livre."
+  does_label: Dokos s'en charge
+  steps:
+    - { title: Facture, number: FA-2026-0412, does: "est validée et numérotée" }
+    - { title: Écriture, number: ECR-2026-5530, does: "remplit votre comptabilité et votre TVA" }
+    - { title: Paiement, number: PAY-2026-0198, does: "solde la facture" }
+    # source : content/fr/modules/bank.yml ; doc.dokos.io/v5/dokos/comptabilite/nouveau-module-bancaire
+    - { title: Relevé, number: TRB-2026-1187, does: "arrive par Bank et se rapproche du paiement" }
+    # source : doc.dokos.io/v5/dokos/comptabilite/taxes-et-declarations/tva-france-declaration
+    - { title: Déclaration de TVA, number: CA3-2026-11, does: "se calcule depuis le grand livre" }
+    # source : doc.dokos.io/v5/dokos/comptabilite/rapports/fichier-des-ecritures-comptables
+    - { title: FEC, number: FEC-2026, does: "est contrôlé avant l'export" }
+
+# Trois arguments, en colonnes numérotées.
+carousel:
+  # source : doc.dokos.io/v5/dokos/comptabilite/rapports/fichier-des-ecritures-comptables ; content/fr/modules/comptabilite.yml
+  - title: Un FEC contrôlé pour votre expert-comptable
+    description: Chaque export passe les contrôles de la DGFiP et signale les anomalies avant d'écrire le fichier. Il peut joindre les PDF de vos factures.
+  # source : doc.dokos.io/v5/dokos/comptabilite/tresorerie/prevision-tresorerie
+  - title: Votre trésorerie à six mois
+    description: Le prévisionnel lit vos factures, vos commandes, vos abonnements et vos échéances fiscales. Il montre le solde projeté, son point le plus bas, et vous alerte avant qu'il passe sous votre seuil.
+  # source : content/fr/modules/bank.yml ; doc.dokos.io/v5/dokos/comptabilite/nouveau-module-bancaire
+  - title: Des relevés rapprochés au fil des jours
+    description: Sur Dokos Cloud, les opérations de vos comptes arrivent chaque jour. Vos règles de correspondance rapprochent les plus courantes, et vous validez le reste.
 
 modules:
   title: Les applications de ce domaine
-  description: Quatre applications, une seule comptabilité.
+  description: Une seule comptabilité, alimentée par vos ventes, vos achats, vos stocks et votre banque.
+  groups:
+    - label: Tenir vos comptes
+      items:
+        - title: Comptabilité
+          # source : doc.dokos.io/v5/dokos/comptabilite/prelevement-sepa (fichier pain.008 pour la banque)
+          description: Écritures, TVA, FEC, analytique, immobilisations, bilan et compte de résultat, en multi-société et multi-devise, avec le rapprochement bancaire, le prélèvement SEPA et le prévisionnel de trésorerie.
+          icon: i-heroicons-calculator
+          to: /fr/modules/comptabilite
+        - title: Bank
+          description: Connecte vos comptes bancaires par l'agrégateur Bridge. Chaque jour, les opérations de la veille arrivent dans Dokos, prêtes à être rapprochées. Réservé aux sites Dokos Cloud.
+          icon: i-heroicons-building-library
+          to: /fr/modules/bank
+          logo:
+            light: /frappe/bank_logo.svg
+            dark: /frappe/bank_logo.svg
+    - label: Encaisser et recevoir
+      items:
+        - title: Paiements
+          description: Paiements par carte, prélèvement SEPA, PayPal ou terminal SumUp, depuis un lien rattaché à la facture, à la commande ou à l'abonnement.
+          icon: i-heroicons-credit-card
+          to: /fr/modules/paiements
+          logo:
+            light: /frappe/payments_logo.svg
+            dark: /frappe/payments_logo.svg
+        - title: eTransactions
+          description: Reçoit les factures électroniques de vos fournisseurs par votre plateforme agréée, et lit celles qui arrivent en PDF.
+          icon: i-heroicons-document-check
+          to: /fr/modules/etransactions
+
+faq:
+  title: Questions fréquentes
   items:
-    - title: Comptabilité
-      description: Écritures, TVA, grand livre, bilan et compte de résultat, multi-société et multi-devise. Le module Banking et le prévisionnel de trésorerie, en bêta depuis la rentrée 2026, en font partie.
-      icon: i-heroicons-calculator
-      to: /fr/modules/comptabilite
-    - title: Bank
-      description: Connecte vos comptes bancaires par l'agrégateur Bridge. Chaque jour, les opérations de la veille deviennent des transactions bancaires prêtes à être rapprochées. Réservé aux sites Dokos Cloud.
-      icon: i-heroicons-building-library
-      to: /fr/modules/bank
-      logo:
-        light: /frappe/bank_logo.svg
-        dark: /frappe/bank_logo.svg
-    - title: Payments
-      description: Paiements par carte, prélèvement SEPA, PayPal ou terminal SumUp, depuis un lien de paiement rattaché à la facture, à la commande ou à l'abonnement.
-      icon: i-heroicons-credit-card
-      to: /fr/modules/paiements
-      logo:
-        light: /frappe/payments_logo.svg
-        dark: /frappe/payments_logo.svg
-    - title: eTransactions
-      description: Reçoit les factures électroniques CII, Factur-X et UBL et se raccorde à une plateforme agréée.
-      icon: i-heroicons-document-check
-      to: /fr/modules/etransactions
+    # source : doc.dokos.io/v5/dokos/comptabilite/{import-fec,ouverture-facture}
+    - label: Puis-je reprendre ma comptabilité depuis un autre logiciel ?
+      content: Oui. Vous importez le FEC de votre ancien logiciel, et Dokos crée les comptes, les journaux, les tiers et les écritures. Vos factures non soldées se reprennent pour leur montant restant dû. Nous pouvons vous accompagner pour préparer la reprise.
+    # source : content/fr/modules/comptabilite.yml ; rapports/fichier-des-ecritures-comptables
+    - label: Comment mon expert-comptable travaille-t-il avec Dokos ?
+      content: Vous lui créez un accès avec les rôles comptables, limité si besoin à une seule société. Il consulte vos comptes à jour, et vous lui transmettez le FEC exporté depuis Dokos, avec les PDF des factures si vous le souhaitez.
+    # source : content/fr/modules/comptabilite.yml ; Céline, 4 décembre 2026 (suppression interdite confirmée ;
+    # l'inaltérabilité ne vaut que pour le module Certification Caisse, ne pas l'écrire ici)
+    - label: Une facture validée peut-elle être supprimée ?
+      content: Non. Chaque facture reçoit son numéro à la validation, dans une séquence continue, et les documents de facturation et de comptabilité ne peuvent pas être supprimés. Une erreur se corrige par un avoir.
+    # source : doc.dokos.io/v5/dokos/comptabilite/taxes-et-declarations/tva-france-declaration
+    - label: Dokos déclare-t-il ma TVA ?
+      content: Dokos calcule votre déclaration CA3 depuis le grand livre, vérifie les contrôles de la DGFiP et imprime le formulaire CERFA. Le dépôt reste de votre côté, sur impots.gouv.fr ou par votre partenaire EDI.
+    # source : doc.dokos.io/v5/dokos/comptabilite/{dimensions-comptables,centres-de-couts}
+    - label: Puis-je suivre mes résultats par activité ?
+      content: Oui. Centres de coûts, projets ou dimensions que vous créez vous-même se renseignent sur chaque écriture. Le bilan, le compte de résultat et le grand livre se filtrent ou se regroupent selon ces axes.
+    # source : content/fr/modules/etransactions.yml
+    - label: Où en est la facturation électronique ?
+      content: La réception est en production. Avec l'application [eTransactions](/fr/modules/etransactions), vos factures fournisseurs arrivent par la plateforme agréée de votre choix, comme SuperPDP ou Esalink. L'émission de vos factures de vente sera disponible avant l'échéance de septembre 2027.
+    - label: Dokos est-il certifié pour l'encaissement ?
+      content: Oui, avec le module Certification Caisse, certifié par le LNE, et sa licence. Le détail est sur la page [Certifications](/fr/certifications).
 
 cta:
-  title: Vous migrez depuis un autre logiciel comptable
-  description: Décrivez-nous votre plan de comptes et vos flux. Nous vous dirons ce qui se reprend tel quel, et ce qui demande un travail de préparation.
+  title: Parlons de votre comptabilité
+  description: Décrivez-nous comment vous travaillez aujourd'hui avec votre expert-comptable. Un premier échange d'une heure, gratuit, suffit pour voir ce qui se reprend et ce que Dokos prend en charge.
   links:
     - label: Nous écrire
       to: /fr/contact
-      size: xl
-      color: primary
     - label: Voir les tarifs
       to: /fr/tarifs
-      size: xl
-      color: neutral
-      variant: outline

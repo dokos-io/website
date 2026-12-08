@@ -3,7 +3,8 @@
 // followed from the quote to the payment, its steps lighting up in turn; under
 // each step, what Dokos does there. The "Dokos s'en charge" label
 // is written once, over the first step, and kept as a placeholder on the
-// others so the lines stay aligned.
+// others so the lines stay aligned. Each step is a subgrid of four rows, so a
+// title on two lines pushes the whole row down, not just its own column.
 
 defineProps<{
     block: {
@@ -29,7 +30,7 @@ defineProps<{
                 <li
                     v-for="(step, i) in block.steps"
                     :key="step.title"
-                    class="flex flex-col gap-3 border-b border-stone-300 py-6 lg:border-b-0"
+                    class="row-span-4 grid grid-rows-subgrid gap-3 border-b border-stone-300 py-6 lg:border-b-0"
                     :style="{ '--d': `${i}s`, '--n': block.steps.length }"
                 >
                     <span class="font-typed text-sm text-stone-600">{{ step.number }}</span>

@@ -7,6 +7,9 @@
 # utilisation en France »), sections Recrutement et Paie de la documentation v5, branche v5 de
 # https://gitlab.com/dokos/hrms (v3.14.4 du 28 octobre 2026) : justificatif PDF depuis le téléphone (12 juin 2026),
 # vue kanban des candidats et reCAPTCHA du formulaire de candidature (juillet 2026).
+# Mise à jour du 4 décembre 2026 : doc.dokos.io/v5/dokos/hrms/{dokos-rh,conges,integration-payfit}. Céline : l'espace
+# web Dokos RH est en production, la signature électronique non (pas citée) ; l'intégration PayFit est presque
+# finalisée (écrite au futur).
 #
 # Captures à prendre (demo.dokos.cloud) :
 # - hero.webp : le Tableau de bord RH, indicateurs clés (/app/hr)
@@ -41,7 +44,7 @@ related: [projets, comptabilite, learning]
 
 hero:
   title: Vos <span class="text-primary">employés</span>, leurs congés, leurs présences et leurs notes de frais, dans votre site Dokos.
-  description: Vos employés demandent leurs congés et saisissent leurs dépenses depuis l'application mobile ; leurs responsables approuvent depuis le même écran. Chaque note de frais soumise crée son écriture comptable.
+  description: Vos employés demandent leurs congés et saisissent leurs dépenses depuis leur espace Dokos RH ou l'application mobile ; leurs responsables approuvent depuis le même écran. Chaque note de frais soumise crée son écriture comptable.
 
 for_whom:
   items:
@@ -75,13 +78,14 @@ fit:
     - Les documents « Dépense », « Type de note de frais » et « Note de frais »
     - Les documents « Cycle d'évaluation », « Modèle d'évaluation » et « Évaluation »
     - Les contrats de travail, depuis l'onglet Connexions de la fiche employé
+    - L'espace web Dokos RH, à l'adresse de votre site suivie de /dokosrh
     - L'application mobile RH, à l'adresse de votre site suivie de /hrms
   depends:
     - Dokos
 
 features:
   - title: Gérez les congés de la demande à l'approbation
-    description: Les RH créent la liste de jours fériés et les types de congés, puis indiquent dans le contrat de travail les types auxquels chaque employé a droit. L'allocation se calcule et s'ajuste au fil de la période. L'employé soumet sa demande de congé ; l'approbateur la valide ou la refuse. Des périodes de blocage peuvent empêcher les congés sur les moments critiques.
+    description: Les RH créent la liste de jours fériés et les types de congés, puis indiquent dans le contrat de travail les types auxquels chaque employé a droit. Une société française reçoit par défaut les congés payés, les RTT et les congés pour événements familiaux, et les congés payés se comptent en jours ouvrables ou en jours ouvrés. L'allocation se calcule et s'ajuste au fil de la période. L'employé soumet sa demande de congé ; l'approbateur la valide ou la refuse. Des périodes de blocage peuvent empêcher les congés sur les moments critiques.
     badge: Congés
   - title: Marquez les présences depuis les pointages
     description: "Un type de quart porte une heure de début et une heure de fin, avec des tolérances avant et après. Quand l'enregistrement automatique est activé, Dokos lit les enregistrements des employés et crée la présence du jour : Présent, Demi-journée ou Absent selon les heures travaillées. L'outil « Marquer la présence » et le rapport « Détails de la présence mensuelle » complètent le suivi."
@@ -94,6 +98,10 @@ features:
     description: Un modèle d'évaluation définit les critères et leur poids, adaptable par poste ou par département. Le cycle d'évaluation fixe la période et les employés concernés, puis génère les évaluations en masse. La note finale combine le score des objectifs, celui des critères et l'auto-évaluation ; une formule personnalisée peut les pondérer autrement.
     image: /modules/ressources-humaines/feature-evaluation.webp
     badge: Évaluations
+  # source : doc.dokos.io/v5/dokos/hrms/dokos-rh
+  - title: Un espace web pour chaque salarié
+    description: "À l'adresse de votre site suivie de /dokosrh, Dokos RH réunit trois entrées selon le rôle de chacun. Dans « Mon Espace », le salarié retrouve ses congés et leurs soldes, ses notes de frais, ses documents, ses formations et ce qu'il doit valider. « Équipe » sert aux responsables pour suivre et approuver les demandes de leur équipe, et « RH » au service des ressources humaines. Les plannings de quarts s'y préparent aussi."
+    badge: Dokos RH
   - title: Donnez à vos employés une application mobile
     description: À l'adresse de votre site suivie de /hrms, chaque employé ouvre une application web depuis un navigateur Chromium (Chrome, Brave, Edge). Il pointe son arrivée, demande un congé, consulte son historique et les jours fériés à venir, enregistre une dépense avec la photo ou le PDF de son justificatif et saisit ses heures par QR code ou à la main. Les approbateurs traitent les demandes de congé depuis l'écran d'accueil.
     badge: Application mobile
@@ -111,10 +119,10 @@ install:
 
 faq:
   items:
-    - label: Le module RH évolue-t-il ?
-      content: Oui. Le module RH est en cours de refonte, comme nous l'annoncions dans notre journal à la rentrée 2026. Les documents décrits sur cette page restent disponibles pendant ce chantier.
+    - label: Quelle différence entre Dokos RH et l'application mobile ?
+      content: Dokos RH, à l'adresse /dokosrh, est l'espace web de chaque salarié, de son responsable et du service RH. L'application mobile, à l'adresse /hrms, sert sur le terrain, pour pointer, poser un congé, enregistrer une dépense ou saisir ses heures. Les deux lisent les mêmes données.
     - label: La paie est-elle utilisable en France ?
-      content: Non. Le module de paie est celui de Frappe HR, sans adaptation, et notre documentation déconseille son utilisation en France. Les notes de frais, elles, se règlent par une écriture de paiement distincte du salaire.
+      content: Non, la paie française n'est pas prise en charge, et Dokos masque l'espace Paie pour une société française. Une intégration avec PayFit est en cours de finalisation. Elle récupérera chaque mois l'écriture de paie en brouillon dans votre comptabilité, et synchronisera chaque nuit les absences validées dans PayFit. Les notes de frais, elles, se règlent par une écriture de paiement distincte du salaire.
     - label: Que couvre Dokos HR au-delà de cette page ?
       content: L'application reprend les modules de Frappe HR, dont le recrutement, la formation, la gestion de flotte, les avances aux employés et les rapports. Pour le recrutement, une vue kanban suit chaque candidat dans le processus d'embauche, et le formulaire de candidature en ligne est protégé par reCAPTCHA. La documentation V5 couvre le recrutement et la paie.
     - label: Comment un employé accède-t-il à l'application mobile ?

@@ -96,11 +96,11 @@ features:
     badge: Certifié LNE
   - title: Vos factures fournisseurs arrivent en électronique
     description: >-
-      Dokos reçoit les factures électroniques aux formats CII, Factur-X et UBL par sa connexion à une
+      Avec l'application eTransactions, Dokos reçoit les factures électroniques aux formats CII, Factur-X et UBL par sa connexion à une
       plateforme agréée. Chaque facture reçue apparaît dans la liste des e-invoices du module Achats avec son
       statut (Réceptionnée, En attente de validation, Intégrée, Refusée, Abandonnée). Dokos crée la facture
       fournisseur en brouillon et notifie l'équipe comptable, qui vérifie le montant et l'échéance avant de
-      valider. Un indicateur affiche par quelle plateforme la facture est arrivée. Côté émission, Dokos génère
+      valider. Un indicateur affiche par quelle plateforme la facture est arrivée. Côté émission, eTransactions génère
       le fichier Factur-X à la validation d'une facture de vente. L'envoi par la plateforme agréée sera disponible
       avant l'échéance de septembre 2027.
     badge: Facturation électronique
@@ -110,9 +110,9 @@ features:
       Pour chaque transaction, il propose une correspondance par montant, référence ou numéro de document,
       avec une tolérance de date réglable. Vous validez, vous rapprochez une transaction avec plusieurs
       paiements ou l'inverse, ou vous créez le paiement manquant. Des règles de correspondance affectent un
-      tiers ou un compte selon le libellé. Le module est en bêta et l'outil de rapprochement que vous
-      connaissez reste disponible, sur les mêmes données.
-    badge: Banking (bêta)
+      tiers ou un compte selon le libellé. L'outil de rapprochement que vous connaissez reste disponible,
+      sur les mêmes données.
+    badge: Banking
   - title: Un prévisionnel de trésorerie à partir de vos documents
     description: >-
       Depuis Comptabilité > Trésorerie, ou à l'adresse <code>/desk/cash-flow-forecast</code>, vous choisissez une
@@ -120,9 +120,8 @@ features:
       vos factures de vente et d'achat non payées, vos abonnements, vos commandes, vos notes de frais approuvées et vos
       fiches de paie. Il affiche le solde d'ouverture, les encaissements et décaissements attendus, le solde
       de clôture, une grille jour par jour où les jours à solde négatif ressortent en couleur, et un graphique du solde cumulé. Vous cliquez sur un flux pour ouvrir son document, et vous
-      ajoutez des entrées manuelles. L'outil est en bêta ; la documentation conseille de le régénérer chaque
-      semaine sur huit à douze semaines.
-    badge: Trésorerie (bêta)
+      ajoutez des entrées manuelles.
+    badge: Trésorerie
 
 install:
   description: Le module Comptabilité fait partie de Dokos. Il n'y a rien à installer en plus.
@@ -156,8 +155,8 @@ faq:
       content: >-
         Depuis septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques, et les
         grandes entreprises et les ETI doivent les émettre. Les PME et les microentreprises émettent à partir de
-        septembre 2027. Dokos reçoit déjà les factures électroniques par une plateforme agréée et génère le
-        Factur-X à la validation. L'envoi par la plateforme agréée sera disponible avant l'échéance de septembre 2027.
+        septembre 2027. Avec l'application eTransactions, Dokos reçoit déjà les factures électroniques par une plateforme agréée et
+        génère le Factur-X à la validation. L'envoi par la plateforme agréée sera disponible avant l'échéance de septembre 2027.
     - label: Qu'est-ce qui change par rapport à la comptabilité d'ERPNext ?
       content: >-
         Dokos numérote les factures à la validation en séquence continue, interdit la suppression des
