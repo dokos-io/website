@@ -18,6 +18,11 @@
 #
 # Node 24: nuxt-og-image 7 needs Node >= 24.15.
 
+include:
+  - project: "dokos/docli"
+    ref: develop
+    file: "/.gitlab-ci.secrets.yml"
+
 image: node:24
 
 stages:
