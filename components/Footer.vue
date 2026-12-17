@@ -78,6 +78,7 @@ const links = computed(() => {
                 { label: t('termsandconditions'), to: '/fr/termsandconditions' },
                 { label: t('hostingconditions'), to: '/fr/hostingconditions' },
                 { label: t('securityandprivacy'), to: '/fr/securityandprivacy' },
+                { label: t('rgpdandeprivacy'), to: '/fr/rgpdandeprivacy' },
                 { label: t('legal'), to: '/fr/legal' },
             ],
         },
@@ -146,6 +147,7 @@ const links = computed(() => {
     termsandconditions: Terms and Conditions
     hostingconditions: Hosting Terms
     securityandprivacy: Security and Privacy
+    rgpdandeprivacy: GDPR and ePrivacy
     legal: Legal Mentions
   fr:
     all_rights_reserved: "Tous droits réservés"
@@ -179,5 +181,6 @@ const links = computed(() => {
     termsandconditions: Conditions générales de vente
     hostingconditions: Conditions générales d'hébergement
     securityandprivacy: Sécurité et confidentialité
+    rgpdandeprivacy: RGPD et ePrivacy
     legal: Mentions légales
 </i18n>
