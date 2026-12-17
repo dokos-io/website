@@ -224,3 +224,5 @@ Si vous avez la moindre question concernant cette politique de confidentialité,
 
 - [dpo@dokos.io](mailto:dpo@dokos.io)
 - Dokos SAS, 7B Allée Neuve 54520 Laxou, France
+
+Nos engagements au titre du RGPD et de la directive ePrivacy sont résumés sur la page [RGPD et ePrivacy](/fr/rgpdandeprivacy).
