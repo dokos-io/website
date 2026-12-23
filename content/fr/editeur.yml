@@ -83,8 +83,8 @@ scope:
       description: Une version de Dokos reste maintenue de six mois à un an après la publication de la version majeure suivante, le temps de planifier la migration.
     # Signalement : réponse de CH (1er décembre 2026).
     - title: La sécurité
-      description: Une faille se signale par email à security@dokos.cloud. Sur les sites que nous hébergeons, un correctif de sécurité est appliqué sous cinq jours ouvrés après sa publication.
-      to: mailto:security@dokos.cloud
+      description: Une faille se signale par email à security@dokos.io. Sur les sites que nous hébergeons, un correctif de sécurité est appliqué sous cinq jours ouvrés après sa publication.
+      to: mailto:security@dokos.io
     - title: Tout est public
       description: Le code, les tickets et l'historique des modifications sont sur gitlab.com/dokos, sous GPLv3, AGPLv3 ou MIT selon le dépôt.
   links:
