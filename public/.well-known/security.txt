@@ -1,0 +1,5 @@
+Contact: mailto:security@dokos.io
+Expires: 2027-12-22T23:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://www.dokos.io/.well-known/security.txt
+Policy: https://www.dokos.io/editeur
